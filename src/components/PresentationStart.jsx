@@ -72,8 +72,13 @@ export default function PresentationStart({ onStart }) {
         <div className="px-5 py-7 sm:px-10 sm:py-9">
           {/* Institution */}
           <div className="mb-6 flex items-center justify-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-700">
-              <GraduationCap size={22} />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
+              <img
+                src={`${import.meta.env.BASE_URL}fst-fes-logo.png`}
+                alt="Logo FST Fès"
+                className="h-full w-full object-contain"
+                onError={(e) => { e.currentTarget.style.display = 'none' }}
+              />
             </div>
 
             <div>

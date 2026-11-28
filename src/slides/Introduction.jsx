@@ -191,7 +191,7 @@ export default function Introduction() {
             <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
               Présenté par
             </p>
-            <p className="text-xs font-semibold text-slate-800">Nom et prénom</p>
+            <p className="text-xs font-semibold text-slate-800">Anas Rjeb &amp; Hamza Benali</p>
           </div>
         </div>
 
@@ -203,7 +203,7 @@ export default function Introduction() {
             <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
               Encadré par
             </p>
-            <p className="text-xs font-semibold text-slate-800">M. / Mme [Nom]</p>
+            <p className="text-xs font-semibold text-slate-800">Pr. Mohammed Amine</p>
           </div>
         </div>
 

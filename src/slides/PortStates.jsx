@@ -18,22 +18,25 @@ const states = [
     detail: 'Reçoit les BPDU, mais ne transmet pas les données.',
     icon: Lock,
     color: 'amber',
+    timer: null,
   },
   {
     number: '02',
     name: 'Listening',
-    subtitle: 'Écoute (15s)',
+    subtitle: 'Écoute',
     detail: "Ne transmet pas de données et n'apprend pas les adresses MAC.",
     icon: Radio,
     color: 'blue',
+    timer: '15 s',
   },
   {
     number: '03',
     name: 'Learning',
-    subtitle: 'Apprentissage (15s)',
+    subtitle: 'Apprentissage',
     detail: 'Apprend les adresses MAC, sans transmettre les trames.',
     icon: BookOpen,
     color: 'violet',
+    timer: '15 s',
   },
   {
     number: '04',
@@ -42,6 +45,7 @@ const states = [
     detail: 'Transmet les trames et apprend les adresses MAC.',
     icon: CheckCircle2,
     color: 'teal',
+    timer: null,
   },
 ]
 
@@ -81,55 +85,49 @@ export default function PortStates() {
       subtitle="STP contrôle la transition des ports pour garantir une topologie sans boucle."
       slideNumber={11}
     >
-      {/* Cycle de transition */}
+      {/* Diagramme de transition visuel */}
       <section className="mb-4 shrink-0">
         <div className="mb-2.5 flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-800">
-            Cycle de transition d'un port
+            Diagramme de transition d'un port
           </h2>
           <span className="text-[11px] font-semibold text-slate-400">
-            STP CLASSIQUE
+            STP CLASSIQUE · 802.1D
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Timeline horizontale avec chronomètres */}
+        <div className="relative flex items-center justify-between gap-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
           {states.map((state, index) => {
             const Icon = state.icon
             const color = styles[state.color]
-
             return (
-              <motion.div
-                key={state.name}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className={`relative rounded-xl border p-3.5 ${color.card}`}
-              >
-                <div className="mb-2.5 flex items-center justify-between">
-                  <span className={`text-xs font-black ${color.number}`}>
-                    {state.number}
-                  </span>
-                  <div className={`rounded-lg p-2 ${color.icon}`}>
-                    <Icon size={17} />
+              <div key={state.name} className="flex items-center">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: index * 0.12 }}
+                  className={`relative flex flex-col items-center rounded-xl border px-3 py-2.5 text-center ${color.card}`}
+                  style={{ minWidth: 90 }}
+                >
+                  <div className={`mb-1.5 rounded-lg p-1.5 ${color.icon}`}>
+                    <Icon size={16} />
                   </div>
-                </div>
-
-                <h3 className="text-sm font-extrabold text-slate-900">
-                  {state.name}
-                </h3>
-                <p className="mt-0.5 text-[11px] font-semibold text-slate-500">
-                  {state.subtitle}
-                </p>
-
-                <div className={`mt-3 h-1 w-full rounded-full ${color.line}`} />
-
+                  <p className="text-xs font-extrabold text-slate-900">{state.name}</p>
+                  <p className={`mt-0.5 text-[10px] font-bold ${color.number}`}>{state.subtitle}</p>
+                  <div className={`mt-2 h-1 w-full rounded-full ${color.line}`} />
+                </motion.div>
                 {index < states.length - 1 && (
-                  <ArrowRight
-                    size={16}
-                    className="absolute -right-2.5 top-1/2 z-10 hidden -translate-y-1/2 text-slate-400 lg:block"
-                  />
+                  <div className="flex flex-col items-center px-1">
+                    <ArrowRight size={18} className="text-slate-400" />
+                    {state.timer && (
+                      <span className="mt-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
+                        {state.timer}
+                      </span>
+                    )}
+                  </div>
                 )}
-              </motion.div>
+              </div>
             )
           })}
         </div>
@@ -169,21 +167,25 @@ export default function PortStates() {
 
         <div className="flex flex-col gap-3">
           <div className="rounded-xl border border-slate-200 bg-slate-900 p-4 text-white">
-            <h2 className="text-sm font-bold">Temps de convergence</h2>
-            <div className="mt-2.5 flex items-center justify-between">
-              <div>
-                <p className="text-2xl font-extrabold text-teal-400">30 s</p>
-                <p className="text-[11px] text-slate-400">
-                  Listening (15s) + Learning (15s)
-                </p>
+            <h2 className="text-sm font-bold">Temps de convergence STP vs RSTP</h2>
+            <div className="mt-2.5 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-slate-300">STP (802.1D)</span>
+                <span className="text-sm font-extrabold text-amber-400">30 – 50 s</span>
               </div>
-              <div className="rounded-xl bg-white/10 p-2.5">
-                <Radio size={22} className="text-teal-400" />
+              <div className="h-1.5 w-full rounded-full bg-white/10">
+                <div className="h-1.5 w-[90%] rounded-full bg-amber-400" />
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-slate-300">RSTP (802.1w)</span>
+                <span className="text-sm font-extrabold text-teal-400">~1 – 2 s</span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-white/10">
+                <div className="h-1.5 w-[6%] rounded-full bg-teal-400" />
               </div>
             </div>
-            <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
-              Avec les temporisations par défaut du STP classique, la transition
-              vers Forwarding prend généralement 30 à 50 secondes.
+            <p className="mt-2.5 text-[10px] leading-relaxed text-slate-400">
+              Listening (15s) + Learning (15s) pour STP classique.
             </p>
           </div>
 

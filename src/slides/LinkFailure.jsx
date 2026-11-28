@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { Cable } from 'lucide-react'
+import { Cable, Zap } from 'lucide-react'
 import SimulationLayout, {
   SwitchNode,
   PortBadge,
@@ -308,19 +308,27 @@ export default function LinkFailure({ onComplete, onPreviousSlide }) {
       onTogglePlay={() => setIsPlaying((p) => !p)}
       icon={Cable}
       badge={
-        <button
-          type="button"
-          onClick={toggleFault}
-          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition ${
-            step === 0
-              ? 'bg-red-50 text-red-700 hover:bg-red-100'
-              : 'bg-teal-50 text-teal-700 hover:bg-teal-100'
-          }`}
-        >
-          {step === 0 ? 'Simuler la panne' : 'Restaurer le lien'}
-        </button>
+        <div className="flex items-center gap-2">
+          {/* Comparaison STP vs RSTP */}
+          <span className="hidden items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 sm:flex">
+            <span className="text-amber-600">STP ~30s</span>
+            <span className="text-slate-400">vs</span>
+            <span className="text-teal-600">RSTP ~2s</span>
+          </span>
+          <button
+            type="button"
+            onClick={toggleFault}
+            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition ${
+              step === 0
+                ? 'bg-red-50 text-red-700 hover:bg-red-100'
+                : 'bg-teal-50 text-teal-700 hover:bg-teal-100'
+            }`}
+          >
+            {step === 0 ? 'Simuler la panne' : 'Restaurer le lien'}
+          </button>
+        </div>
       }
-      diagram={<TopologyCanvas step={step} onToggleFault={toggleFault} />}
+      diagram={<div className="relative h-full w-full"><TopologyCanvas step={step} onToggleFault={toggleFault} />{stpVsRstp}</div>}
       legend={
         <>
           <span className="flex items-center gap-1.5">

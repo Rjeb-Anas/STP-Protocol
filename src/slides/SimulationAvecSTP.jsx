@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ShieldCheck } from 'lucide-react'
+import { ShieldCheck, Timer } from 'lucide-react'
 import SimulationLayout, {
   SwitchNode,
   PortBadge,
@@ -201,6 +201,8 @@ function TopologyCanvas({ step }) {
 export default function SimulationAvecSTP({ onComplete, onPreviousSlide }) {
   const [step, setStep] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [elapsed, setElapsed] = useState(0)
+  const timerRef = useRef(null)
   const lastStep = steps.length - 1
 
   const nextStep = useCallback(() => {
@@ -218,7 +220,24 @@ export default function SimulationAvecSTP({ onComplete, onPreviousSlide }) {
   const reset = useCallback(() => {
     setIsPlaying(false)
     setStep(0)
+    setElapsed(0)
   }, [])
+
+  // Chronomètre de convergence
+  useEffect(() => {
+    if (step === 0) setElapsed(0)
+  }, [step])
+
+  useEffect(() => {
+    if (!isPlaying) {
+      clearInterval(timerRef.current)
+      return
+    }
+    timerRef.current = setInterval(() => {
+      setElapsed((e) => e + 1)
+    }, 1000)
+    return () => clearInterval(timerRef.current)
+  }, [isPlaying])
 
   useEffect(() => {
     if (!isPlaying) return
@@ -234,6 +253,10 @@ export default function SimulationAvecSTP({ onComplete, onPreviousSlide }) {
     return () => clearInterval(timer)
   }, [isPlaying, lastStep])
 
+  // Temps attendu par étape (approximation STP classique)
+  const stepTimes = [0, 2, 7, 11]
+  const displayTime = isPlaying ? elapsed : stepTimes[step] ?? elapsed
+
   const metrics = [
     {
       label: 'Root Bridge',
@@ -246,9 +269,9 @@ export default function SimulationAvecSTP({ onComplete, onPreviousSlide }) {
       color: 'text-slate-900',
     },
     {
-      label: 'Charge CPU',
-      value: '11 % (Normal)',
-      color: 'text-teal-700',
+      label: 'Convergence',
+      value: step === 3 ? `~${displayTime}s ✓` : `${displayTime}s…`,
+      color: step === 3 ? 'text-emerald-600' : 'text-amber-600',
     },
     {
       label: 'État STP',
@@ -274,8 +297,9 @@ export default function SimulationAvecSTP({ onComplete, onPreviousSlide }) {
       onTogglePlay={() => setIsPlaying((p) => !p)}
       icon={ShieldCheck}
       badge={
-        <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-700">
-          802.1D / RSTP Actif
+        <span className="flex items-center gap-1.5 rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-700">
+          <Timer size={12} />
+          {step === 3 ? `Convergé en ~${displayTime}s` : `Convergence : ${displayTime}s`}
         </span>
       }
       diagram={<TopologyCanvas step={step} />}

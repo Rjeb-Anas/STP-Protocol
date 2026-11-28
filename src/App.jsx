@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   ChevronUp,
   ChevronDown,
-  Maximize,
   Minimize,
   Presentation,
 } from 'lucide-react'
@@ -33,28 +32,28 @@ import LinkFailure from './slides/LinkFailure'
 import Analysis from './slides/Analysis'
 import Conclusion from './slides/Conclusion'
 
-// Liste des diapositives
+// Liste des diapositives avec leur titre affiché dans le footer
 const slides = [
-  Introduction,
-  Problem,
-  VLAN,
-  VLANExample,
-  Trunk,
-  Layer2Loops,
-  STPExplanation,
-  BPDU,
-  RootBridge,
-  PortRoles,
-  PortStates,
-  STPCost,
-  Topology,
-  VLANConfiguration,
-  STPConfiguration,
-  SimulationSansSTP,
-  SimulationAvecSTP,
-  LinkFailure,
-  Analysis,
-  Conclusion,
+  { component: Introduction,       title: 'Introduction' },
+  { component: Problem,            title: 'Problématique' },
+  { component: VLAN,               title: 'Les VLAN' },
+  { component: VLANExample,        title: 'Exemple VLAN' },
+  { component: Trunk,              title: 'Lien Trunk 802.1Q' },
+  { component: Layer2Loops,        title: 'Boucles Niveau 2' },
+  { component: STPExplanation,     title: 'STP — Principe' },
+  { component: BPDU,               title: 'Trames BPDU' },
+  { component: RootBridge,         title: 'Root Bridge' },
+  { component: PortRoles,          title: 'Rôles des ports' },
+  { component: PortStates,         title: 'États des ports' },
+  { component: STPCost,            title: 'Coût de chemin' },
+  { component: Topology,           title: 'Topologie réseau' },
+  { component: VLANConfiguration,  title: 'Config. VLAN' },
+  { component: STPConfiguration,   title: 'Config. STP' },
+  { component: SimulationSansSTP,  title: 'Simulation — Sans STP' },
+  { component: SimulationAvecSTP,  title: 'Simulation — Avec STP' },
+  { component: LinkFailure,        title: 'Simulation — Panne' },
+  { component: Analysis,           title: 'Analyse comparative' },
+  { component: Conclusion,         title: 'Conclusion' },
 ]
 
 // Indices des diapositives qui possèdent leurs propres étapes
@@ -66,7 +65,7 @@ export default function App() {
   const [isFullscreen, setIsFullscreen] = useState(false)
 
   const totalSlides = slides.length
-  const CurrentSlide = slides[currentSlide]
+  const { component: CurrentSlide, title: currentTitle } = slides[currentSlide]
 
   // Diapositive suivante
   const nextSlide = useCallback(() => {
@@ -208,7 +207,7 @@ export default function App() {
             transition={{ duration: 0.22 }}
             className="mx-auto h-full w-full max-w-7xl overflow-y-auto overflow-x-hidden"
           >
-            {simulationSlides.includes(currentSlide) ? (
+    {simulationSlides.includes(currentSlide) ? (
               <CurrentSlide
                 onComplete={nextSlide}
                 onPreviousSlide={previousSlide}
@@ -232,7 +231,17 @@ export default function App() {
             {String(totalSlides).padStart(2, '0')}
           </span>
 
-          <div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200 md:w-44">
+          {/* Barre de progression cliquable */}
+          <div
+            className="relative h-1.5 w-24 cursor-pointer overflow-hidden rounded-full bg-slate-200 md:w-44"
+            title="Cliquez pour naviguer"
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect()
+              const ratio = (e.clientX - rect.left) / rect.width
+              const targetSlide = Math.round(ratio * (totalSlides - 1))
+              setCurrentSlide(Math.max(0, Math.min(totalSlides - 1, targetSlide)))
+            }}
+          >
             <motion.div
               className="h-full rounded-full bg-teal-600"
               animate={{
@@ -241,6 +250,11 @@ export default function App() {
               transition={{ duration: 0.3 }}
             />
           </div>
+
+          {/* Titre de la diapo courante */}
+          <span className="hidden text-[11px] font-semibold text-slate-500 md:inline truncate max-w-[180px]">
+            {currentTitle}
+          </span>
         </div>
 
         {/* Navigation */}
