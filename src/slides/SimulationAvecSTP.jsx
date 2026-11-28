@@ -1,7 +1,12 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { ShieldCheck } from 'lucide-react'
-import SimulationLayout, { SwitchNode, PortBadge } from '../components/SimulationLayout'
+import SimulationLayout, {
+  SwitchNode,
+  PortBadge,
+  DesktopNode,
+  AnimatedPacket,
+} from '../components/SimulationLayout'
 
 const steps = [
   {
@@ -75,23 +80,27 @@ function TopologyCanvas({ step }) {
   const blocked = step >= 3
 
   return (
-    <svg viewBox="0 0 560 320" className="h-full w-full">
+    <svg viewBox="0 0 580 340" className="h-full w-full">
       <defs>
         <pattern id="grid-avec" width="24" height="24" patternUnits="userSpaceOnUse">
           <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" strokeWidth="1" />
         </pattern>
       </defs>
-      <rect width="560" height="320" fill="url(#grid-avec)" />
+      <rect width="580" height="340" fill="url(#grid-avec)" />
+
+      {/* Liens Access vers Desktops */}
+      <line x1="125" y1="225" x2="55" y2="295" stroke="#94A3B8" strokeWidth="2.5" />
+      <line x1="455" y1="225" x2="525" y2="295" stroke="#94A3B8" strokeWidth="2.5" />
 
       {/* Liens SW1 - SW2 et SW1 - SW3 */}
       <line
-        x1="280" y1="68" x2="120" y2="245"
+        x1="290" y1="64" x2="125" y2="225"
         stroke={rolesAssigned ? '#0D9488' : '#3B82F6'}
         strokeWidth="4.5"
         strokeLinecap="round"
       />
       <line
-        x1="280" y1="68" x2="440" y2="245"
+        x1="290" y1="64" x2="455" y2="225"
         stroke={rolesAssigned ? '#0D9488' : '#3B82F6'}
         strokeWidth="4.5"
         strokeLinecap="round"
@@ -99,61 +108,60 @@ function TopologyCanvas({ step }) {
 
       {/* Lien redondant SW2 - SW3 */}
       <line
-        x1="120" y1="245" x2="440" y2="245"
+        x1="125" y1="225" x2="455" y2="225"
         stroke={blocked ? '#F59E0B' : '#94A3B8'}
         strokeWidth="4.5"
         strokeDasharray={blocked ? '9 7' : '0'}
         strokeLinecap="round"
       />
 
-      {/* Paquets BPDU animés à l'étape 0 */}
+      {/* Messages BPDU animés avec icône à l'étape 0 */}
       {showBPDU && (
         <>
-          <motion.rect
-            width="14" height="10" rx="3" fill="#0D9488"
-            animate={{ x: [273, 113], y: [63, 240] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <motion.rect
-            width="14" height="10" rx="3" fill="#0D9488"
-            animate={{ x: [273, 433], y: [63, 240] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut', delay: 0.25 }}
-          />
-          <motion.rect
-            width="14" height="10" rx="3" fill="#3B82F6"
-            animate={{ x: [113, 433], y: [240, 240] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-          />
+          <AnimatedPacket xKeys={[290, 125]} yKeys={[64, 225]} label="BPDU" color="#0D9488" duration={1.5} />
+          <AnimatedPacket xKeys={[290, 455]} yKeys={[64, 225]} label="BPDU" color="#0D9488" duration={1.5} delay={0.25} />
+          <AnimatedPacket xKeys={[125, 455]} yKeys={[225, 225]} label="BPDU" color="#2563EB" duration={1.8} delay={0.5} />
         </>
+      )}
+
+      {/* Trafic utilisateur sans boucle une fois convergé */}
+      {blocked && (
+        <AnimatedPacket
+          xKeys={[55, 125, 290, 455, 525]}
+          yKeys={[300, 225, 64, 225, 300]}
+          label="DATA"
+          color="#0D9488"
+          duration={3.0}
+        />
       )}
 
       {/* Badges de ports */}
       {rolesAssigned && (
         <>
-          <PortBadge x={222} y={118} port="Gi0/1" role="DP" state="fwd" />
-          <PortBadge x={338} y={118} port="Gi0/2" role="DP" state="fwd" />
-          <PortBadge x={175} y={182} port="Gi0/1" role="RP" state="fwd" />
-          <PortBadge x={385} y={182} port="Gi0/1" role="RP" state="fwd" />
-          <PortBadge x={212} y={245} port="Gi0/2" role="DP" state="fwd" />
+          <PortBadge x={228} y={114} port="Gi0/1" role="DP" state="fwd" />
+          <PortBadge x={352} y={114} port="Gi0/2" role="DP" state="fwd" />
+          <PortBadge x={175} y={172} port="Gi0/1" role="RP" state="fwd" />
+          <PortBadge x={405} y={172} port="Gi0/1" role="RP" state="fwd" />
+          <PortBadge x={218} y={225} port="Gi0/2" role="DP" state="fwd" />
         </>
       )}
 
       {blocked && (
-        <PortBadge x={346} y={245} port="Gi0/2" role="BLK" state="blk" />
+        <PortBadge x={358} y={225} port="Gi0/2" role="BLK" state="blk" />
       )}
 
       {/* Coûts de lien */}
       {rolesAssigned && (
         <>
-          <text x="150" y="138" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
-          <text x="410" y="138" textAnchor="end" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
+          <text x="148" y="132" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
+          <text x="432" y="132" textAnchor="end" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
         </>
       )}
 
       {/* Switches */}
       <SwitchNode
-        x={280}
-        y={68}
+        x={290}
+        y={64}
         name="SW1"
         mac="00:1A:01"
         priority="4096"
@@ -163,8 +171,8 @@ function TopologyCanvas({ step }) {
         ports={['up', 'up']}
       />
       <SwitchNode
-        x={120}
-        y={245}
+        x={125}
+        y={225}
         name="SW2"
         mac="00:1A:02"
         priority="32768"
@@ -173,8 +181,8 @@ function TopologyCanvas({ step }) {
         ports={['up', 'up']}
       />
       <SwitchNode
-        x={440}
-        y={245}
+        x={455}
+        y={225}
         name="SW3"
         mac="00:1A:03"
         priority="32768"
@@ -182,6 +190,10 @@ function TopologyCanvas({ step }) {
         status="normal"
         ports={blocked ? ['up', 'blk'] : ['up', 'up']}
       />
+
+      {/* Desktops */}
+      <DesktopNode x={55} y={300} name="PC-1" sub="VLAN 10" active={blocked} />
+      <DesktopNode x={525} y={300} name="PC-2" sub="VLAN 10" active={blocked} />
     </svg>
   )
 }

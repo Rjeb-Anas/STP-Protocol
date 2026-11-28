@@ -223,6 +223,104 @@ export function PortBadge({ x, y, port, role, state = 'fwd' }) {
 }
 
 /**
+ * Desktop / Server endpoint SVG node for topology simulations.
+ */
+export function DesktopNode({ x, y, name, sub, variant = 'pc', active = false }) {
+  const isServer = variant === 'server'
+  const strokeColor = active ? '#0D9488' : '#64748B'
+
+  return (
+    <g transform={`translate(${x}, ${y})`}>
+      {/* Carte légère autour du poste */}
+      <rect
+        x="-34"
+        y="-24"
+        width="68"
+        height="52"
+        rx="9"
+        fill="#FFFFFF"
+        stroke={active ? '#0D9488' : '#CBD5E1'}
+        strokeWidth="1.5"
+        filter="drop-shadow(0 2px 4px rgba(15, 23, 42, 0.05))"
+      />
+
+      {isServer ? (
+        <g transform="translate(-11, -18)">
+          <rect x="0" y="0" width="22" height="10" rx="2" fill="#EFF6FF" stroke={strokeColor} strokeWidth="1.5" />
+          <rect x="0" y="12" width="22" height="10" rx="2" fill="#EFF6FF" stroke={strokeColor} strokeWidth="1.5" />
+          <circle cx="5" cy="5" r="1.3" fill="#22C55E" />
+          <circle cx="5" cy="17" r="1.3" fill="#22C55E" />
+        </g>
+      ) : (
+        <g transform="translate(-14, -18)">
+          {/* Écran Desktop */}
+          <rect x="0" y="0" width="28" height="18" rx="3" fill="#F8FAFC" stroke={strokeColor} strokeWidth="1.7" />
+          <rect x="3" y="3" width="22" height="11" rx="1.5" fill={active ? '#CCFBF1' : '#E2E8F0'} />
+          {/* Pied */}
+          <line x1="14" y1="18" x2="14" y2="22" stroke={strokeColor} strokeWidth="1.8" />
+          <line x1="8" y1="22" x2="20" y2="22" stroke={strokeColor} strokeWidth="1.8" strokeLinecap="round" />
+        </g>
+      )}
+
+      <text x="0" y="15" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#0F172A">
+        {name}
+      </text>
+      {sub && (
+        <text x="0" y="24" textAnchor="middle" fontSize="7.5" fontWeight="600" fill="#64748B">
+          {sub}
+        </text>
+      )}
+    </g>
+  )
+}
+
+/**
+ * Animated message / packet icon (envelope + protocol label) moving along a path.
+ */
+export function AnimatedPacket({
+  xKeys,
+  yKeys,
+  label = 'MSG',
+  color = '#0D9488',
+  duration = 2.2,
+  delay = 0,
+}) {
+  return (
+    <motion.g
+      animate={{ x: xKeys, y: yKeys }}
+      transition={{ duration, repeat: Infinity, ease: 'linear', delay }}
+    >
+      <rect
+        x="-18"
+        y="-12"
+        width="36"
+        height="24"
+        rx="6"
+        fill="#FFFFFF"
+        stroke={color}
+        strokeWidth="1.8"
+        filter="drop-shadow(0 2px 4px rgba(15, 23, 42, 0.12))"
+      />
+      {/* Icône enveloppe */}
+      <rect x="-13" y="-6" width="12" height="9" rx="1.5" fill="none" stroke={color} strokeWidth="1.3" />
+      <path d="M-13 -6 L-7 -1 L-1 -6" fill="none" stroke={color} strokeWidth="1.3" strokeLinejoin="round" />
+      {/* Libellé message */}
+      <text
+        x="8"
+        y="2.5"
+        textAnchor="middle"
+        fontSize="6.5"
+        fontWeight="800"
+        fontFamily="monospace"
+        fill={color}
+      >
+        {label}
+      </text>
+    </motion.g>
+  )
+}
+
+/**
  * Unified, responsive layout for interactive network simulation slides.
  */
 export default function SimulationLayout({

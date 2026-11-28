@@ -1,7 +1,12 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Cable } from 'lucide-react'
-import SimulationLayout, { SwitchNode, PortBadge } from '../components/SimulationLayout'
+import SimulationLayout, {
+  SwitchNode,
+  PortBadge,
+  DesktopNode,
+  AnimatedPacket,
+} from '../components/SimulationLayout'
 
 const steps = [
   {
@@ -71,23 +76,27 @@ function TopologyCanvas({ step, onToggleFault }) {
   const recovered = step >= 3
 
   return (
-    <svg viewBox="0 0 560 320" className="h-full w-full">
+    <svg viewBox="0 0 580 340" className="h-full w-full">
       <defs>
         <pattern id="grid-fail" width="24" height="24" patternUnits="userSpaceOnUse">
           <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" strokeWidth="1" />
         </pattern>
       </defs>
-      <rect width="560" height="320" fill="url(#grid-fail)" />
+      <rect width="580" height="340" fill="url(#grid-fail)" />
+
+      {/* Liens Access vers Desktop & Serveur */}
+      <line x1="125" y1="225" x2="55" y2="295" stroke="#94A3B8" strokeWidth="2.5" />
+      <line x1="290" y1="64" x2="495" y2="56" stroke="#94A3B8" strokeWidth="2.5" />
 
       {/* Lien SW1 - SW2 (cliquable pour simuler la panne) */}
       <g onClick={onToggleFault} className="cursor-pointer">
         <line
-          x1="280" y1="68" x2="120" y2="245"
+          x1="290" y1="64" x2="125" y2="225"
           stroke="transparent"
           strokeWidth="22"
         />
         <line
-          x1="280" y1="68" x2="120" y2="245"
+          x1="290" y1="64" x2="125" y2="225"
           stroke={failed ? '#EF4444' : '#0D9488'}
           strokeWidth="4.5"
           strokeDasharray={failed ? '8 7' : '0'}
@@ -97,7 +106,7 @@ function TopologyCanvas({ step, onToggleFault }) {
 
       {/* Lien SW1 - SW3 */}
       <line
-        x1="280" y1="68" x2="440" y2="245"
+        x1="290" y1="64" x2="455" y2="225"
         stroke="#0D9488"
         strokeWidth="4.5"
         strokeLinecap="round"
@@ -105,34 +114,45 @@ function TopologyCanvas({ step, onToggleFault }) {
 
       {/* Lien SW2 - SW3 */}
       <line
-        x1="120" y1="245" x2="440" y2="245"
+        x1="125" y1="225" x2="455" y2="225"
         stroke={recovered ? '#0D9488' : transitioning ? '#F59E0B' : '#94A3B8'}
         strokeWidth="4.5"
         strokeDasharray={recovered ? '0' : '8 7'}
         strokeLinecap="round"
       />
 
-      {/* Flux de données actif */}
+      {/* Messages animés (icône enveloppe) */}
       {!failed && (
-        <motion.circle
-          r="5.5"
-          fill="#0D9488"
-          animate={{ cx: [120, 280], cy: [245, 68] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+        <AnimatedPacket
+          xKeys={[55, 125, 290, 495]}
+          yKeys={[295, 225, 64, 56]}
+          label="DATA"
+          color="#0D9488"
+          duration={2.2}
+        />
+      )}
+      {transitioning && (
+        <AnimatedPacket
+          xKeys={[125, 455]}
+          yKeys={[225, 225]}
+          label="TCN"
+          color="#D97706"
+          duration={1.3}
         />
       )}
       {recovered && (
-        <motion.circle
-          r="5.5"
-          fill="#2563EB"
-          animate={{ cx: [120, 440, 280], cy: [245, 245, 68] }}
-          transition={{ duration: 2.1, repeat: Infinity, ease: 'linear' }}
+        <AnimatedPacket
+          xKeys={[55, 125, 455, 290, 495]}
+          yKeys={[295, 225, 225, 64, 56]}
+          label="DATA"
+          color="#2563EB"
+          duration={2.8}
         />
       )}
 
       {/* Icône panne sur SW1-SW2 */}
       {failed && (
-        <g transform="translate(200, 156)" onClick={onToggleFault} className="cursor-pointer">
+        <g transform="translate(208, 144)" onClick={onToggleFault} className="cursor-pointer">
           <circle r="15" fill="#FEE2E2" stroke="#EF4444" strokeWidth="2" />
           <text x="0" y="5" textAnchor="middle" fontSize="16" fontWeight="800" fill="#DC2626">
             ×
@@ -142,35 +162,35 @@ function TopologyCanvas({ step, onToggleFault }) {
 
       {/* Badges de ports */}
       <PortBadge
-        x={168}
-        y={192}
+        x={172}
+        y={176}
         port="Gi0/1"
         role={failed ? 'DOWN' : 'RP'}
         state={failed ? 'down' : 'fwd'}
       />
-      <PortBadge x={386} y={185} port="Gi0/1" role="RP" state="fwd" />
+      <PortBadge x={402} y={172} port="Gi0/1" role="RP" state="fwd" />
       <PortBadge
-        x={345}
-        y={245}
+        x={358}
+        y={225}
         port="Gi0/2"
         role={recovered ? 'DP' : transitioning ? 'LRN' : 'BLK'}
         state={recovered ? 'fwd' : 'blk'}
       />
       {recovered && (
-        <PortBadge x={210} y={245} port="Gi0/2" role="RP" state="fwd" />
+        <PortBadge x={218} y={225} port="Gi0/2" role="RP" state="fwd" />
       )}
 
       {/* Astuce interactive */}
-      <text x="280" y="306" textAnchor="middle" fontSize="10" fill="#64748B">
+      <text x="290" y="324" textAnchor="middle" fontSize="10" fill="#64748B">
         {failed
-          ? 'Chemin de secours : SW2 → SW3 → SW1 (Coût total : 8)'
+          ? 'Chemin de secours : PC-1 → SW2 → SW3 → SW1 → Serveur (Coût : 8)'
           : 'Astuce : cliquez sur le lien SW1–SW2 pour déclencher la panne'}
       </text>
 
       {/* Switches */}
       <SwitchNode
-        x={280}
-        y={68}
+        x={290}
+        y={64}
         name="SW1"
         mac="00:1A:01"
         priority="4096"
@@ -180,8 +200,8 @@ function TopologyCanvas({ step, onToggleFault }) {
         ports={failed ? ['down', 'up'] : ['up', 'up']}
       />
       <SwitchNode
-        x={120}
-        y={245}
+        x={125}
+        y={225}
         name="SW2"
         mac="00:1A:02"
         priority="32768"
@@ -190,8 +210,8 @@ function TopologyCanvas({ step, onToggleFault }) {
         ports={failed ? ['down', 'up'] : ['up', 'up']}
       />
       <SwitchNode
-        x={440}
-        y={245}
+        x={455}
+        y={225}
         name="SW3"
         mac="00:1A:03"
         priority="32768"
@@ -199,6 +219,10 @@ function TopologyCanvas({ step, onToggleFault }) {
         status={transitioning ? 'warning' : 'normal'}
         ports={recovered ? ['up', 'up'] : ['up', 'blk']}
       />
+
+      {/* Desktop & Serveur */}
+      <DesktopNode x={55} y={300} name="PC-1" sub="VLAN 10" active={!failed || recovered} />
+      <DesktopNode x={495} y={56} name="Serveur" sub="VLAN 30" variant="server" active={!failed || recovered} />
     </svg>
   )
 }
