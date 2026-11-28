@@ -328,7 +328,28 @@ export default function LinkFailure({ onComplete, onPreviousSlide }) {
           </button>
         </div>
       }
-      diagram={<div className="relative h-full w-full"><TopologyCanvas step={step} onToggleFault={toggleFault} />{stpVsRstp}</div>}
+      diagram={
+        <div className="relative h-full w-full">
+          <TopologyCanvas step={step} onToggleFault={toggleFault} />
+          {step >= 2 && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute bottom-2 right-2 z-20 flex gap-2 rounded-xl border border-slate-200 bg-white/95 px-3 py-2 text-xs shadow-md backdrop-blur-sm"
+            >
+              <div className="flex flex-col items-center gap-0.5">
+                <span className="font-bold text-amber-600">STP</span>
+                <span className="text-[10px] text-slate-500">30 – 50 s</span>
+              </div>
+              <div className="flex items-center text-slate-300">|</div>
+              <div className="flex flex-col items-center gap-0.5">
+                <span className="font-bold text-teal-600">RSTP</span>
+                <span className="text-[10px] text-slate-500">~1 – 2 s</span>
+              </div>
+            </motion.div>
+          )}
+        </div>
+      }
       legend={
         <>
           <span className="flex items-center gap-1.5">
