@@ -40,12 +40,16 @@ export default function Introduction() {
         className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-700">
-            <Network className="h-5 w-5" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs sm:h-14 sm:w-14">
+            <img
+              src={`${import.meta.env.BASE_URL}fst-fes-logo.png`}
+              alt="Logo USMBA FST Fès"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <p className="text-xs font-extrabold tracking-[0.2em] text-teal-700">
-              FST FÈS
+              FST FÈS · USMBA
             </p>
             <p className="text-[11px] font-medium text-slate-500">
               Faculté des Sciences et Techniques · Département Informatique
