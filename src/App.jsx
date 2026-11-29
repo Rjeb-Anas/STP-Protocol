@@ -10,8 +10,10 @@ import {
 
 import PresentationStart from './components/PresentationStart'
 
-// Import des 20 diapositives
+// Import des 22 diapositives
 import Introduction from './slides/Introduction'
+import Context from './slides/Context'
+import Objectives from './slides/Objectives'
 import Problem from './slides/Problem'
 import VLAN from './slides/VLAN'
 import VLANExample from './slides/VLANExample'
@@ -35,7 +37,9 @@ import Conclusion from './slides/Conclusion'
 // Liste des diapositives avec leur titre affiché dans le footer
 const slides = [
   { component: Introduction,       title: 'Introduction' },
-  { component: Problem,            title: 'Problématique' },
+  { component: Context,            title: 'Contexte & Enjeux' },
+  { component: Objectives,         title: 'Objectifs' },
+  { component: Problem,            title: 'Problématique & Plan' },
   { component: VLAN,               title: 'Les VLAN' },
   { component: VLANExample,        title: 'Exemple VLAN' },
   { component: Trunk,              title: 'Lien Trunk 802.1Q' },
@@ -57,7 +61,7 @@ const slides = [
 ]
 
 // Indices des diapositives qui possèdent leurs propres étapes
-const simulationSlides = [15, 16, 17]
+const simulationSlides = [17, 18, 19]
 
 export default function App() {
   const [started, setStarted] = useState(false)

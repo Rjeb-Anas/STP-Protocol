@@ -43,7 +43,7 @@ export default function VLAN() {
       badge="Segmentation"
       title="Comprendre les VLAN"
       subtitle="La segmentation logique d'un réseau local"
-      slideNumber={3}
+      slideNumber={5}
     >
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Colonne gauche */}

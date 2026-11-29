@@ -50,7 +50,7 @@ export default function Analysis() {
       badge="Bilan technique"
       title="Comparaison : avec et sans STP"
       subtitle="Évaluation comparative du comportement réseau selon l'activation du protocole."
-      slideNumber={19}
+      slideNumber={21}
     >
       {/* Tableau comparatif */}
       <div className="min-h-0 flex-1 overflow-x-auto rounded-xl border border-slate-200 bg-white">

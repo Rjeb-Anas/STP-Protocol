@@ -43,7 +43,7 @@ export default function STPConfiguration() {
       badge="Cisco IOS"
       title="Configuration du protocole STP"
       subtitle="Définir le Root Bridge et vérifier le fonctionnement de Spanning Tree."
-      slideNumber={15}
+      slideNumber={17}
       accent="blue"
     >
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-3">

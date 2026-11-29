@@ -40,7 +40,7 @@ export default function Trunk() {
       badge="IEEE 802.1Q"
       title="Les liens Trunk et 802.1Q"
       subtitle="Transporter plusieurs VLAN à travers une seule liaison physique."
-      slideNumber={5}
+      slideNumber={7}
     >
       {/* Définition */}
       <motion.section

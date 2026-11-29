@@ -15,7 +15,7 @@ export default function Topology() {
       badge="Environnement réseau"
       title="Présentation de la topologie réseau"
       subtitle="Une architecture composée de trois switches reliés par des liaisons redondantes."
-      slideNumber={13}
+      slideNumber={15}
       accent="blue"
     >
       <section className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">

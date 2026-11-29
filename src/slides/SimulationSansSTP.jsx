@@ -270,7 +270,7 @@ export default function SimulationSansSTP({ onComplete, onPreviousSlide }) {
       title="Boucle de niveau 2 — Sans protocole STP"
       subtitle="Observation d'une tempête de broadcast sur une topologie redondante non protégée"
       accent="red"
-      slideNumber={16}
+      slideNumber={18}
       steps={steps}
       step={step}
       onStepSelect={(i) => { setIsPlaying(false); setStep(i) }}

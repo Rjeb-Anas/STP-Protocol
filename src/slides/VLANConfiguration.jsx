@@ -73,7 +73,7 @@ export default function VLANConfiguration() {
       badge="Cisco IOS"
       title="Configuration des VLAN"
       subtitle="Création des VLAN, affectation des ports Access et mise en place des liaisons Trunk."
-      slideNumber={14}
+      slideNumber={16}
       accent="blue"
     >
       {/* VLAN TABLE */}

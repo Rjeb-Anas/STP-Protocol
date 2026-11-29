@@ -14,7 +14,7 @@ const phases = [
     number: '01',
     title: 'Fonctionnement',
     subtitle: 'Fondamentaux L2 & STP',
-    slidesRange: 'Diapos 03 – 12',
+    slidesRange: 'Diapos 05 – 14',
     description:
       'Maîtriser la segmentation VLAN, le risque de boucle de niveau 2 et les mécanismes de décision du Spanning Tree.',
     topics: [
@@ -36,7 +36,7 @@ const phases = [
     number: '02',
     title: 'Simulation',
     subtitle: 'Mise en pratique interactive',
-    slidesRange: 'Diapos 13 – 18',
+    slidesRange: 'Diapos 15 – 20',
     description:
       'Observer en temps réel le comportement d’une topologie redondante avec et sans STP, puis lors d’une panne de lien.',
     topics: [
@@ -58,7 +58,7 @@ const phases = [
     number: '03',
     title: 'Analyse & Bilan',
     subtitle: 'Évaluation technique',
-    slidesRange: 'Diapos 19 – 20',
+    slidesRange: 'Diapos 21 – 22',
     description:
       'Comparer les performances, identifier les limites du protocole historique et retenir les bonnes pratiques.',
     topics: [
@@ -85,7 +85,7 @@ export default function Problem() {
       badge="Plan · 3 phases"
       title="Problématique & Plan de la présentation"
       subtitle="Comment concilier haute disponibilité (liens redondants) et stabilité du réseau Ethernet."
-      slideNumber={2}
+      slideNumber={4}
     >
       {/* Objectif / Problématique */}
       <motion.div

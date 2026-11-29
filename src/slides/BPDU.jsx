@@ -65,7 +65,7 @@ export default function BPDU() {
       badge="Messages de contrôle"
       title="Les BPDU : messages du protocole STP"
       subtitle="Comment les commutateurs communiquent pour construire la topologie sans boucle."
-      slideNumber={8}
+      slideNumber={10}
     >
       {/* Définition */}
       <motion.section

@@ -44,7 +44,7 @@ export default function Layer2Loops() {
       badge="Problématique"
       title="Les boucles de niveau 2"
       subtitle="Comprendre les risques liés aux connexions redondantes sans contrôle."
-      slideNumber={6}
+      slideNumber={8}
       accent="amber"
     >
       {/* Définition */}

@@ -63,7 +63,7 @@ export default function VLANExample() {
       badge="Exemple concret"
       title="Exemple de segmentation VLAN"
       subtitle="Un seul réseau physique, plusieurs réseaux logiques indépendants."
-      slideNumber={4}
+      slideNumber={6}
     >
       {/* Explication */}
       <motion.div

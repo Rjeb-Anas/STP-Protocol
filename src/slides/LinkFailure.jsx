@@ -297,7 +297,7 @@ export default function LinkFailure({ onComplete, onPreviousSlide }) {
       title="Réaction de STP à une panne de liaison"
       subtitle="Basculement automatique vers le chemin de secours sans intervention manuelle"
       accent="blue"
-      slideNumber={18}
+      slideNumber={20}
       steps={steps}
       step={step}
       onStepSelect={(i) => { setIsPlaying(false); setStep(i) }}

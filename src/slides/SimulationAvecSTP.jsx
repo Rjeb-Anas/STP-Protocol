@@ -286,7 +286,7 @@ export default function SimulationAvecSTP({ onComplete, onPreviousSlide }) {
       title="Élimination des boucles — Avec STP activé"
       subtitle="Élection du Root Bridge, attribution des rôles et blocage logique du lien redondant"
       accent="teal"
-      slideNumber={17}
+      slideNumber={19}
       steps={steps}
       step={step}
       onStepSelect={(i) => { setIsPlaying(false); setStep(i) }}

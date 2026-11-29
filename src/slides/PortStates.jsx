@@ -83,7 +83,7 @@ export default function PortStates() {
       badge="IEEE 802.1D"
       title="Les états des ports STP"
       subtitle="STP contrôle la transition des ports pour garantir une topologie sans boucle."
-      slideNumber={11}
+      slideNumber={13}
     >
       {/* Diagramme de transition visuel */}
       <section className="mb-4 shrink-0">

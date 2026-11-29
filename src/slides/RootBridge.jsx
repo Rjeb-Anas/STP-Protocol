@@ -30,7 +30,7 @@ export default function RootBridge() {
       badge="Élection"
       title="L'élection du Root Bridge"
       subtitle="STP sélectionne un commutateur racine pour construire une topologie sans boucle."
-      slideNumber={9}
+      slideNumber={11}
     >
       <section className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Comparaison des Bridge ID */}

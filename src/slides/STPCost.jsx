@@ -55,7 +55,7 @@ export default function STPCost() {
       badge="Métrique & Variantes"
       title="Coût des chemins et variantes STP"
       subtitle="STP utilise le coût cumulé des liens pour déterminer le meilleur chemin vers le Root Bridge."
-      slideNumber={12}
+      slideNumber={14}
     >
       <section className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Tableau des coûts IEEE 802.1D */}

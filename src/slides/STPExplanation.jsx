@@ -44,7 +44,7 @@ export default function STPExplanation() {
       badge="IEEE 802.1D"
       title="Introduction au protocole STP"
       subtitle="Spanning Tree Protocol : prévenir les boucles dans les réseaux commutés."
-      slideNumber={7}
+      slideNumber={9}
     >
       {/* Définition */}
       <motion.section

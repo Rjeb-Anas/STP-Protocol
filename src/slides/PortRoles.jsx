@@ -31,7 +31,7 @@ export default function PortRoles() {
       badge="Rôles STP"
       title="Les rôles des ports STP"
       subtitle="Chaque port reçoit un rôle précis selon sa position dans la topologie sans boucle."
-      slideNumber={10}
+      slideNumber={12}
     >
       <section className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Topologie */}

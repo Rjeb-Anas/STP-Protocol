@@ -330,7 +330,7 @@ export default function SimulationLayout({
   badge,
   accent = 'teal', // 'teal' | 'red' | 'blue'
   slideNumber,
-  totalSlides = 20,
+  totalSlides = 22,
   steps,
   step,
   onStepSelect,

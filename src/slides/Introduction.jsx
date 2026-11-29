@@ -209,7 +209,7 @@ export default function Introduction() {
 
         <div className="flex items-center justify-between border-t border-slate-100 pt-2 sm:justify-end sm:border-t-0 sm:pt-0">
           <span className="text-[11px] font-bold tabular-nums text-slate-500">
-            01 / 20
+            01 / 22
           </span>
         </div>
       </motion.footer>

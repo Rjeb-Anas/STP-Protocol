@@ -10,7 +10,7 @@ export default function SlideLayout({
   title,
   subtitle,
   slideNumber,
-  totalSlides = 20,
+  totalSlides = 22,
   accent = 'teal',
   children,
 }) {
