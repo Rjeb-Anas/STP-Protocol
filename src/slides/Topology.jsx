@@ -31,32 +31,50 @@ export default function Topology() {
           </div>
 
           <div className="flex min-h-[220px] flex-1 items-center rounded-xl border border-slate-100 bg-white p-2">
-            <svg viewBox="0 0 540 315" className="w-full" role="img">
+            <svg viewBox="0 0 640 360" className="w-full" role="img">
               <defs>
-                <pattern id="grid-topo" width="22" height="22" patternUnits="userSpaceOnUse">
-                  <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#F1F5F9" strokeWidth="1" />
+                <pattern id="grid-topo" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" strokeWidth="1" />
                 </pattern>
               </defs>
-              <rect width="540" height="315" fill="url(#grid-topo)" />
+              <rect width="640" height="360" fill="url(#grid-topo)" />
 
-              <line x1="270" y1="68" x2="115" y2="238" stroke="#3B82F6" strokeWidth="4.5" strokeLinecap="round" />
-              <line x1="270" y1="68" x2="425" y2="238" stroke="#3B82F6" strokeWidth="4.5" strokeLinecap="round" />
-              <line x1="115" y1="238" x2="425" y2="238" stroke="#3B82F6" strokeWidth="4.5" strokeLinecap="round" />
+              {/* Liens Access */}
+              <line x1="155" y1="245" x2="58" y2="310" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
+              <line x1="485" y1="245" x2="582" y2="310" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
 
-              <rect x="148" y="138" width="84" height="22" rx="6" fill="white" stroke="#CBD5E1" strokeWidth="1.5" />
-              <text x="190" y="153" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1E40AF">Trunk 802.1Q</text>
+              {/* Liens Trunk redondants */}
+              <line x1="320" y1="68" x2="155" y2="245" stroke="#3B82F6" strokeWidth="4.5" strokeLinecap="round" />
+              <line x1="320" y1="68" x2="485" y2="245" stroke="#3B82F6" strokeWidth="4.5" strokeLinecap="round" />
+              <line x1="155" y1="245" x2="485" y2="245" stroke="#3B82F6" strokeWidth="4.5" strokeLinecap="round" />
 
-              <rect x="308" y="138" width="84" height="22" rx="6" fill="white" stroke="#CBD5E1" strokeWidth="1.5" />
-              <text x="350" y="153" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1E40AF">Trunk 802.1Q</text>
+              {/* Étiquettes Trunk */}
+              <rect x="190" y="145" width="84" height="22" rx="6" fill="white" stroke="#BFDBFE" strokeWidth="1.5" />
+              <text x="232" y="160" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1E40AF">Trunk 802.1Q</text>
 
-              <rect x="228" y="227" width="84" height="22" rx="6" fill="white" stroke="#CBD5E1" strokeWidth="1.5" />
-              <text x="270" y="242" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1E40AF">Trunk 802.1Q</text>
+              <rect x="366" y="145" width="84" height="22" rx="6" fill="white" stroke="#BFDBFE" strokeWidth="1.5" />
+              <text x="408" y="160" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1E40AF">Trunk 802.1Q</text>
 
-              <SwitchNode x={270} y={68} name="SW1" mac="00:1A:01" priority="4096" isRoot cpu={11} status="root" ports={['up', 'up']} />
-              <SwitchNode x={115} y={238} name="SW2" mac="00:1A:02" priority="32768" cpu={12} status="normal" ports={['up', 'up']} />
-              <SwitchNode x={425} y={238} name="SW3" mac="00:1A:03" priority="32768" cpu={12} status="normal" ports={['up', 'up']} />
+              <rect x="278" y="234" width="84" height="22" rx="6" fill="white" stroke="#BFDBFE" strokeWidth="1.5" />
+              <text x="320" y="249" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1E40AF">Trunk 802.1Q</text>
 
-              <text x="270" y="302" textAnchor="middle" fontSize="10" fontWeight="600" fill="#64748B">
+              <SwitchNode x={320} y={68} name="SW1" mac="00:1A:01" priority="4096" isRoot cpu={11} status="root" />
+              <SwitchNode x={155} y={245} name="SW2" mac="00:1A:02" priority="32768" cpu={12} status="normal" />
+              <SwitchNode x={485} y={245} name="SW3" mac="00:1A:03" priority="32768" cpu={12} status="normal" />
+
+              {/* Postes clients */}
+              <g transform="translate(58, 310)">
+                <rect x="-34" y="-20" width="68" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
+                <text x="0" y="-2" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#0F172A">PC-1</text>
+                <text x="0" y="10" textAnchor="middle" fontSize="7.5" fontWeight="600" fill="#64748B">VLAN 10</text>
+              </g>
+              <g transform="translate(582, 310)">
+                <rect x="-34" y="-20" width="68" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
+                <text x="0" y="-2" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#0F172A">PC-2</text>
+                <text x="0" y="10" textAnchor="middle" fontSize="7.5" fontWeight="600" fill="#64748B">VLAN 20</text>
+              </g>
+
+              <text x="320" y="346" textAnchor="middle" fontSize="10" fontWeight="600" fill="#64748B">
                 VLAN 10 (Admin) · VLAN 20 (Étudiants) · VLAN 30 (Serveurs)
               </text>
             </svg>

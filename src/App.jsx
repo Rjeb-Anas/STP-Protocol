@@ -1,11 +1,12 @@
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ChevronUp,
   ChevronDown,
   Minimize,
   Presentation,
+  Menu,
 } from 'lucide-react'
 
 import PresentationStart from './components/PresentationStart'
@@ -69,6 +70,9 @@ export default function App() {
   const [started, setStarted] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuIndex, setMenuIndex] = useState(0)
+  const menuItemRefs = useRef([])
 
   const totalSlides = slides.length
   const { component: CurrentSlide, title: currentTitle } = slides[currentSlide]
@@ -137,11 +141,44 @@ export default function App() {
     }
   }, [started])
 
-  // Navigation clavier pour les diapositives normales
+  // Navigation clavier pour les diapositives normales + touche B pour le menu
   useEffect(() => {
     if (!started) return
 
     const handleKeyDown = (event) => {
+      const tag = event.target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return
+
+      if (event.key === 'b' || event.key === 'B') {
+        event.preventDefault()
+        if (menuOpen) {
+          setCurrentSlide(menuIndex)
+          setMenuOpen(false)
+        } else {
+          setMenuIndex(currentSlide)
+          setMenuOpen(true)
+        }
+        return
+      }
+
+      if (menuOpen) {
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          setMenuOpen(false)
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+          event.preventDefault()
+          setMenuIndex((prev) => (prev + 1) % totalSlides)
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+          event.preventDefault()
+          setMenuIndex((prev) => (prev - 1 + totalSlides) % totalSlides)
+        } else if (event.key === 'Enter') {
+          event.preventDefault()
+          setCurrentSlide(menuIndex)
+          setMenuOpen(false)
+        }
+        return
+      }
+
       // Les simulations gèrent elles-mêmes les flèches
       if (simulationSlides.includes(currentSlide)) return
 
@@ -161,7 +198,16 @@ export default function App() {
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [started, currentSlide, nextSlide, previousSlide])
+  }, [started, currentSlide, menuOpen, menuIndex, totalSlides, nextSlide, previousSlide])
+
+  // Faire défiler l'élément sélectionné dans le menu
+  useEffect(() => {
+    if (!menuOpen) return
+    const el = menuItemRefs.current[menuIndex]
+    if (el) {
+      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
+  }, [menuOpen, menuIndex])
 
   // Écran de démarrage
   if (!started) {
@@ -186,10 +232,27 @@ export default function App() {
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <span className="hidden text-xs font-medium text-slate-500 sm:inline">
             FST Fès · 2026–2027
           </span>
+
+          <button
+            onClick={() =>
+              setMenuOpen((prev) => {
+                if (!prev) setMenuIndex(currentSlide)
+                return !prev
+              })
+            }
+            title="Ouvrir le menu des diapositives (touche B)"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
+          >
+            <Menu size={15} />
+            <span className="hidden sm:inline">Menu</span>
+            <kbd className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">
+              B
+            </kbd>
+          </button>
 
           <button
             onClick={exitPresentation}
@@ -203,6 +266,79 @@ export default function App() {
 
       {/* Zone des diapositives */}
       <section className="relative min-h-0 flex-1 overflow-hidden bg-slate-100 p-2 sm:p-3 md:p-5">
+
+        {/* Menu rapide des diapositives (touche B) */}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 10 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.75 }}
+                onClick={(e) => e.stopPropagation()}
+                className="flex max-h-[82vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 shadow-2xl backdrop-blur-md"
+              >
+                <div className="grid max-h-[74vh] grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3 md:grid-cols-4">
+                  {slides.map((slide, index) => {
+                    const isActive = index === currentSlide
+                    const isFocused = index === menuIndex
+                    return (
+                      <motion.button
+                        key={slide.title}
+                        ref={(el) => {
+                          menuItemRefs.current[index] = el
+                        }}
+                        type="button"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.18,
+                          delay: 0.02 + index * 0.01,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        onMouseEnter={() => setMenuIndex(index)}
+                        onClick={() => {
+                          setCurrentSlide(index)
+                          setMenuOpen(false)
+                        }}
+                        className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition ${
+                          isFocused
+                            ? 'border-teal-600 bg-teal-600 text-white shadow-sm'
+                            : isActive
+                            ? 'border-teal-300 bg-teal-50/80 text-teal-900'
+                            : 'border-slate-200/80 bg-slate-50/70 text-slate-700 hover:border-teal-300 hover:bg-white'
+                        }`}
+                      >
+                        <span
+                          className={`flex h-6 min-w-6 shrink-0 items-center justify-center rounded-lg px-1 text-[11px] font-extrabold tabular-nums ${
+                            isFocused
+                              ? 'bg-white/20 text-white'
+                              : isActive
+                              ? 'bg-teal-600 text-white'
+                              : 'border border-slate-200 bg-white text-slate-600'
+                          }`}
+                        >
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span className="truncate text-xs font-semibold">
+                          {slide.title}
+                        </span>
+                      </motion.button>
+                    )
+                  })}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -227,10 +363,10 @@ export default function App() {
       </section>
 
       {/* Barre inférieure */}
-      <footer className="flex h-13 shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white px-3 text-slate-800 sm:px-5 md:px-8">
+      <footer className="flex h-13 shrink-0 items-center justify-between border-t border-slate-200 bg-white px-3 text-slate-800 sm:px-5 md:px-8">
 
         {/* Progression */}
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex items-center gap-3">
           <span className="text-xs font-bold tabular-nums text-slate-600">
             {String(currentSlide + 1).padStart(2, '0')}
             {' / '}
@@ -239,7 +375,7 @@ export default function App() {
 
           {/* Barre de progression cliquable */}
           <div
-            className="relative hidden h-1.5 w-20 cursor-pointer overflow-hidden rounded-full bg-slate-200 sm:block lg:w-32"
+            className="relative h-1.5 w-24 cursor-pointer overflow-hidden rounded-full bg-slate-200 md:w-44"
             title="Cliquez pour naviguer"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect()
@@ -258,38 +394,13 @@ export default function App() {
           </div>
 
           {/* Titre de la diapo courante */}
-          <span className="hidden text-[11px] font-semibold text-slate-500 xl:inline truncate max-w-[150px]">
+          <span className="hidden text-[11px] font-semibold text-slate-500 md:inline truncate max-w-[180px]">
             {currentTitle}
           </span>
         </div>
 
-        {/* Accès direct aux diapositives */}
-        <nav
-          aria-label="Accès direct aux diapositives"
-          className="flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto py-1 xl:justify-center"
-        >
-          {slides.map((slide, index) => {
-            const isActive = index === currentSlide
-            return (
-              <button
-                key={slide.title}
-                type="button"
-                onClick={() => setCurrentSlide(index)}
-                title={`${String(index + 1).padStart(2, '0')} · ${slide.title}`}
-                className={`flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md border px-1.5 text-[11px] font-bold tabular-nums transition ${
-                  isActive
-                    ? 'border-teal-600 bg-teal-600 text-white shadow-xs'
-                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700'
-                }`}
-              >
-                {String(index + 1).padStart(2, '0')}
-              </button>
-            )
-          })}
-        </nav>
-
         {/* Navigation */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex items-center gap-2">
 
           <button
             onClick={previousSlide}

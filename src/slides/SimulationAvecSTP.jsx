@@ -53,23 +53,22 @@ const steps = [
 
 const logsByStep = [
   [
-    { time: '00:00:01', level: 'info', text: 'STP: Envoi BPDU Hello (Root=4096.001A.01) sur Gi0/1-2' },
-    { time: '00:00:02', level: 'info', text: 'SW2: RX BPDU meilleur Root ID depuis SW1 (4096 < 32768)' },
-    { time: '00:00:02', level: 'info', text: 'SW3: RX BPDU meilleur Root ID depuis SW1 (4096 < 32768)' },
+    { level: 'info', text: 'Chaque switch envoie des trames BPDU pour annoncer son Bridge ID.' },
+    { level: 'info', text: 'SW2 et SW3 comparent la priorité reçue depuis SW1 (4096) à la leur (32768).' },
+    { level: 'info', text: 'Les commutateurs identifient quel équipement possède le plus petit identifiant.' },
   ],
   [
-    { time: '00:00:04', level: 'success', text: '%SPANTREE-5-ROOTCHANGE: SW1 élu Root Bridge (BID 4096)' },
-    { time: '00:00:04', level: 'info', text: 'SW2/SW3: Mise à jour du Root ID -> 4096.001A.01' },
+    { level: 'success', text: 'SW1 possède la priorité la plus faible (4096) et devient le Root Bridge.' },
+    { level: 'info', text: 'SW2 et SW3 enregistrent SW1 comme référence centrale de la topologie.' },
   ],
   [
-    { time: '00:00:06', level: 'success', text: 'SW2: Gi0/1 sélectionné comme Root Port (Cost 4)' },
-    { time: '00:00:06', level: 'success', text: 'SW3: Gi0/1 sélectionné comme Root Port (Cost 4)' },
-    { time: '00:00:07', level: 'info', text: 'SW1: Gi0/1 & Gi0/2 -> Designated Port (FWD)' },
+    { level: 'success', text: 'SW2 et SW3 choisissent leur lien direct vers SW1 comme Root Port (coût = 4).' },
+    { level: 'info', text: 'Les ports de SW1 deviennent des Designated Ports en état Forwarding.' },
   ],
   [
-    { time: '00:00:09', level: 'warn', text: 'SW3: Détection segment redondant sur Gi0/2 (vs SW2)' },
-    { time: '00:00:10', level: 'warn', text: '%SPANTREE-6-PORT_STATE: SW3 Gi0/2 -> BLOCKING (ALT)' },
-    { time: '00:00:11', level: 'success', text: 'STP Convergé : Topologie sans boucle opérationnelle.' },
+    { level: 'warn', text: 'Sur le lien redondant SW2–SW3, SW3 a le Bridge ID le plus élevé.' },
+    { level: 'warn', text: 'Le port Gi0/2 de SW3 passe en état Blocking (Alternate) pour couper la boucle.' },
+    { level: 'success', text: 'Le réseau est convergé : aucune boucle et trafic parfaitement stable.' },
   ],
 ]
 
@@ -80,27 +79,27 @@ function TopologyCanvas({ step }) {
   const blocked = step >= 3
 
   return (
-    <svg viewBox="0 0 580 340" className="h-full w-full">
+    <svg viewBox="0 0 640 360" className="h-full w-full">
       <defs>
         <pattern id="grid-avec" width="24" height="24" patternUnits="userSpaceOnUse">
           <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" strokeWidth="1" />
         </pattern>
       </defs>
-      <rect width="580" height="340" fill="url(#grid-avec)" />
+      <rect width="640" height="360" fill="url(#grid-avec)" />
 
       {/* Liens Access vers Desktops */}
-      <line x1="125" y1="225" x2="55" y2="295" stroke="#94A3B8" strokeWidth="2.5" />
-      <line x1="455" y1="225" x2="525" y2="295" stroke="#94A3B8" strokeWidth="2.5" />
+      <line x1="155" y1="245" x2="58" y2="310" stroke="#94A3B8" strokeWidth="2.5" />
+      <line x1="485" y1="245" x2="582" y2="310" stroke="#94A3B8" strokeWidth="2.5" />
 
       {/* Liens SW1 - SW2 et SW1 - SW3 */}
       <line
-        x1="290" y1="64" x2="125" y2="225"
+        x1="320" y1="68" x2="155" y2="245"
         stroke={rolesAssigned ? '#0D9488' : '#3B82F6'}
         strokeWidth="4.5"
         strokeLinecap="round"
       />
       <line
-        x1="290" y1="64" x2="455" y2="225"
+        x1="320" y1="68" x2="485" y2="245"
         stroke={rolesAssigned ? '#0D9488' : '#3B82F6'}
         strokeWidth="4.5"
         strokeLinecap="round"
@@ -108,92 +107,89 @@ function TopologyCanvas({ step }) {
 
       {/* Lien redondant SW2 - SW3 */}
       <line
-        x1="125" y1="225" x2="455" y2="225"
+        x1="155" y1="245" x2="485" y2="245"
         stroke={blocked ? '#F59E0B' : '#94A3B8'}
         strokeWidth="4.5"
         strokeDasharray={blocked ? '9 7' : '0'}
         strokeLinecap="round"
       />
 
-      {/* Messages BPDU animés avec icône à l'étape 0 */}
+      {/* Messages BPDU animés à l'étape 0 */}
       {showBPDU && (
         <>
-          <AnimatedPacket xKeys={[290, 125]} yKeys={[64, 225]} label="BPDU" color="#0D9488" duration={1.5} />
-          <AnimatedPacket xKeys={[290, 455]} yKeys={[64, 225]} label="BPDU" color="#0D9488" duration={1.5} delay={0.25} />
-          <AnimatedPacket xKeys={[125, 455]} yKeys={[225, 225]} label="BPDU" color="#2563EB" duration={1.8} delay={0.5} />
+          <AnimatedPacket xKeys={[320, 155]} yKeys={[68, 245]} label="BPDU" color="#0D9488" duration={1.5} />
+          <AnimatedPacket xKeys={[320, 485]} yKeys={[68, 245]} label="BPDU" color="#0D9488" duration={1.5} delay={0.25} />
+          <AnimatedPacket xKeys={[155, 485]} yKeys={[245, 245]} label="BPDU" color="#2563EB" duration={1.8} delay={0.5} />
         </>
       )}
 
       {/* Trafic utilisateur sans boucle une fois convergé */}
       {blocked && (
         <AnimatedPacket
-          xKeys={[55, 125, 290, 455, 525]}
-          yKeys={[300, 225, 64, 225, 300]}
+          xKeys={[58, 155, 320, 485, 582]}
+          yKeys={[310, 245, 68, 245, 310]}
           label="DATA"
           color="#0D9488"
           duration={3.0}
         />
       )}
 
-      {/* Badges de ports */}
+      {/* Badges des 6 ports */}
       {rolesAssigned && (
         <>
-          <PortBadge x={228} y={114} port="Gi0/1" role="DP" state="fwd" />
-          <PortBadge x={352} y={114} port="Gi0/2" role="DP" state="fwd" />
-          <PortBadge x={175} y={172} port="Gi0/1" role="RP" state="fwd" />
-          <PortBadge x={405} y={172} port="Gi0/1" role="RP" state="fwd" />
-          <PortBadge x={218} y={225} port="Gi0/2" role="DP" state="fwd" />
+          <PortBadge x={258} y={132} port="Gi0/1" role="DP" state="fwd" />
+          <PortBadge x={382} y={132} port="Gi0/2" role="DP" state="fwd" />
+          <PortBadge x={212} y={182} port="Gi0/1" role="RP" state="fwd" />
+          <PortBadge x={428} y={182} port="Gi0/1" role="RP" state="fwd" />
+          <PortBadge x={268} y={245} port="Gi0/2" role="DP" state="fwd" />
         </>
       )}
 
       {blocked && (
-        <PortBadge x={358} y={225} port="Gi0/2" role="BLK" state="blk" />
+        <PortBadge x={372} y={245} port="Gi0/2" role="BLK" state="blk" />
       )}
 
       {/* Coûts de lien */}
       {rolesAssigned && (
         <>
-          <text x="148" y="132" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
-          <text x="432" y="132" textAnchor="end" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
+          <text x="165" y="148" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
+          <text x="475" y="148" textAnchor="end" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
         </>
       )}
 
       {/* Switches */}
       <SwitchNode
-        x={290}
-        y={64}
+        x={320}
+        y={68}
         name="SW1"
         mac="00:1A:01"
         priority="4096"
         isRoot={rootElected}
         cpu={11}
         status={rootElected ? 'root' : 'normal'}
-        ports={['up', 'up']}
       />
       <SwitchNode
-        x={125}
-        y={225}
+        x={155}
+        y={245}
         name="SW2"
         mac="00:1A:02"
         priority="32768"
         cpu={12}
         status="normal"
-        ports={['up', 'up']}
       />
       <SwitchNode
-        x={455}
-        y={225}
+        x={485}
+        y={245}
         name="SW3"
         mac="00:1A:03"
         priority="32768"
         cpu={10}
         status="normal"
-        ports={blocked ? ['up', 'blk'] : ['up', 'up']}
       />
 
       {/* Desktops */}
-      <DesktopNode x={55} y={300} name="PC-1" sub="VLAN 10" active={blocked} />
-      <DesktopNode x={525} y={300} name="PC-2" sub="VLAN 10" active={blocked} />
+      <DesktopNode x={58} y={310} name="PC-1" sub="VLAN 10" active={blocked} />
+      <DesktopNode x={582} y={310} name="PC-2" sub="VLAN 10" active={blocked} />
     </svg>
   )
 }

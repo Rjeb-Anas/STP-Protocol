@@ -43,19 +43,19 @@ const steps = [
 
 const logsByStep = [
   [
-    { time: '00:00:01', level: 'info', text: 'SW1(config)# no spanning-tree vlan 1' },
-    { time: '00:00:02', level: 'info', text: '%LINK-3-UPDOWN: Gi0/1, Gi0/2 changed state to up' },
-    { time: '00:00:03', level: 'warn', text: 'WARN: Aucune protection contre les boucles L2.' },
+    { level: 'info', text: 'Le protocole Spanning Tree (STP) est désactivé sur les trois switches.' },
+    { level: 'info', text: 'Toutes les liaisons physiques entre SW1, SW2 et SW3 sont actives simultanément.' },
+    { level: 'warn', text: 'Aucune protection n’empêche les trames de tourner en boucle.' },
   ],
   [
-    { time: '00:00:05', level: 'info', text: 'SW2: RX ARP Broadcast (FF:FF:FF:FF:FF:FF) on Fa0/1' },
-    { time: '00:00:05', level: 'warn', text: 'SW1/SW3: Flooding broadcast frame on Gi0/1, Gi0/2' },
-    { time: '00:00:06', level: 'warn', text: '%MAC_MOVE-4-NOTIF: Host 001A.2B3C flapping Gi0/1 <-> Gi0/2' },
+    { level: 'info', text: 'Un poste client envoie une requête ARP en diffusion (broadcast).' },
+    { level: 'warn', text: 'Chaque switch transfère la trame sur ses autres ports, créant une circulation infinie.' },
+    { level: 'warn', text: 'Les adresses MAC changent sans cesse de port dans les tables (MAC flapping).' },
   ],
   [
-    { time: '00:00:08', level: 'error', text: '%STORM-2-LIMIT: Broadcast rate > 95,000 pps on Gi0/1' },
-    { time: '00:00:09', level: 'error', text: '%SYS-2-CPUHOG: Switch CPU utilization at 99%' },
-    { time: '00:00:10', level: 'error', text: 'CRITICAL: Réseau saturé, perte totale de connectivité.' },
+    { level: 'error', text: 'Le trafic broadcast augmente de façon exponentielle sur tous les liens.' },
+    { level: 'error', text: 'Le processeur (CPU) des switches sature jusqu’à 99 %.' },
+    { level: 'error', text: 'Le réseau devient inutilisable : perte totale de connectivité.' },
   ],
 ]
 
@@ -65,51 +65,51 @@ function TopologyCanvas({ step }) {
   const cpu = step === 0 ? 14 : step === 1 ? 68 : 99
 
   return (
-    <svg viewBox="0 0 580 340" className="h-full w-full">
+    <svg viewBox="0 0 640 360" className="h-full w-full">
       <defs>
         <pattern id="grid-sans" width="24" height="24" patternUnits="userSpaceOnUse">
           <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" strokeWidth="1" />
         </pattern>
       </defs>
-      <rect width="580" height="340" fill="url(#grid-sans)" />
+      <rect width="640" height="360" fill="url(#grid-sans)" />
 
       {/* Liens Access vers Desktops */}
-      <line x1="125" y1="225" x2="55" y2="295" stroke="#94A3B8" strokeWidth="2.5" />
-      <line x1="455" y1="225" x2="525" y2="295" stroke="#94A3B8" strokeWidth="2.5" />
+      <line x1="155" y1="245" x2="58" y2="310" stroke="#94A3B8" strokeWidth="2.5" />
+      <line x1="485" y1="245" x2="582" y2="310" stroke="#94A3B8" strokeWidth="2.5" />
 
       {/* Liens physiques */}
       <line
-        x1="290" y1="64" x2="125" y2="225"
+        x1="320" y1="68" x2="155" y2="245"
         stroke={showStorm ? '#EF4444' : showLoop ? '#F59E0B' : '#3B82F6'}
         strokeWidth={showStorm ? '6' : '4.5'}
         strokeLinecap="round"
       />
       <line
-        x1="290" y1="64" x2="455" y2="225"
+        x1="320" y1="68" x2="485" y2="245"
         stroke={showStorm ? '#EF4444' : showLoop ? '#F59E0B' : '#3B82F6'}
         strokeWidth={showStorm ? '6' : '4.5'}
         strokeLinecap="round"
       />
       <line
-        x1="125" y1="225" x2="455" y2="225"
+        x1="155" y1="245" x2="485" y2="245"
         stroke={showStorm ? '#EF4444' : showLoop ? '#F59E0B' : '#3B82F6'}
         strokeWidth={showStorm ? '6' : '4.5'}
         strokeLinecap="round"
       />
 
-      {/* Messages ARP animés avec icône */}
+      {/* Messages ARP animés */}
       {showLoop && (
         <>
           <AnimatedPacket
-            xKeys={[55, 125, 290, 455, 125]}
-            yKeys={[295, 225, 64, 225, 225]}
+            xKeys={[58, 155, 320, 485, 155]}
+            yKeys={[310, 245, 68, 245, 245]}
             label="ARP"
             color="#EA580C"
             duration={showStorm ? 1.5 : 3.2}
           />
           <AnimatedPacket
-            xKeys={[290, 455, 125, 290]}
-            yKeys={[64, 225, 225, 64]}
+            xKeys={[320, 485, 155, 320]}
+            yKeys={[68, 245, 245, 68]}
             label="ARP"
             color="#F97316"
             duration={showStorm ? 1.3 : 2.8}
@@ -121,16 +121,16 @@ function TopologyCanvas({ step }) {
       {showStorm && (
         <>
           <AnimatedPacket
-            xKeys={[125, 455, 290, 125]}
-            yKeys={[225, 225, 64, 225]}
+            xKeys={[155, 485, 320, 155]}
+            yKeys={[245, 245, 68, 245]}
             label="STORM"
             color="#DC2626"
             duration={1.1}
             delay={0.2}
           />
           <AnimatedPacket
-            xKeys={[455, 125, 290, 455]}
-            yKeys={[225, 225, 64, 225]}
+            xKeys={[485, 155, 320, 485]}
+            yKeys={[245, 245, 68, 245]}
             label="STORM"
             color="#DC2626"
             duration={1.05}
@@ -139,54 +139,54 @@ function TopologyCanvas({ step }) {
         </>
       )}
 
-      {/* Badges de ports (tous FWD) */}
-      <PortBadge x={202} y={128} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
-      <PortBadge x={378} y={128} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
-      <PortBadge x={290} y={225} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      {/* Badges des 6 ports (tous en Forwarding / saturés lors de la tempête) */}
+      <PortBadge x={258} y={132} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={382} y={132} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={212} y={182} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={428} y={182} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={268} y={245} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={372} y={245} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
 
       {/* Switches */}
       <SwitchNode
-        x={290}
-        y={64}
+        x={320}
+        y={68}
         name="SW1"
         mac="00:1A:01"
         priority="32768"
         cpu={cpu}
         status={showStorm ? 'danger' : showLoop ? 'warning' : 'normal'}
-        ports={showStorm ? ['down', 'down'] : ['up', 'up']}
       />
       <SwitchNode
-        x={125}
-        y={225}
+        x={155}
+        y={245}
         name="SW2"
         mac="00:1A:02"
         priority="32768"
         cpu={cpu}
         status={showStorm ? 'danger' : showLoop ? 'warning' : 'normal'}
-        ports={showStorm ? ['down', 'down'] : ['up', 'up']}
       />
       <SwitchNode
-        x={455}
-        y={225}
+        x={485}
+        y={245}
         name="SW3"
         mac="00:1A:03"
         priority="32768"
         cpu={cpu}
         status={showStorm ? 'danger' : showLoop ? 'warning' : 'normal'}
-        ports={showStorm ? ['down', 'down'] : ['up', 'up']}
       />
 
       {/* Desktops */}
-      <DesktopNode x={55} y={300} name="PC-1" sub="VLAN 10" active={showLoop} />
-      <DesktopNode x={525} y={300} name="PC-2" sub="VLAN 10" />
+      <DesktopNode x={58} y={310} name="PC-1" sub="VLAN 10" active={showLoop} />
+      <DesktopNode x={582} y={310} name="PC-2" sub="VLAN 10" />
 
       {/* Alerte tempête au centre */}
       {showStorm && (
-        <g transform="translate(290, 168)">
+        <g transform="translate(320, 178)">
           <rect
-            x="-86"
+            x="-88"
             y="-22"
-            width="172"
+            width="176"
             height="44"
             rx="10"
             fill="#FEF2F2"

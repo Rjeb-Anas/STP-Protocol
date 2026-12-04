@@ -6,7 +6,7 @@ import {
   RotateCcw,
   Play,
   Pause,
-  Terminal,
+  FileText,
 } from 'lucide-react'
 
 /**
@@ -21,36 +21,43 @@ export function SwitchNode({
   isRoot = false,
   cpu = 12,
   status = 'normal', // 'normal' | 'root' | 'warning' | 'danger'
-  ports = ['up', 'up'],
 }) {
   const styles = {
     root: {
       fill: '#0F766E',
       stroke: '#0D9488',
+      text: '#FFFFFF',
       subText: '#CCFBF1',
+      iconBg: '#115E59',
       badgeBg: '#CCFBF1',
       badgeText: '#0F766E',
     },
     normal: {
       fill: '#FFFFFF',
       stroke: '#CBD5E1',
+      text: '#0F172A',
       subText: '#64748B',
+      iconBg: '#EFF6FF',
       badgeBg: '#F1F5F9',
-      badgeText: '#475569',
+      badgeText: '#334155',
     },
     warning: {
       fill: '#FFFBEB',
       stroke: '#F59E0B',
+      text: '#78350F',
       subText: '#B45309',
-      badgeBg: '#FEF3C7',
-      badgeText: '#B45309',
+      iconBg: '#FEF3C7',
+      badgeBg: '#FDE68A',
+      badgeText: '#92400E',
     },
     danger: {
       fill: '#FEF2F2',
       stroke: '#EF4444',
+      text: '#7F1D1D',
       subText: '#DC2626',
-      badgeBg: '#FEE2E2',
-      badgeText: '#DC2626',
+      iconBg: '#FEE2E2',
+      badgeBg: '#FECACA',
+      badgeText: '#991B1B',
     },
   }
 
@@ -58,124 +65,128 @@ export function SwitchNode({
   const isDark = status === 'root'
 
   return (
-    <g transform={`translate(${x - 74}, ${y - 34})`}>
-      {/* Halo pour Root Bridge ou alerte */}
+    <g transform={`translate(${x - 68}, ${y - 31})`}>
+      {/* Halo pour Root Bridge */}
       {isRoot && (
         <motion.rect
-          x="-6"
-          y="-6"
-          width="160"
-          height="80"
-          rx="16"
+          x="-5"
+          y="-5"
+          width="146"
+          height="72"
+          rx="14"
           fill="none"
           stroke="#14B8A6"
           strokeWidth="2"
           strokeDasharray="6 4"
-          animate={{ opacity: [0.35, 0.85, 0.35] }}
+          animate={{ opacity: [0.35, 0.9, 0.35] }}
           transition={{ duration: 2.2, repeat: Infinity }}
         />
       )}
 
-      {/* Corps du switch */}
+      {/* Carte simple et claire (comme PC-1 / PC-2) */}
       <rect
         x="0"
         y="0"
-        width="148"
-        height="68"
-        rx="12"
+        width="136"
+        height="62"
+        rx="10"
         fill={s.fill}
         stroke={s.stroke}
-        strokeWidth="2"
-        filter="drop-shadow(0 4px 6px rgba(15, 23, 42, 0.06))"
+        strokeWidth="1.8"
+        filter="drop-shadow(0 3px 6px rgba(15, 23, 42, 0.07))"
       />
 
-      {/* Barre supérieure technique */}
-      <rect
-        x="10"
-        y="10"
-        width="28"
-        height="16"
-        rx="4"
-        fill={isDark ? 'rgba(255,255,255,0.16)' : '#F1F5F9'}
-      />
-      {/* LEDs de ports */}
-      {ports.map((p, idx) => {
-        const ledColor =
-          p === 'up'
-            ? '#22C55E'
-            : p === 'blk'
-            ? '#F59E0B'
-            : p === 'down'
-            ? '#EF4444'
-            : '#94A3B8'
-        return (
-          <circle
-            key={idx}
-            cx={18 + idx * 10}
-            cy="18"
-            r="3"
-            fill={ledColor}
-          />
-        )
-      })}
+      {/* Icône simple de Switch (flèches ↔) */}
+      <g transform="translate(10, 10)">
+        <rect x="0" y="0" width="26" height="20" rx="5" fill={s.iconBg} stroke={s.stroke} strokeWidth="1" />
+        <path
+          d="M5 7 H19 M16 4.5 L19.5 7 L16 9.5"
+          fill="none"
+          stroke={isDark ? '#5EEAD4' : '#0D9488'}
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M21 13 H7 M10 10.5 L6.5 13 L10 15.5"
+          fill="none"
+          stroke={isDark ? '#99F6E4' : '#2563EB'}
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
 
-      {/* Badge rôle / priorité */}
+      {/* Nom du switch */}
+      <text
+        x="43"
+        y="24"
+        fontSize="13.5"
+        fontWeight="900"
+        fill={s.text}
+      >
+        {name}
+      </text>
+
+      {/* Badge ROOT ou Priorité */}
       <rect
         x="82"
-        y="9"
-        width="56"
-        height="18"
+        y="11"
+        width="45"
+        height="16"
         rx="5"
         fill={s.badgeBg}
       />
       <text
-        x="110"
-        y="21"
+        x="104.5"
+        y="22"
         textAnchor="middle"
-        fontSize="9"
-        fontWeight="700"
+        fontSize="8.5"
+        fontWeight="800"
         fill={s.badgeText}
       >
         {isRoot ? 'ROOT' : `P:${priority}`}
       </text>
 
-      {/* Nom et MAC */}
+      {/* MAC & CPU en bas */}
       <text
-        x="12"
-        y="43"
-        fontSize="14"
-        fontWeight="800"
-        fill={isDark ? '#FFFFFF' : '#0F172A'}
-      >
-        {name}
-      </text>
-      <text
-        x="136"
-        y="43"
-        textAnchor="end"
-        fontSize="9"
+        x="10"
+        y="46"
+        fontSize="8.5"
+        fontWeight="600"
         fontFamily="monospace"
         fill={s.subText}
       >
         {mac}
       </text>
+      <text
+        x="126"
+        y="46"
+        textAnchor="end"
+        fontSize="8.5"
+        fontWeight="700"
+        fontFamily="monospace"
+        fill={cpu > 80 ? '#DC2626' : s.subText}
+      >
+        CPU {cpu}%
+      </text>
 
-      {/* Barre CPU */}
+      {/* Barre CPU fine */}
       <rect
-        x="12"
-        y="53"
-        width="124"
-        height="5"
-        rx="2.5"
-        fill={isDark ? 'rgba(255,255,255,0.2)' : '#E2E8F0'}
+        x="10"
+        y="52"
+        width="116"
+        height="4"
+        rx="2"
+        fill={isDark ? 'rgba(255,255,255,0.22)' : '#E2E8F0'}
       />
       <motion.rect
-        x="12"
-        y="53"
-        height="5"
-        rx="2.5"
+        x="10"
+        y="52"
+        height="4"
+        rx="2"
         fill={cpu > 80 ? '#EF4444' : cpu > 45 ? '#F59E0B' : isDark ? '#5EEAD4' : '#0D9488'}
-        animate={{ width: Math.max(8, (124 * Math.min(cpu, 100)) / 100) }}
+        animate={{ width: Math.max(8, (116 * Math.min(cpu, 100)) / 100) }}
         transition={{ duration: 0.45 }}
       />
     </g>
@@ -187,10 +198,10 @@ export function SwitchNode({
  */
 export function PortBadge({ x, y, port, role, state = 'fwd' }) {
   const palette = {
-    fwd: { bg: '#DCFCE7', border: '#86EFAC', text: '#15803D' },
-    blk: { bg: '#FEF3C7', border: '#FCD34D', text: '#B45309' },
-    down: { bg: '#FEE2E2', border: '#FCA5A5', text: '#DC2626' },
-    neutral: { bg: '#F1F5F9', border: '#CBD5E1', text: '#475569' },
+    fwd: { bg: '#ECFDF5', border: '#10B981', text: '#065F46', dot: '#10B981' },
+    blk: { bg: '#FFFBEB', border: '#F59E0B', text: '#92400E', dot: '#F59E0B' },
+    down: { bg: '#FEF2F2', border: '#EF4444', text: '#991B1B', dot: '#EF4444' },
+    neutral: { bg: '#F8FAFC', border: '#94A3B8', text: '#334155', dot: '#64748B' },
   }
   const c = palette[state] || palette.neutral
   const label = role ? `${port} · ${role}` : port
@@ -198,21 +209,23 @@ export function PortBadge({ x, y, port, role, state = 'fwd' }) {
   return (
     <g transform={`translate(${x}, ${y})`}>
       <rect
-        x="-34"
-        y="-11"
-        width="68"
-        height="22"
-        rx="6"
+        x="-40"
+        y="-12"
+        width="80"
+        height="24"
+        rx="7"
         fill={c.bg}
         stroke={c.border}
-        strokeWidth="1.5"
+        strokeWidth="1.6"
+        filter="drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08))"
       />
+      <circle cx="-30" cy="0" r="3" fill={c.dot} />
       <text
-        x="0"
+        x="4"
         y="3.5"
         textAnchor="middle"
         fontSize="9.5"
-        fontWeight="700"
+        fontWeight="800"
         fontFamily="monospace"
         fill={c.text}
       >
@@ -509,34 +522,41 @@ export default function SimulationLayout({
             </motion.div>
           </AnimatePresence>
 
-          {/* Console / Journal d'événements STP */}
-          <div className="flex min-h-[110px] flex-1 flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900 text-slate-100">
-            <div className="flex shrink-0 items-center justify-between border-b border-slate-800 px-3 py-1.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-400">
-                <Terminal size={12} className="text-teal-400" />
-                <span>Console STP / Syslog</span>
+          {/* Points clés / Texte à lire */}
+          <div className="flex min-h-[110px] flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="flex shrink-0 items-center justify-between border-b border-slate-100 bg-slate-50/70 px-3.5 py-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                <FileText size={14} className={t.text} />
+                <span>Points clés à retenir</span>
               </div>
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className={`h-2 w-2 rounded-full ${t.bar}`} />
             </div>
-            <div className="flex-1 space-y-1 overflow-y-auto p-2.5 font-mono text-[10.5px] leading-relaxed">
-              {logs.map((log, i) => (
-                <div
-                  key={i}
-                  className={
-                    log.level === 'error'
-                      ? 'text-red-400'
-                      : log.level === 'warn'
-                      ? 'text-amber-300'
-                      : log.level === 'success'
-                      ? 'text-emerald-400'
-                      : 'text-slate-300'
-                  }
-                >
-                  <span className="text-slate-500">[{log.time}] </span>
-                  {log.text}
-                </div>
-              ))}
-            </div>
+            <ul className="flex-1 space-y-2 overflow-y-auto p-3.5 text-xs leading-relaxed text-slate-700 sm:text-[13px]">
+              {logs.map((log, i) => {
+                const dotColor =
+                  log.level === 'error'
+                    ? 'bg-red-500'
+                    : log.level === 'warn'
+                    ? 'bg-amber-500'
+                    : log.level === 'success'
+                    ? 'bg-emerald-500'
+                    : 'bg-blue-500'
+                const textColor =
+                  log.level === 'error'
+                    ? 'font-semibold text-red-700'
+                    : log.level === 'warn'
+                    ? 'font-medium text-amber-800'
+                    : log.level === 'success'
+                    ? 'font-semibold text-emerald-800'
+                    : 'text-slate-700'
+                return (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${dotColor}`} />
+                    <span className={textColor}>{log.text}</span>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
 
           {/* Liste cliquable des étapes */}
