@@ -191,7 +191,12 @@ export default function Introduction() {
             <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
               Présenté par
             </p>
-            <p className="text-xs font-semibold text-slate-800"></p>
+            <ul className="mt-0.5 space-y-0.5 text-xs font-semibold text-slate-800">
+              <li>• Rjeb Anass</li>
+              <li>• Kazzaz Youssef</li>
+              <li>• Ibourk Meryem</li>
+              <li>• Ismaili Alaoui Wijdane</li>
+            </ul>
           </div>
         </div>
 
@@ -203,13 +208,15 @@ export default function Introduction() {
             <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
               Encadré par
             </p>
-            <p className="text-xs font-semibold text-slate-800"></p>
+            <p className="text-xs font-semibold text-slate-800">
+              Pr. Mrabti Fatiha
+            </p>
           </div>
         </div>
 
         <div className="flex items-center justify-between border-t border-slate-100 pt-2 sm:justify-end sm:border-t-0 sm:pt-0">
           <span className="text-[11px] font-bold tabular-nums text-slate-500">
-            01 / 22
+            01 / 23
           </span>
         </div>
       </motion.footer>

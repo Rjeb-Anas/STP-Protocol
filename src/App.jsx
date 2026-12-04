@@ -33,6 +33,7 @@ import SimulationAvecSTP from './slides/SimulationAvecSTP'
 import LinkFailure from './slides/LinkFailure'
 import Analysis from './slides/Analysis'
 import Conclusion from './slides/Conclusion'
+import PacketTracerDemo from './slides/PacketTracerDemo'
 
 // Liste des diapositives avec leur titre affiché dans le footer
 const slides = [
@@ -58,6 +59,7 @@ const slides = [
   { component: LinkFailure,        title: 'Simulation — Panne' },
   { component: Analysis,           title: 'Analyse comparative' },
   { component: Conclusion,         title: 'Conclusion' },
+  { component: PacketTracerDemo,   title: 'Simulation Packet Tracer' },
 ]
 
 // Indices des diapositives qui possèdent leurs propres étapes
@@ -225,10 +227,10 @@ export default function App() {
       </section>
 
       {/* Barre inférieure */}
-      <footer className="flex h-13 shrink-0 items-center justify-between border-t border-slate-200 bg-white px-3 text-slate-800 sm:px-5 md:px-8">
+      <footer className="flex h-13 shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white px-3 text-slate-800 sm:px-5 md:px-8">
 
         {/* Progression */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <span className="text-xs font-bold tabular-nums text-slate-600">
             {String(currentSlide + 1).padStart(2, '0')}
             {' / '}
@@ -237,7 +239,7 @@ export default function App() {
 
           {/* Barre de progression cliquable */}
           <div
-            className="relative h-1.5 w-24 cursor-pointer overflow-hidden rounded-full bg-slate-200 md:w-44"
+            className="relative hidden h-1.5 w-20 cursor-pointer overflow-hidden rounded-full bg-slate-200 sm:block lg:w-32"
             title="Cliquez pour naviguer"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect()
@@ -256,13 +258,38 @@ export default function App() {
           </div>
 
           {/* Titre de la diapo courante */}
-          <span className="hidden text-[11px] font-semibold text-slate-500 md:inline truncate max-w-[180px]">
+          <span className="hidden text-[11px] font-semibold text-slate-500 xl:inline truncate max-w-[150px]">
             {currentTitle}
           </span>
         </div>
 
+        {/* Accès direct aux diapositives */}
+        <nav
+          aria-label="Accès direct aux diapositives"
+          className="flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto py-1 xl:justify-center"
+        >
+          {slides.map((slide, index) => {
+            const isActive = index === currentSlide
+            return (
+              <button
+                key={slide.title}
+                type="button"
+                onClick={() => setCurrentSlide(index)}
+                title={`${String(index + 1).padStart(2, '0')} · ${slide.title}`}
+                className={`flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md border px-1.5 text-[11px] font-bold tabular-nums transition ${
+                  isActive
+                    ? 'border-teal-600 bg-teal-600 text-white shadow-xs'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700'
+                }`}
+              >
+                {String(index + 1).padStart(2, '0')}
+              </button>
+            )
+          })}
+        </nav>
+
         {/* Navigation */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
 
           <button
             onClick={previousSlide}
