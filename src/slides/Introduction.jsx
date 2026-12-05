@@ -79,7 +79,7 @@ export default function Introduction() {
             Année 2026–2027
           </span>
           <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold tabular-nums text-slate-500">
-            01 / 23
+            01 / 22
           </span>
         </div>
       </motion.header>

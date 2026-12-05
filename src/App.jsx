@@ -34,7 +34,6 @@ import SimulationAvecSTP from './slides/SimulationAvecSTP'
 import LinkFailure from './slides/LinkFailure'
 import Analysis from './slides/Analysis'
 import Conclusion from './slides/Conclusion'
-import PacketTracerDemo from './slides/PacketTracerDemo'
 
 // Liste des diapositives avec leur titre affiché dans le footer
 const slides = [
@@ -60,7 +59,6 @@ const slides = [
   { component: LinkFailure,        title: 'Simulation — Panne' },
   { component: Analysis,           title: 'Analyse comparative' },
   { component: Conclusion,         title: 'Conclusion' },
-  { component: PacketTracerDemo,   title: 'Simulation Packet Tracer' },
 ]
 
 // Indices des diapositives qui possèdent leurs propres étapes
