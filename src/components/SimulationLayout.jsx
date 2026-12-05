@@ -393,12 +393,12 @@ export default function SimulationLayout({
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault()
         e.stopPropagation()
         onNext()
       }
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault()
         e.stopPropagation()
         onPrev()
@@ -451,51 +451,8 @@ export default function SimulationLayout({
       </div>
 
       {/* Contenu principal */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3.5 lg:grid-cols-[1.55fr_1fr]">
-        {/* Colonne gauche : Topologie + Télémétrie */}
-        <div className="flex min-h-[290px] flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-          <div className="flex shrink-0 items-center justify-between gap-2">
-            <span className="text-xs font-bold text-slate-700">
-              Topologie interactive
-            </span>
-            <div className="flex items-center gap-2">
-              {badge}
-            </div>
-          </div>
-
-          {/* Canvas SVG */}
-          <div className="relative flex aspect-[16/10] min-h-[200px] w-full flex-1 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white sm:aspect-auto sm:min-h-[250px]">
-            {diagram}
-          </div>
-
-          {/* Légende */}
-          {legend && (
-            <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 text-[11px] text-slate-500">
-              {legend}
-            </div>
-          )}
-
-          {/* Télémétrie en direct */}
-          {metrics.length > 0 && (
-            <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4">
-              {metrics.map((m, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5"
-                >
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    {m.label}
-                  </p>
-                  <p className={`mt-0.5 text-xs font-extrabold tabular-nums ${m.color || 'text-slate-900'}`}>
-                    {m.value}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Colonne droite : Étape + Console IOS + Timeline */}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3.5 lg:grid-cols-[1fr_1.55fr]">
+        {/* Colonne gauche : Étape + Points clés + Timeline */}
         <div className="flex min-h-0 flex-col gap-2.5">
           {/* Explication de l'étape */}
           <AnimatePresence mode="wait">
@@ -589,6 +546,49 @@ export default function SimulationLayout({
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Colonne droite : Topologie + Télémétrie */}
+        <div className="flex min-h-[290px] flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+          <div className="flex shrink-0 items-center justify-between gap-2">
+            <span className="text-xs font-bold text-slate-700">
+              Topologie interactive
+            </span>
+            <div className="flex items-center gap-2">
+              {badge}
+            </div>
+          </div>
+
+          {/* Canvas SVG */}
+          <div className="relative flex aspect-[16/10] min-h-[200px] w-full flex-1 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white sm:aspect-auto sm:min-h-[250px]">
+            {diagram}
+          </div>
+
+          {/* Légende */}
+          {legend && (
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 text-[11px] text-slate-500">
+              {legend}
+            </div>
+          )}
+
+          {/* Télémétrie en direct */}
+          {metrics.length > 0 && (
+            <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4">
+              {metrics.map((m, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5"
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    {m.label}
+                  </p>
+                  <p className={`mt-0.5 text-xs font-extrabold tabular-nums ${m.color || 'text-slate-900'}`}>
+                    {m.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

@@ -141,7 +141,7 @@ export default function App() {
     }
   }, [started])
 
-  // Navigation clavier pour les diapositives normales + touche B pour le menu
+  // Navigation clavier pour les diapositives normales + touches B et : pour le menu
   useEffect(() => {
     if (!started) return
 
@@ -149,8 +149,9 @@ export default function App() {
       const tag = event.target?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA') return
 
-      if (event.key === 'b' || event.key === 'B') {
+      if (event.key === 'b' || event.key === 'B' || event.key === ':') {
         event.preventDefault()
+        event.stopPropagation()
         if (menuOpen) {
           setCurrentSlide(menuIndex)
           setMenuOpen(false)
@@ -162,13 +163,22 @@ export default function App() {
       }
 
       if (menuOpen) {
+        event.stopPropagation()
         if (event.key === 'Escape') {
           event.preventDefault()
           setMenuOpen(false)
-        } else if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        } else if (
+          event.key === 'ArrowDown' ||
+          event.key === 'ArrowRight' ||
+          event.key === 'PageDown'
+        ) {
           event.preventDefault()
           setMenuIndex((prev) => (prev + 1) % totalSlides)
-        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        } else if (
+          event.key === 'ArrowUp' ||
+          event.key === 'ArrowLeft' ||
+          event.key === 'PageUp'
+        ) {
           event.preventDefault()
           setMenuIndex((prev) => (prev - 1 + totalSlides) % totalSlides)
         } else if (event.key === 'Enter') {
@@ -179,24 +189,32 @@ export default function App() {
         return
       }
 
-      // Les simulations gèrent elles-mêmes les flèches
+      // Les simulations gèrent elles-mêmes les flèches et PageUp/PageDown
       if (simulationSlides.includes(currentSlide)) return
 
-      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      if (
+        event.key === 'ArrowDown' ||
+        event.key === 'ArrowRight' ||
+        event.key === 'PageDown'
+      ) {
         event.preventDefault()
         nextSlide()
       }
 
-      if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      if (
+        event.key === 'ArrowUp' ||
+        event.key === 'ArrowLeft' ||
+        event.key === 'PageUp'
+      ) {
         event.preventDefault()
         previousSlide()
       }
     }
 
-    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('keydown', handleKeyDown, true)
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keydown', handleKeyDown, true)
     }
   }, [started, currentSlide, menuOpen, menuIndex, totalSlides, nextSlide, previousSlide])
 
@@ -244,13 +262,13 @@ export default function App() {
                 return !prev
               })
             }
-            title="Ouvrir le menu des diapositives (touche B)"
+            title="Ouvrir le menu des diapositives (touche B ou :)"
             className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
           >
             <Menu size={15} />
             <span className="hidden sm:inline">Menu</span>
             <kbd className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500">
-              B
+              B / :
             </kbd>
           </button>
 
