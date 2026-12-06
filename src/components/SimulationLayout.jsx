@@ -479,41 +479,44 @@ export default function SimulationLayout({
             </motion.div>
           </AnimatePresence>
 
-          {/* Points clés / Texte à lire */}
-          <div className="flex min-h-[110px] flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
+          {/* Paragraphes détaillés à lire */}
+          <div className="flex min-h-[120px] flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="flex shrink-0 items-center justify-between border-b border-slate-100 bg-slate-50/70 px-3.5 py-2">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
                 <FileText size={14} className={t.text} />
-                <span>Points clés à retenir</span>
+                <span>Explication à lire</span>
               </div>
               <span className={`h-2 w-2 rounded-full ${t.bar}`} />
             </div>
-            <ul className="flex-1 space-y-2 overflow-y-auto p-3.5 text-xs leading-relaxed text-slate-700 sm:text-[13px]">
-              {logs.map((log, i) => {
-                const dotColor =
-                  log.level === 'error'
-                    ? 'bg-red-500'
-                    : log.level === 'warn'
-                    ? 'bg-amber-500'
-                    : log.level === 'success'
-                    ? 'bg-emerald-500'
-                    : 'bg-blue-500'
-                const textColor =
-                  log.level === 'error'
-                    ? 'font-semibold text-red-700'
-                    : log.level === 'warn'
-                    ? 'font-medium text-amber-800'
-                    : log.level === 'success'
-                    ? 'font-semibold text-emerald-800'
-                    : 'text-slate-700'
-                return (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${dotColor}`} />
-                    <span className={textColor}>{log.text}</span>
-                  </li>
-                )
-              })}
-            </ul>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={step}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
+                className="flex-1 space-y-2.5 overflow-y-auto p-3.5 text-xs leading-relaxed text-slate-700 sm:text-[13px]"
+              >
+                {logs.map((log, i) => {
+                  const borderAccent =
+                    log.level === 'error'
+                      ? 'border-l-red-500 bg-red-50/40 text-red-950'
+                      : log.level === 'warn'
+                      ? 'border-l-amber-500 bg-amber-50/40 text-amber-950'
+                      : log.level === 'success'
+                      ? 'border-l-emerald-500 bg-emerald-50/40 text-emerald-950'
+                      : 'border-l-slate-300 bg-slate-50/50 text-slate-700'
+                  return (
+                    <p
+                      key={i}
+                      className={`rounded-r-lg border-l-2 px-3 py-2 text-justify ${borderAccent}`}
+                    >
+                      {log.text}
+                    </p>
+                  )
+                })}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Liste cliquable des étapes */}

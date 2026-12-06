@@ -53,20 +53,44 @@ const steps = [
 
 const logsByStep = [
   [
-    { level: 'success', text: 'La topologie STP est stable : SW3 garde son port Gi0/2 bloqué en réserve.' },
-    { level: 'info', text: 'Le trafic entre SW2 et SW1 passe directement par le Root Port principal.' },
+    {
+      level: 'success',
+      text: 'En fonctionnement normal, PC-1 joint le serveur en passant directement par SW2 puis SW1 grâce au Root Port actif, avec un coût total minimal.',
+    },
+    {
+      level: 'info',
+      text: 'Pendant ce temps, la liaison entre SW2 et SW3 reste en veille (Blocking sur SW3 Gi0/2) : elle ne transporte pas de données utilisateur mais continue d’écouter les BPDU.',
+    },
   ],
   [
-    { level: 'error', text: 'La liaison directe entre SW1 et SW2 est coupée (panne physique).' },
-    { level: 'warn', text: 'SW2 détecte la perte de son Root Port et envoie une alerte TCN vers SW3.' },
+    {
+      level: 'error',
+      text: 'Lorsqu’une coupure physique survient entre SW1 et SW2, le port Gi0/1 de SW2 tombe immédiatement à l’état DOWN et ne reçoit plus aucune trame BPDU du Root Bridge.',
+    },
+    {
+      level: 'warn',
+      text: 'SW2 émet alors un message de changement de topologie (TCN) vers SW3 pour signaler la perte de son chemin principal et déclencher le recalcul de l’arbre.',
+    },
   ],
   [
-    { level: 'warn', text: 'STP recalcule la topologie : le port bloqué Gi0/2 passe en Listening puis Learning.' },
-    { level: 'info', text: 'SW2 sélectionne le chemin via SW3 comme nouveau chemin vers le Root Bridge.' },
+    {
+      level: 'warn',
+      text: 'Pour éviter toute boucle temporaire pendant la reconvergence, STP fait transiter le port de secours SW3 Gi0/2 par les états intermédiaires Listening puis Learning.',
+    },
+    {
+      level: 'info',
+      text: 'Durant cette phase, les switches mettent à jour leurs tables d’adresses MAC et sélectionnent SW2 Gi0/2 comme nouveau Root Port avec un coût cumulé de 8.',
+    },
   ],
   [
-    { level: 'success', text: 'Le port Gi0/2 passe en Forwarding : le lien de secours devient actif.' },
-    { level: 'success', text: 'La connectivité SW2 → SW3 → SW1 est rétablie automatiquement sans boucle.' },
+    {
+      level: 'success',
+      text: 'Une fois la transition terminée, le lien SW2–SW3 passe en état Forwarding et prend le relais automatiquement sans aucune action de l’administrateur.',
+    },
+    {
+      level: 'success',
+      text: 'Les échanges entre PC-1 et le serveur reprennent via le chemin alternatif SW2 → SW3 → SW1 tout en maintenant une topologie sans boucle.',
+    },
   ],
 ]
 

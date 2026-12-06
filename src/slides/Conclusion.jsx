@@ -16,7 +16,8 @@ const pillars = [
     icon: Layers,
     tag: '802.1Q',
     title: 'Segmentation VLAN',
-    description: 'Domains de diffusion isolés et flux cloisonnés par service.',
+    description:
+      'Les VLAN isolent les domaines de broadcast et séparent les flux par service. Associés aux liens Trunk 802.1Q, ils renforcent la sécurité et optimisent la bande passante.',
     metric: 'Sécurité & performance',
     color: 'blue',
   },
@@ -24,7 +25,8 @@ const pillars = [
     icon: ShieldCheck,
     tag: '802.1D / w',
     title: 'Zéro boucle L2',
-    description: 'Élection du Root Bridge et blocage logique des liens redondants.',
+    description:
+      'Grâce aux trames BPDU, STP élit un Root Bridge et bloque logiquement les ports redondants. Cela évite les tempêtes de broadcast et l’instabilité des tables MAC.',
     metric: 'Topologie stable',
     color: 'teal',
   },
@@ -32,7 +34,8 @@ const pillars = [
     icon: GitBranch,
     tag: 'Failover',
     title: 'Haute disponibilité',
-    description: 'Basculement automatique vers le lien de secours en cas de panne.',
+    description:
+      'En cas de coupure d’un lien principal, STP réactive automatiquement le chemin de secours. Avec RSTP (802.1w), la reprise s’effectue en moins d’une seconde.',
     metric: 'RSTP : < 1 seconde',
     color: 'emerald',
   },
@@ -72,10 +75,10 @@ export default function Conclusion() {
       section="Fin de présentation · Bilan"
       badge="Synthèse"
       title="Conclusion & Bonnes pratiques"
-      subtitle="Concevoir un réseau commuté performant, sécurisé et tolérant aux pannes."
+      subtitle="Un réseau commuté performant, sécurisé et tolérant aux pannes."
       slideNumber={22}
     >
-      {/* Message clé clair */}
+      {/* Message clé court */}
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -85,9 +88,9 @@ export default function Conclusion() {
         <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-teal-700">
           À retenir
         </p>
-        <h2 className="text-base font-extrabold leading-snug text-slate-900 sm:text-xl">
-          Les <span className="text-blue-600">VLAN</span> structurent et isolent le réseau ;{' '}
-          <span className="text-teal-600">STP</span> garantit la redondance sans boucle.
+        <h2 className="text-sm font-extrabold leading-relaxed text-slate-900 sm:text-base">
+          Les <span className="text-blue-600">VLAN (802.1Q)</span> structurent et isolent les flux du réseau local, tandis que{' '}
+          <span className="text-teal-600">STP</span> élimine les boucles tout en préservant la tolérance aux pannes.
         </h2>
       </motion.div>
 
@@ -154,7 +157,7 @@ export default function Conclusion() {
         ))}
       </div>
 
-      {/* Remerciements & Questions */}
+      {/* Remerciements & Logo FST */}
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -174,7 +177,7 @@ export default function Conclusion() {
               Merci pour votre attention
             </p>
             <p className="text-xs font-medium text-teal-700">
-              Place aux questions et à la démonstration pratique
+              Place aux questions
             </p>
           </div>
         </div>

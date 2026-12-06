@@ -53,22 +53,44 @@ const steps = [
 
 const logsByStep = [
   [
-    { level: 'info', text: 'Chaque switch envoie des trames BPDU pour annoncer son Bridge ID.' },
-    { level: 'info', text: 'SW2 et SW3 comparent la priorité reçue depuis SW1 (4096) à la leur (32768).' },
-    { level: 'info', text: 'Les commutateurs identifient quel équipement possède le plus petit identifiant.' },
+    {
+      level: 'info',
+      text: 'Dès l’activation de STP, les commutateurs s’échangent toutes les 2 secondes des trames de contrôle appelées BPDU afin de partager leur identifiant unique (Bridge ID).',
+    },
+    {
+      level: 'info',
+      text: 'Au départ, chaque équipement se considère comme racine du réseau, puis compare son propre Bridge ID à ceux annoncés par ses voisins directs.',
+    },
   ],
   [
-    { level: 'success', text: 'SW1 possède la priorité la plus faible (4096) et devient le Root Bridge.' },
-    { level: 'info', text: 'SW2 et SW3 enregistrent SW1 comme référence centrale de la topologie.' },
+    {
+      level: 'success',
+      text: 'SW1 annonce une priorité configurée à 4096, nettement inférieure à la valeur par défaut (32768) utilisée par SW2 et SW3. Il remporte donc immédiatement l’élection.',
+    },
+    {
+      level: 'info',
+      text: 'Une fois reconnu comme Root Bridge, SW1 devient le point de référence central à partir duquel tous les autres commutateurs calculent leurs distances.',
+    },
   ],
   [
-    { level: 'success', text: 'SW2 et SW3 choisissent leur lien direct vers SW1 comme Root Port (coût = 4).' },
-    { level: 'info', text: 'Les ports de SW1 deviennent des Designated Ports en état Forwarding.' },
+    {
+      level: 'success',
+      text: 'Sur SW2 et SW3, le port offrant le coût cumulé le plus faible vers la racine (ici un lien direct à coût 4) est désigné comme Root Port pour acheminer le trafic.',
+    },
+    {
+      level: 'info',
+      text: 'En parallèle, tous les ports situés sur le Root Bridge (SW1) prennent le rôle de Designated Port et restent en état Forwarding pour distribuer les trames.',
+    },
   ],
   [
-    { level: 'warn', text: 'Sur le lien redondant SW2–SW3, SW3 a le Bridge ID le plus élevé.' },
-    { level: 'warn', text: 'Le port Gi0/2 de SW3 passe en état Blocking (Alternate) pour couper la boucle.' },
-    { level: 'success', text: 'Le réseau est convergé : aucune boucle et trafic parfaitement stable.' },
+    {
+      level: 'warn',
+      text: 'Sur le segment redondant reliant SW2 et SW3, STP compare les Bridge ID des deux switches : SW3 ayant l’identifiant le plus élevé, son port Gi0/2 passe en état Blocking.',
+    },
+    {
+      level: 'success',
+      text: 'La boucle logique est désormais coupée tout en conservant le câble de secours prêt : PC-1 communique avec PC-2 via SW1 avec un CPU parfaitement stable.',
+    },
   ],
 ]
 

@@ -43,19 +43,34 @@ const steps = [
 
 const logsByStep = [
   [
-    { level: 'info', text: 'Le protocole Spanning Tree (STP) est désactivé sur les trois switches.' },
-    { level: 'info', text: 'Toutes les liaisons physiques entre SW1, SW2 et SW3 sont actives simultanément.' },
-    { level: 'warn', text: 'Aucune protection n’empêche les trames de tourner en boucle.' },
+    {
+      level: 'info',
+      text: 'Dans cette configuration initiale, les trois commutateurs sont reliés en triangle par des câbles redondants, mais aucun mécanisme de contrôle n’est activé sur leurs interfaces.',
+    },
+    {
+      level: 'warn',
+      text: 'Comme les trames Ethernet ne possèdent pas de compteur de durée de vie (TTL), la moindre diffusion sur ce réseau maillé risque de circuler indéfiniment.',
+    },
   ],
   [
-    { level: 'info', text: 'Un poste client envoie une requête ARP en diffusion (broadcast).' },
-    { level: 'warn', text: 'Chaque switch transfère la trame sur ses autres ports, créant une circulation infinie.' },
-    { level: 'warn', text: 'Les adresses MAC changent sans cesse de port dans les tables (MAC flapping).' },
+    {
+      level: 'info',
+      text: 'Lorsque PC-1 cherche à joindre PC-2, il émet une requête ARP en diffusion. Par défaut, un switch répercute toute trame broadcast vers l’ensemble de ses autres ports actifs.',
+    },
+    {
+      level: 'warn',
+      text: 'SW1 et SW3 reçoivent donc la même trame par deux chemins différents et la renvoient en boucle, ce qui perturbe l’apprentissage des adresses MAC sur chaque port.',
+    },
   ],
   [
-    { level: 'error', text: 'Le trafic broadcast augmente de façon exponentielle sur tous les liens.' },
-    { level: 'error', text: 'Le processeur (CPU) des switches sature jusqu’à 99 %.' },
-    { level: 'error', text: 'Le réseau devient inutilisable : perte totale de connectivité.' },
+    {
+      level: 'error',
+      text: 'À chaque tour de boucle, le nombre de trames dupliquées augmente de manière exponentielle et consomme toute la bande passante disponible entre les commutateurs.',
+    },
+    {
+      level: 'error',
+      text: 'Le processeur des équipements atteint rapidement 99 % d’utilisation : les utilisateurs perdent totalement l’accès au réseau alors qu’aucun câble n’est débranché.',
+    },
   ],
 ]
 
