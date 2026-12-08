@@ -5,193 +5,198 @@ import {
   Zap,
   CheckCircle2,
   XCircle,
-  ArrowUpRight,
+  ArrowRight,
+  Network,
 } from 'lucide-react'
 import SlideLayout from '../components/SlideLayout'
 
-const kpis = [
+const cards = [
   {
-    id: 'sans',
     title: 'Sans STP',
-    subtitle: 'Topologie non protégée',
-    value: '99%',
-    label: 'Saturation CPU',
-    percent: 99,
-    ringColor: '#EF4444',
-    trackColor: '#FEE2E2',
-    cardClass: 'border-red-200/90 bg-red-50/40',
-    badgeClass: 'bg-red-100 text-red-700',
-    badgeText: 'Critique',
-    valueClass: 'text-red-600',
+    badge: 'Critique',
     icon: AlertTriangle,
     points: [
       'Boucles de niveau 2 actives',
-      'Tempête de broadcast continue',
+      'Tempête de broadcast & CPU 99 %',
       'Perte totale de connectivité',
     ],
-    pointIcon: XCircle,
-    pointColor: 'text-red-500',
+    theme: {
+      border: 'border-red-200 bg-red-50/50',
+      iconBox: 'bg-red-100 text-red-600',
+      badge: 'bg-red-100 text-red-700',
+      title: 'text-red-900',
+      pointIcon: XCircle,
+      pointColor: 'text-red-500',
+      barColor: 'bg-red-500',
+      barWidth: '98%',
+      barLabel: 'Risque & Saturation : 99 %',
+    },
   },
   {
-    id: 'avec',
     title: 'Avec STP (802.1D)',
-    subtitle: 'Arbre logique sans boucle',
-    value: '12%',
-    label: 'Charge CPU',
-    percent: 12,
-    ringColor: '#0D9488',
-    trackColor: '#CCFBF1',
-    cardClass: 'border-teal-200/90 bg-teal-50/40',
-    badgeClass: 'bg-teal-100 text-teal-700',
-    badgeText: 'Optimal',
-    valueClass: 'text-teal-700',
+    badge: 'Protégé',
     icon: ShieldCheck,
     points: [
-      'Root Bridge élu via BPDU',
-      'Lien redondant bloqué (BLK)',
+      'Élection Root Bridge & ports BLK',
+      'Zéro boucle, trafic fluide',
       'Reprise auto en cas de panne',
     ],
-    pointIcon: CheckCircle2,
-    pointColor: 'text-teal-600',
-  },
-  {
-    id: 'rstp',
-    title: 'Rapid STP (802.1w)',
-    subtitle: 'Évolution moderne',
-    value: '<1s',
-    label: 'Reconvergence',
-    percent: 92,
-    ringColor: '#2563EB',
-    trackColor: '#DBEAFE',
-    cardClass: 'border-blue-200/90 bg-blue-50/40',
-    badgeClass: 'bg-blue-100 text-blue-700',
-    badgeText: 'Recommandé',
-    valueClass: 'text-blue-600',
-    icon: Zap,
-    points: [
-      'Contre 30–50 s en STP classique',
-      'Négociation directe entre voisins',
-      'Zéro interruption perceptible',
-    ],
-    pointIcon: ArrowUpRight,
-    pointColor: 'text-blue-600',
+    theme: {
+      border: 'border-teal-200 bg-teal-50/50',
+      iconBox: 'bg-teal-100 text-teal-700',
+      badge: 'bg-teal-100 text-teal-700',
+      title: 'text-teal-900',
+      pointIcon: CheckCircle2,
+      pointColor: 'text-teal-600',
+      barColor: 'bg-teal-500',
+      barWidth: '15%',
+      barLabel: 'Charge CPU stable : ~12 %',
+    },
   },
 ]
-
-const RADIUS = 38
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 export default function Analysis() {
   return (
     <SlideLayout
       section="Partie 03 · Analyse"
-      badge="Indicateurs & Bilan"
-      title="Analyse comparative : avec et sans STP"
-      subtitle="Évaluation par indicateurs de performance, stabilité et temps de reconvergence."
-      slideNumber={21}
+      badge="Bilan visuel"
+      title="Comparaison : avec et sans STP"
+      subtitle="Synthèse rapide des performances et de l’évolution vers RSTP."
+      slideNumber={22}
     >
-      {/* 3 Cartes avec jauge circulaire SVG animée */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-3">
-        {kpis.map((item, idx) => {
-          const Icon = item.icon
-          const PointIcon = item.pointIcon
-          const targetOffset = CIRCUMFERENCE * (1 - item.percent / 100)
+      {/* Petit texte introductif */}
+      <motion.p
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25 }}
+        className="mb-3 shrink-0 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm"
+      >
+        Les simulations montrent que la redondance physique paralyse le réseau sans contrôle, alors que{' '}
+        <span className="font-semibold text-teal-700">STP</span> assure un fonctionnement stable et résilient.
+      </motion.p>
 
+      {/* Deux cartes animées : Sans STP vs Avec STP */}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2">
+        {cards.map((card, idx) => {
+          const HeaderIcon = card.icon
+          const PointIcon = card.theme.pointIcon
           return (
             <motion.article
-              key={item.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -4 }}
-              className={`flex flex-col justify-between rounded-2xl border p-5 transition-shadow hover:shadow-md ${item.cardClass}`}
+              key={card.title}
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.35, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -3 }}
+              className={`flex flex-col justify-between rounded-2xl border p-5 transition-shadow hover:shadow-md ${card.theme.border}`}
             >
-              {/* En-tête carte */}
               <div>
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${item.badgeClass}`}>
-                      <Icon size={17} />
-                    </span>
-                    <div>
-                      <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">
-                        {item.title}
-                      </h2>
-                      <p className="text-[11px] font-medium text-slate-500">
-                        {item.subtitle}
-                      </p>
-                    </div>
+                <div className="mb-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <motion.div
+                      animate={idx === 0 ? { scale: [1, 1.1, 1] } : { rotate: [0, 6, -6, 0] }}
+                      transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1.2 }}
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${card.theme.iconBox}`}
+                    >
+                      <HeaderIcon size={20} />
+                    </motion.div>
+                    <h2 className={`text-base font-extrabold sm:text-lg ${card.theme.title}`}>
+                      {card.title}
+                    </h2>
                   </div>
 
-                  <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${item.badgeClass}`}>
-                    {item.badgeText}
+                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${card.theme.badge}`}>
+                    {card.badge}
                   </span>
                 </div>
 
-                {/* Jauge circulaire animée */}
-                <div className="my-4 flex flex-col items-center justify-center rounded-2xl border border-slate-200/70 bg-white/90 py-4">
-                  <div className="relative flex h-24 w-24 items-center justify-center">
-                    <svg className="h-full w-full -rotate-90" viewBox="0 0 96 96">
-                      <circle
-                        cx="48"
-                        cy="48"
-                        r={RADIUS}
-                        fill="none"
-                        stroke={item.trackColor}
-                        strokeWidth="8"
-                      />
-                      <motion.circle
-                        cx="48"
-                        cy="48"
-                        r={RADIUS}
-                        fill="none"
-                        stroke={item.ringColor}
-                        strokeWidth="8"
-                        strokeLinecap="round"
-                        strokeDasharray={CIRCUMFERENCE}
-                        initial={{ strokeDashoffset: CIRCUMFERENCE }}
-                        animate={{ strokeDashoffset: targetOffset }}
-                        transition={{ duration: 0.9, delay: 0.25 + idx * 0.12, ease: 'easeOut' }}
-                      />
-                    </svg>
-                    <span className={`absolute text-xl font-black tabular-nums ${item.valueClass}`}>
-                      {item.value}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    {item.label}
-                  </p>
-                </div>
+                <ul className="space-y-3">
+                  {card.points.map((pt, pIdx) => (
+                    <motion.li
+                      key={pt}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 + idx * 0.12 + pIdx * 0.08 }}
+                      className="flex items-center gap-2.5 text-xs font-semibold text-slate-800 sm:text-sm"
+                    >
+                      <PointIcon size={17} className={`shrink-0 ${card.theme.pointColor}`} />
+                      <span>{pt}</span>
+                    </motion.li>
+                  ))}
+                </ul>
               </div>
 
-              {/* 3 Points clés */}
-              <ul className="space-y-2 border-t border-slate-200/70 pt-3">
-                {item.points.map((pt) => (
-                  <li key={pt} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <PointIcon size={15} className={`shrink-0 ${item.pointColor}`} />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              {/* Jauge animée */}
+              <div className="mt-5 rounded-xl border border-slate-200/70 bg-white/80 p-3">
+                <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-slate-600">
+                  <span>{card.theme.barLabel}</span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: card.theme.barWidth }}
+                    transition={{ duration: 0.9, delay: 0.35 + idx * 0.15, ease: 'easeOut' }}
+                    className={`h-full rounded-full ${card.theme.barColor}`}
+                  />
+                </div>
+              </div>
             </motion.article>
           )
         })}
       </div>
 
-      {/* Verdict final compact */}
+      {/* Transition animée STP -> RSTP */}
       <motion.div
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-        className="mt-4 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/90 px-4 py-2.5"
+        transition={{ duration: 0.35, delay: 0.35 }}
+        className="mt-4 flex shrink-0 flex-col items-start justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 sm:flex-row sm:items-center"
       >
+        <div className="flex items-center gap-2.5">
+          <motion.div
+            animate={{ scale: [1, 1.15, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity }}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700"
+          >
+            <Zap size={17} />
+          </motion.div>
+          <div>
+            <p className="text-xs font-extrabold text-amber-950 sm:text-sm">
+              Limite 802.1D : convergence lente (30–50 s)
+            </p>
+            <p className="text-[11px] text-amber-800">
+              Résolue par RSTP (802.1w) en moins d’une seconde
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 self-end sm:self-center">
+          <span className="rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs font-bold text-amber-800">
+            STP : 30–50 s
+          </span>
+          <motion.span
+            animate={{ x: [0, 4, 0] }}
+            transition={{ duration: 1.2, repeat: Infinity }}
+            className="text-teal-600"
+          >
+            <ArrowRight size={16} />
+          </motion.span>
+          <span className="rounded-lg bg-teal-600 px-2.5 py-1 text-xs font-bold text-white shadow-xs">
+            RSTP : &lt; 1 s
+          </span>
+        </div>
+      </motion.div>
+
+      {/* Conclusion courte */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+        className="mt-3 flex shrink-0 items-center gap-3 rounded-xl border border-slate-200 border-l-4 border-l-teal-600 bg-slate-50 px-4 py-2.5"
+      >
+        <Network size={18} className="shrink-0 text-teal-600" />
         <p className="text-xs font-bold text-slate-800 sm:text-sm">
-          Verdict : <span className="text-teal-700">STP</span> élimine les boucles tout en préservant la redondance ;{' '}
-          <span className="text-blue-700">RSTP</span> garantit une reprise quasi instantanée.
+          STP = zéro boucle + redondance active.
         </p>
-        <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-bold text-teal-700">
-          802.1D → 802.1w
-        </span>
       </motion.div>
     </SlideLayout>
   )
