@@ -1,54 +1,22 @@
 import { motion } from 'framer-motion'
-import {
-  ShieldCheck,
-  Layers,
-  GitBranch,
-  Zap,
-  Sparkles,
-  Lock,
-  MessageSquare,
-  CheckCircle2,
-  UserCheck,
-} from 'lucide-react'
+import { MessageSquare } from 'lucide-react'
 
-const takeaways = [
+const keyPoints = [
   {
     num: '01',
-    icon: Layers,
-    tag: '802.1Q',
-    title: 'Segmentation VLAN',
-    description:
-      'Les VLAN isolent les domaines de broadcast et cloisonnent les flux par service sur des liens Trunk.',
-    badge: 'bg-blue-50 text-blue-700 border-blue-200/80',
-    iconBox: 'bg-blue-100/80 text-blue-700',
+    title: 'Segmentation VLAN (802.1Q)',
+    detail: 'Isolation des domaines de broadcast et transport multi-VLAN sur liens Trunk.',
   },
   {
     num: '02',
-    icon: ShieldCheck,
-    tag: '802.1D',
-    title: 'Élimination des boucles L2',
-    description:
-      'STP élit un Root Bridge via les trames BPDU et bloque logiquement les ports redondants excédentaires.',
-    badge: 'bg-teal-50 text-teal-700 border-teal-200/80',
-    iconBox: 'bg-teal-100/80 text-teal-700',
+    title: 'Prévention des boucles (802.1D)',
+    detail: 'Élection du Root Bridge via BPDU et blocage logique des liens redondants.',
   },
   {
     num: '03',
-    icon: GitBranch,
-    tag: 'Failover',
-    title: 'Haute disponibilité',
-    description:
-      'En cas de coupure d’un lien actif, STP bascule vers le chemin de secours (en moins de 1 s avec RSTP).',
-    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-    iconBox: 'bg-emerald-100/80 text-emerald-700',
+    title: 'Résilience & évolution',
+    detail: 'Reprise automatique en cas de panne et convergence rapide avec RSTP (802.1w).',
   },
-]
-
-const bestPractices = [
-  { label: 'RSTP (802.1w)', detail: 'Convergence < 1 s', icon: Zap },
-  { label: 'PortFast', detail: 'Accès immédiat PC', icon: Sparkles },
-  { label: 'BPDU Guard', detail: 'Protection ports', icon: Lock },
-  { label: 'Root Guard', detail: 'Verrou Root Bridge', icon: ShieldCheck },
 ]
 
 const team = [
@@ -60,186 +28,137 @@ const team = [
 
 export default function Conclusion() {
   return (
-    <section className="relative flex min-h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-sm sm:p-8 lg:h-full lg:p-9">
-      {/* Accent supérieur fin */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-400 via-teal-400 to-emerald-400" />
+    <section className="relative flex min-h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50/90 via-white to-teal-50/55 p-6 text-slate-800 shadow-sm sm:p-10 lg:h-full lg:p-12">
+      {/* Fond très clair : motif à points discret + halos doux */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-45"
+        style={{
+          backgroundImage: 'radial-gradient(#CBD5E1 0.8px, transparent 0.8px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
+      <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-teal-100/45 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -left-28 h-80 w-80 rounded-full bg-sky-100/45 blur-3xl" />
 
-      {/* Halos clairs */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-50 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-blue-50 blur-3xl" />
-
-      {/* En-tête minimal */}
-      <motion.header
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5"
-      >
+      {/* En-tête sobre */}
+      <header className="relative z-10 flex shrink-0 items-center justify-between border-b border-slate-200/70 pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="h-1.5 w-7 rounded-full bg-teal-500" />
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-teal-700">
-            Fin de présentation · Conclusion
+          <span className="h-1.5 w-6 rounded-full bg-teal-600" />
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
+            Conclusion
           </span>
         </div>
+        <span className="text-xs font-semibold tabular-nums text-slate-400">
+          23 / 23
+        </span>
+      </header>
 
-        <div className="flex items-center gap-2">
-          <span className="rounded-full border border-teal-200 bg-teal-50 px-3 py-0.5 text-[11px] font-bold text-teal-700">
-            Synthèse &amp; Perspectives
-          </span>
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-slate-500">
-            22 / 22
-          </span>
-        </div>
-      </motion.header>
-
-      {/* Corps principal 2 colonnes */}
-      <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-6 py-4 lg:grid-cols-[1.28fr_1fr] lg:gap-8">
-        {/* Colonne gauche : Synthèse & Bonnes pratiques */}
-        <div className="flex flex-col gap-3.5">
-          <motion.div
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <h1 className="text-2xl font-black leading-tight tracking-tight text-slate-900 sm:text-3xl">
-              Un réseau commuté{' '}
-              <span className="text-blue-600">segmenté</span>,{' '}
-              <span className="text-teal-600">sans boucle</span> et résilient
-            </h1>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-              L’association des VLAN (802.1Q) et du protocole STP répond à la problématique initiale : offrir une haute disponibilité physique sans jamais paralyser le réseau.
-            </p>
-          </motion.div>
-
-          {/* 3 points clés structurés */}
-          <div className="space-y-2.5">
-            {takeaways.map((item, idx) => {
-              const Icon = item.icon
-              return (
-                <motion.div
-                  key={item.num}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.08 + idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ x: 3 }}
-                  className="flex items-start gap-3.5 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 transition hover:border-teal-200 hover:bg-white hover:shadow-xs"
-                >
-                  <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.iconBox}`}>
-                    <Icon size={18} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="text-xs font-extrabold text-slate-900 sm:text-sm">
-                        {item.title}
-                      </h2>
-                      <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${item.badge}`}>
-                        {item.tag}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      {item.description}
-                    </p>
-                  </div>
-                </motion.div>
-              )
-            })}
-          </div>
-
-          {/* 4 Bonnes pratiques */}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {bestPractices.map(({ label, detail, icon: Icon }, idx) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.28 + idx * 0.05 }}
-                className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 shadow-2xs"
-              >
-                <div className="mb-1 flex items-center gap-1.5 text-teal-700">
-                  <Icon size={13} className="shrink-0" />
-                  <span className="truncate text-[11px] font-extrabold text-slate-900">{label}</span>
-                </div>
-                <p className="truncate text-[10px] text-slate-500">{detail}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Colonne droite : Carte Merci + Logo FST + Équipe */}
+      {/* Corps principal épuré */}
+      <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-10 py-8 lg:grid-cols-[1.4fr_0.9fr] lg:gap-14">
+        {/* Colonne gauche : Message & synthèse */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.35, delay: 0.14 }}
-          className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-50/75 via-white to-blue-50/75 p-5 shadow-xs sm:p-6"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Motif discret à points */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: 'radial-gradient(#0D9488 1px, transparent 1px)',
-              backgroundSize: '20px 20px',
-            }}
-          />
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-700">
+            Synthèse &amp; Clôture
+          </p>
 
-          <div className="relative z-10 flex flex-col items-center text-center">
-            <motion.div
-              animate={{ scale: [1, 1.04, 1] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              className="mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-teal-200 bg-white p-2 shadow-sm"
-            >
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+            Merci pour votre attention
+          </h1>
+
+          <div className="mt-4 h-0.5 w-14 rounded-full bg-teal-600" />
+
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+            L’association des VLAN et du protocole Spanning Tree garantit une architecture
+            commutée segmentée, exempte de boucles et disponible en continu.
+          </p>
+
+          {/* 3 points essentiels sur filets fins */}
+          <ul className="mt-7 divide-y divide-slate-100 border-y border-slate-100">
+            {keyPoints.map((item) => (
+              <li key={item.num} className="flex items-start gap-4 py-3.5">
+                <span className="mt-0.5 font-mono text-xs font-bold tabular-nums text-teal-600">
+                  {item.num}
+                </span>
+                <div>
+                  <h2 className="text-sm font-bold text-slate-900">
+                    {item.title}
+                  </h2>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-500 sm:text-[13px]">
+                    {item.detail}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700">
+            <MessageSquare size={14} className="text-teal-600" />
+            <span>Place aux questions</span>
+          </div>
+        </motion.div>
+
+        {/* Colonne droite : Fiche institutionnelle sobre */}
+        <motion.aside
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white/85 p-6 shadow-2xs backdrop-blur-sm sm:p-7"
+        >
+          {/* Institution */}
+          <div className="flex items-center gap-4">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5">
               <img
                 src={`${import.meta.env.BASE_URL}fst-fes-logo.png`}
                 alt="Logo USMBA FST Fès"
                 className="h-full w-full object-contain"
               />
-            </motion.div>
-
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
-              <CheckCircle2 size={12} />
-              FST Fès · USMBA · 2026–2027
-            </span>
-
-            <h2 className="mt-3 text-xl font-black tracking-tight text-slate-900 sm:text-2xl">
-              Merci pour votre attention
-            </h2>
-
-            <div className="mt-2 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-xs font-bold text-white shadow-xs">
-              <MessageSquare size={15} />
-              <span>Place aux questions</span>
             </div>
-          </div>
-
-          <div className="relative z-10 mt-5 space-y-2.5 border-t border-teal-200/60 pt-4">
-            <div className="rounded-xl border border-slate-200/80 bg-white/90 px-3.5 py-2.5">
-              <p className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
-                Présenté par
+            <div>
+              <p className="text-xs font-extrabold tracking-[0.16em] text-slate-900">
+                FST FÈS · USMBA
               </p>
-              <ul className="mt-1 space-y-0.5 text-xs font-semibold text-slate-800">
-                {team.map((name) => (
-                  <li key={name} className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
-                    <span>{name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white/90 px-3.5 py-2">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-                <UserCheck size={14} />
-              </div>
-              <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">
-                  Encadré par
-                </p>
-                <p className="text-xs font-bold text-slate-900">
-                  Pr. Mrabti Fatiha
-                </p>
-              </div>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Département Informatique
+              </p>
+              <p className="text-[11px] font-medium text-slate-400">
+                Année universitaire 2026–2027
+              </p>
             </div>
           </div>
-        </motion.div>
+
+          {/* Présenté par */}
+          <div className="border-t border-slate-200/80 pt-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+              Présenté par
+            </p>
+            <ul className="mt-2.5 space-y-1.5 text-sm font-semibold text-slate-800">
+              {team.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Encadré par */}
+          <div className="border-t border-slate-200/80 pt-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+              Encadré par
+            </p>
+            <p className="mt-1.5 text-sm font-bold text-slate-900">
+              Pr. Mrabti Fatiha
+            </p>
+          </div>
+        </motion.aside>
       </div>
+
+      {/* Pied de page sobre */}
+      <footer className="relative z-10 flex shrink-0 items-center justify-between border-t border-slate-200/70 pt-3.5 text-[11px] text-slate-400">
+        <span className="font-medium tracking-wider">VLAN &amp; PROTOCOLE STP</span>
+        <span>Faculté des Sciences et Techniques · Fès</span>
+      </footer>
     </section>
   )
 }

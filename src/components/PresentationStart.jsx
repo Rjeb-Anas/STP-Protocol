@@ -1,33 +1,18 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   ArrowRight,
-  Network,
   ShieldCheck,
   Layers,
-  Lock,
-  Eye,
-  EyeOff,
-  AlertCircle,
   Cpu,
   GitBranch,
   Wifi,
+  Play,
 } from 'lucide-react'
-
-const EXPECTED_HASH = (import.meta.env.VITE_SECRET_HASH || '').trim().toLowerCase()
-
-async function sha256Hex(text) {
-  const data = new TextEncoder().encode(text)
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('')
-}
 
 const features = [
   { icon: Layers,      label: 'VLAN & Trunk',         sub: 'Segmentation 802.1Q',       color: 'from-blue-500 to-blue-600' },
   { icon: ShieldCheck, label: 'Protocole STP',         sub: 'BPDU, Root Bridge & rôles', color: 'from-teal-500 to-teal-600' },
-  { icon: Cpu,         label: 'Simulations live',      sub: '3 topologies interactives', color: 'from-violet-500 to-violet-600' },
+  { icon: Cpu,         label: 'Simulations live',      sub: '4 simulations interactives', color: 'from-violet-500 to-violet-600' },
   { icon: GitBranch,   label: 'Tolérance aux pannes',  sub: 'Convergence & failover',    color: 'from-amber-500 to-orange-500' },
 ]
 
@@ -44,29 +29,6 @@ const links = [
 ]
 
 export default function PresentationStart({ onStart }) {
-  const [code, setCode]         = useState('')
-  const [showCode, setShowCode] = useState(false)
-  const [error, setError]       = useState('')
-  const [loading, setLoading]   = useState(false)
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setLoading(true)
-    await new Promise((r) => setTimeout(r, 350)) // small UX delay
-    if (!EXPECTED_HASH) {
-      setError("Code d'accès non configuré (VITE_SECRET_HASH manquant).")
-      setLoading(false)
-      return
-    }
-    const inputHash = await sha256Hex(code.trim())
-    if (inputHash === EXPECTED_HASH) {
-      setError('')
-      onStart()
-    } else {
-      setError('Code secret incorrect. Accès refusé.')
-    }
-    setLoading(false)
-  }
 
   return (
     <main className="fixed inset-0 z-[9999] flex min-h-dvh overflow-hidden bg-slate-950">
@@ -284,90 +246,37 @@ export default function PresentationStart({ onStart }) {
             className="my-8 h-px w-full origin-left bg-gradient-to-r from-slate-200 to-transparent"
           />
 
-          {/* Form */}
-          <motion.form
-            onSubmit={handleSubmit}
+          {/* Direct launch */}
+          <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
             className="space-y-4"
           >
-            <div>
-              <label
-                htmlFor="secret-code"
-                className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-slate-500"
-              >
-                <Lock size={12} className="text-teal-600" />
-                Code d&apos;accès
-              </label>
-
-              <div className="relative">
-                <input
-                  id="secret-code"
-                  type={showCode ? 'text' : 'password'}
-                  value={code}
-                  onChange={(e) => {
-                    setCode(e.target.value)
-                    if (error) setError('')
-                  }}
-                  placeholder="••••••"
-                  autoComplete="off"
-                  autoFocus
-                  className={`w-full rounded-2xl border-2 bg-slate-50 py-4 pl-5 pr-12 text-base font-semibold text-slate-900 placeholder:tracking-widest placeholder:text-slate-300 transition focus:bg-white focus:outline-none ${
-                    error
-                      ? 'border-red-300 focus:border-red-400'
-                      : 'border-slate-200 focus:border-teal-500'
-                  }`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowCode((v) => !v)}
-                  aria-label={showCode ? 'Masquer' : 'Afficher'}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:text-slate-700"
-                >
-                  {showCode ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-
-              <AnimatePresence>
-                {error && (
-                  <motion.p
-                    key="error"
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="mt-2.5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-600"
-                  >
-                    <AlertCircle size={14} />
-                    {error}
-                  </motion.p>
-                )}
-              </AnimatePresence>
+            <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-xs font-semibold text-slate-600">
+              <span className="flex items-center gap-2">
+                <Play size={14} className="text-teal-600" />
+                23 diapositives · Plein écran interactif
+              </span>
+              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold text-teal-700">
+                Accès libre
+              </span>
             </div>
 
             <motion.button
-              type="submit"
-              disabled={loading || !code}
-              whileHover={{ scale: loading ? 1 : 1.015 }}
-              whileTap={{ scale: loading ? 1 : 0.985 }}
-              className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-teal-600 to-teal-500 px-6 py-4 text-sm font-black tracking-wide text-white shadow-lg shadow-teal-500/30 transition disabled:opacity-50"
+              type="button"
+              onClick={onStart}
+              autoFocus
+              whileHover={{ scale: 1.015 }}
+              whileTap={{ scale: 0.985 }}
+              className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-teal-600 to-teal-500 px-6 py-4 text-sm font-black tracking-wide text-white shadow-lg shadow-teal-500/30 transition"
             >
               {/* shimmer */}
               <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-
-              {loading ? (
-                <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                </svg>
-              ) : (
-                <>
-                  Accéder à la présentation
-                  <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                </>
-              )}
+              Accéder à la présentation
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </motion.button>
-          </motion.form>
+          </motion.div>
 
           {/* Footer info */}
           <motion.div

@@ -198,39 +198,95 @@ export function SwitchNode({
  */
 export function PortBadge({ x, y, port, role, state = 'fwd' }) {
   const palette = {
-    fwd: { bg: '#ECFDF5', border: '#10B981', text: '#065F46', dot: '#10B981' },
-    blk: { bg: '#FFFBEB', border: '#F59E0B', text: '#92400E', dot: '#F59E0B' },
-    down: { bg: '#FEF2F2', border: '#EF4444', text: '#991B1B', dot: '#EF4444' },
-    neutral: { bg: '#F8FAFC', border: '#94A3B8', text: '#334155', dot: '#64748B' },
+    fwd: {
+      border: '#A7F3D0',
+      dot: '#10B981',
+      roleBg: '#ECFDF5',
+      roleBorder: '#6EE7B7',
+      roleText: '#047857',
+    },
+    blk: {
+      border: '#FCD34D',
+      dot: '#F59E0B',
+      roleBg: '#FFFBEB',
+      roleBorder: '#FBBF24',
+      roleText: '#B45309',
+    },
+    down: {
+      border: '#FCA5A5',
+      dot: '#EF4444',
+      roleBg: '#FEF2F2',
+      roleBorder: '#F87171',
+      roleText: '#B91C1C',
+    },
+    neutral: {
+      border: '#CBD5E1',
+      dot: '#64748B',
+      roleBg: '#F1F5F9',
+      roleBorder: '#CBD5E1',
+      roleText: '#334155',
+    },
   }
   const c = palette[state] || palette.neutral
-  const label = role ? `${port} · ${role}` : port
 
   return (
     <g transform={`translate(${x}, ${y})`}>
+      {/* Capsule blanche épurée */}
       <rect
-        x="-40"
-        y="-12"
-        width="80"
-        height="24"
-        rx="7"
-        fill={c.bg}
+        x="-41"
+        y="-10.5"
+        width="82"
+        height="21"
+        rx="10.5"
+        fill="#FFFFFF"
         stroke={c.border}
-        strokeWidth="1.6"
-        filter="drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08))"
+        strokeWidth="1.2"
+        filter="drop-shadow(0 2px 5px rgba(15, 23, 42, 0.08))"
       />
-      <circle cx="-30" cy="0" r="3" fill={c.dot} />
+
+      {/* Indicateur LED + halo */}
+      <circle cx={role ? -31 : -20} cy="0" r="4.2" fill={c.dot} fillOpacity="0.2" />
+      <circle cx={role ? -31 : -20} cy="0" r="2.2" fill={c.dot} />
+
+      {/* Nom d'interface (Gi0/1, Gi0/2...) */}
       <text
-        x="4"
-        y="3.5"
-        textAnchor="middle"
-        fontSize="9.5"
-        fontWeight="800"
-        fontFamily="monospace"
-        fill={c.text}
+        x={role ? -24 : 5}
+        y="3"
+        textAnchor={role ? 'start' : 'middle'}
+        fontSize="8.5"
+        fontWeight="700"
+        fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+        fill="#334155"
       >
-        {label}
+        {port}
       </text>
+
+      {/* Pastille rôle / état STP */}
+      {role && (
+        <>
+          <rect
+            x="4"
+            y="-7.5"
+            width="34"
+            height="15"
+            rx="7.5"
+            fill={c.roleBg}
+            stroke={c.roleBorder}
+            strokeWidth="0.8"
+          />
+          <text
+            x="21"
+            y="2.7"
+            textAnchor="middle"
+            fontSize="7.4"
+            fontWeight="800"
+            letterSpacing="0.03em"
+            fill={c.roleText}
+          >
+            {role}
+          </text>
+        </>
+      )}
     </g>
   )
 }
@@ -343,7 +399,7 @@ export default function SimulationLayout({
   badge,
   accent = 'teal', // 'teal' | 'red' | 'blue'
   slideNumber,
-  totalSlides = 22,
+  totalSlides = 23,
   steps,
   step,
   onStepSelect,

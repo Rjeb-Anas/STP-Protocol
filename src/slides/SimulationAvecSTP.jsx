@@ -156,26 +156,26 @@ function TopologyCanvas({ step }) {
         />
       )}
 
-      {/* Badges des 6 ports */}
+      {/* Badges des 6 ports placés à côté des câbles */}
       {rolesAssigned && (
         <>
-          <PortBadge x={258} y={132} port="Gi0/1" role="DP" state="fwd" />
-          <PortBadge x={382} y={132} port="Gi0/2" role="DP" state="fwd" />
-          <PortBadge x={212} y={182} port="Gi0/1" role="RP" state="fwd" />
-          <PortBadge x={428} y={182} port="Gi0/1" role="RP" state="fwd" />
-          <PortBadge x={268} y={245} port="Gi0/2" role="DP" state="fwd" />
+          <PortBadge x={206} y={128} port="Gi0/1" role="DP" state="fwd" />
+          <PortBadge x={434} y={128} port="Gi0/2" role="DP" state="fwd" />
+          <PortBadge x={156} y={180} port="Gi0/1" role="RP" state="fwd" />
+          <PortBadge x={484} y={180} port="Gi0/1" role="RP" state="fwd" />
+          <PortBadge x={272} y={268} port="Gi0/2" role="DP" state="fwd" />
         </>
       )}
 
       {blocked && (
-        <PortBadge x={372} y={245} port="Gi0/2" role="BLK" state="blk" />
+        <PortBadge x={368} y={268} port="Gi0/2" role="BLK" state="blk" />
       )}
 
       {/* Coûts de lien */}
       {rolesAssigned && (
         <>
-          <text x="165" y="148" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
-          <text x="475" y="148" textAnchor="end" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
+          <text x="156" y="157" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
+          <text x="484" y="157" textAnchor="end" fontSize="10" fontWeight="700" fill="#0F766E">Cost: 4</text>
         </>
       )}
 

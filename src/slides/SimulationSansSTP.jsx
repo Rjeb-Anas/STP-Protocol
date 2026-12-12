@@ -154,13 +154,13 @@ function TopologyCanvas({ step }) {
         </>
       )}
 
-      {/* Badges des 6 ports (tous en Forwarding / saturés lors de la tempête) */}
-      <PortBadge x={258} y={132} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
-      <PortBadge x={382} y={132} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
-      <PortBadge x={212} y={182} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
-      <PortBadge x={428} y={182} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
-      <PortBadge x={268} y={245} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
-      <PortBadge x={372} y={245} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      {/* Badges des 6 ports placés à côté des câbles */}
+      <PortBadge x={206} y={128} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={434} y={128} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={156} y={180} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={484} y={180} port="Gi0/1" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={272} y={268} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
+      <PortBadge x={368} y={268} port="Gi0/2" role="FWD" state={showStorm ? 'down' : 'fwd'} />
 
       {/* Switches */}
       <SwitchNode

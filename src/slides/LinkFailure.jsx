@@ -184,33 +184,33 @@ function TopologyCanvas({ step, onToggleFault }) {
         </g>
       )}
 
-      {/* Badges des 6 ports */}
+      {/* Badges des 6 ports placés à côté des câbles */}
       <PortBadge
-        x={258}
-        y={132}
+        x={206}
+        y={128}
         port="Gi0/1"
         role={failed ? 'DOWN' : 'DP'}
         state={failed ? 'down' : 'fwd'}
       />
-      <PortBadge x={382} y={132} port="Gi0/2" role="DP" state="fwd" />
+      <PortBadge x={434} y={128} port="Gi0/2" role="DP" state="fwd" />
       <PortBadge
-        x={212}
-        y={182}
+        x={156}
+        y={180}
         port="Gi0/1"
         role={failed ? 'DOWN' : 'RP'}
         state={failed ? 'down' : 'fwd'}
       />
-      <PortBadge x={428} y={182} port="Gi0/1" role="RP" state="fwd" />
+      <PortBadge x={484} y={180} port="Gi0/1" role="RP" state="fwd" />
       <PortBadge
-        x={268}
-        y={245}
+        x={272}
+        y={268}
         port="Gi0/2"
         role={recovered ? 'RP' : 'DP'}
         state="fwd"
       />
       <PortBadge
-        x={372}
-        y={245}
+        x={368}
+        y={268}
         port="Gi0/2"
         role={recovered ? 'DP' : transitioning ? 'LRN' : 'BLK'}
         state={recovered ? 'fwd' : 'blk'}
