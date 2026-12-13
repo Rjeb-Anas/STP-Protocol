@@ -1,59 +1,146 @@
-import { motion } from 'framer-motion'
-import {
-  AlertTriangle,
-  ShieldCheck,
-  Zap,
-  CheckCircle2,
-  XCircle,
-  ArrowRight,
-  Network,
-} from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
+import { AlertTriangle, ArrowRight, Check, Crown, Network, ShieldCheck, Timer, X } from 'lucide-react'
 import SlideLayout from '../components/SlideLayout'
+import { DevicePaints, SwitchHardware } from '../simulation/Devices'
+import './analysis.css'
 
-const cards = [
+const scenarios = [
   {
     title: 'Sans STP',
-    badge: 'Critique',
-    icon: AlertTriangle,
+    status: 'Critique',
     points: [
       'Boucles de niveau 2 actives',
       'Tempête de broadcast & CPU 99 %',
       'Perte totale de connectivité',
     ],
-    theme: {
-      border: 'border-red-200 bg-red-50/50',
-      iconBox: 'bg-red-100 text-red-600',
-      badge: 'bg-red-100 text-red-700',
-      title: 'text-red-900',
-      pointIcon: XCircle,
-      pointColor: 'text-red-500',
-      barColor: 'bg-red-500',
-      barWidth: '98%',
-      barLabel: 'Risque & Saturation : 99 %',
-    },
+    metric: 'Risque & Saturation',
+    load: 99,
+    stp: false,
   },
   {
     title: 'Avec STP (802.1D)',
-    badge: 'Protégé',
-    icon: ShieldCheck,
+    status: 'Protégé',
     points: [
       'Élection Root Bridge & ports BLK',
       'Zéro boucle, trafic fluide',
       'Reprise auto en cas de panne',
     ],
-    theme: {
-      border: 'border-teal-200 bg-teal-50/50',
-      iconBox: 'bg-teal-100 text-teal-700',
-      badge: 'bg-teal-100 text-teal-700',
-      title: 'text-teal-900',
-      pointIcon: CheckCircle2,
-      pointColor: 'text-teal-600',
-      barColor: 'bg-teal-500',
-      barWidth: '15%',
-      barLabel: 'Charge CPU stable : ~12 %',
-    },
+    metric: 'Charge CPU stable',
+    load: 12,
+    stp: true,
   },
 ]
+
+const switches = [
+  [155, 47],
+  [51, 172],
+  [259, 172],
+]
+const branches = 'M51 172 L155 47 L259 172'
+
+function ComparisonNetwork({ stp }) {
+  const reducedMotion = useReducedMotion()
+  const route = stp ? branches : branches + ' Z'
+  return (
+    <svg className="analysis-network" viewBox="0 0 310 204" aria-hidden="true">
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d={route} stroke="currentColor" strokeWidth="12" opacity=".1" />
+        <path d={route} stroke="currentColor" strokeWidth="4.5" />
+        {!stp && !reducedMotion && (
+          <path d={route} stroke="white" opacity=".65" strokeWidth="3" strokeDasharray="14 164">
+            <animate
+              attributeName="stroke-dashoffset"
+              from="0"
+              to="-178"
+              dur="1.25s"
+              repeatCount="indefinite"
+            />
+          </path>
+        )}
+      </g>
+      {stp ? (
+        <>
+          <path
+            d="M51 172H259"
+            stroke="#db8a12"
+            strokeWidth="4"
+            strokeDasharray="8 9"
+            strokeLinecap="round"
+          />
+          <circle cx="155" cy="172" r="15" fill="#df8b10" stroke="white" strokeWidth="3" />
+          <path d="M149 178L161 166" stroke="white" strokeWidth="3.5" strokeLinecap="round" />
+          <Crown x="143" y="0" size={24} strokeWidth={1.8} fill="#ffc64c" stroke="#b56d03" />
+        </>
+      ) : (
+        [
+          [103, 109, -50],
+          [207, 109, 50],
+          [155, 172, 180],
+        ].map(([x, y, angle]) => (
+          <path
+            key={x}
+            transform={`translate(${x} ${y}) rotate(${angle})`}
+            d="M-9-10L13 0 -9 10-5 0Z"
+            fill="currentColor"
+            stroke="white"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        ))
+      )}
+      {stp && !reducedMotion && (
+        <circle r="6" fill="currentColor" stroke="white" strokeWidth="2">
+          <animateMotion path={branches + ' L155 47 L51 172'} dur="4.2s" repeatCount="indefinite" />
+        </circle>
+      )}
+      {switches.map(([x, y]) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(.55)`}>
+          <SwitchHardware led={stp ? '#42ffb7' : '#ff586b'} />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function Scenario({ scenario }) {
+  const { title, status, points, metric, load, stp } = scenario
+  const StatusIcon = stp ? ShieldCheck : AlertTriangle
+  const PointIcon = stp ? Check : X
+  return (
+    <article className="analysis-side" data-state={stp ? 'protected' : 'critical'}>
+      <div className="analysis-heading">
+        <h2>{title}</h2>
+        <span>
+          <StatusIcon size={18} aria-hidden="true" />
+          {status}
+        </span>
+      </div>
+      <div className="analysis-detail">
+        <div className="analysis-figure">
+          <ComparisonNetwork stp={stp} />
+        </div>
+        <ul>
+          {points.map((point) => (
+            <li key={point}>
+              <PointIcon size={17} strokeWidth={2.7} aria-hidden="true" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="analysis-meter">
+        <span>{metric}</span>
+        <div className="analysis-track" aria-hidden="true">
+          <div style={{ width: load + '%' }} />
+        </div>
+        <strong>
+          {stp && '~'}
+          {load} <small>%</small>
+        </strong>
+      </div>
+    </article>
+  )
+}
 
 export default function Analysis() {
   return (
@@ -64,140 +151,40 @@ export default function Analysis() {
       subtitle="Synthèse rapide des performances et de l’évolution vers RSTP."
       slideNumber={22}
     >
-      {/* Petit texte introductif */}
-      <motion.p
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className="mb-3 shrink-0 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm"
-      >
-        Les simulations montrent que la redondance physique paralyse le réseau sans contrôle, alors que{' '}
-        <span className="font-semibold text-teal-700">STP</span> assure un fonctionnement stable et résilient.
-      </motion.p>
-
-      {/* Deux cartes animées : Sans STP vs Avec STP */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2">
-        {cards.map((card, idx) => {
-          const HeaderIcon = card.icon
-          const PointIcon = card.theme.pointIcon
-          return (
-            <motion.article
-              key={card.title}
-              initial={{ opacity: 0, y: 16, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.35, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -3 }}
-              className={`flex flex-col justify-between rounded-2xl border p-5 transition-shadow hover:shadow-md ${card.theme.border}`}
-            >
-              <div>
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <motion.div
-                      animate={idx === 0 ? { scale: [1, 1.1, 1] } : { rotate: [0, 6, -6, 0] }}
-                      transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1.2 }}
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${card.theme.iconBox}`}
-                    >
-                      <HeaderIcon size={20} />
-                    </motion.div>
-                    <h2 className={`text-base font-extrabold sm:text-lg ${card.theme.title}`}>
-                      {card.title}
-                    </h2>
-                  </div>
-
-                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${card.theme.badge}`}>
-                    {card.badge}
-                  </span>
-                </div>
-
-                <ul className="space-y-3">
-                  {card.points.map((pt, pIdx) => (
-                    <motion.li
-                      key={pt}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2 + idx * 0.12 + pIdx * 0.08 }}
-                      className="flex items-center gap-2.5 text-xs font-semibold text-slate-800 sm:text-sm"
-                    >
-                      <PointIcon size={17} className={`shrink-0 ${card.theme.pointColor}`} />
-                      <span>{pt}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Jauge animée */}
-              <div className="mt-5 rounded-xl border border-slate-200/70 bg-white/80 p-3">
-                <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-slate-600">
-                  <span>{card.theme.barLabel}</span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: card.theme.barWidth }}
-                    transition={{ duration: 0.9, delay: 0.35 + idx * 0.15, ease: 'easeOut' }}
-                    className={`h-full rounded-full ${card.theme.barColor}`}
-                  />
-                </div>
-              </div>
-            </motion.article>
-          )
-        })}
-      </div>
-
-      {/* Transition animée STP -> RSTP */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, delay: 0.35 }}
-        className="mt-4 flex shrink-0 flex-col items-start justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 sm:flex-row sm:items-center"
-      >
-        <div className="flex items-center gap-2.5">
-          <motion.div
-            animate={{ scale: [1, 1.15, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity }}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700"
-          >
-            <Zap size={17} />
-          </motion.div>
-          <div>
-            <p className="text-xs font-extrabold text-amber-950 sm:text-sm">
-              Limite 802.1D : convergence lente (30–50 s)
-            </p>
-            <p className="text-[11px] text-amber-800">
-              Résolue par RSTP (802.1w) en moins d’une seconde
-            </p>
+      <div className="stp-analysis">
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <DevicePaints />
+        </svg>
+        <p className="analysis-intro">
+          Les simulations montrent que la redondance physique paralyse le réseau sans contrôle, alors que{' '}
+          <strong>STP</strong> assure un fonctionnement stable et résilient.
+        </p>
+        <div className="analysis-comparison">
+          {scenarios.map((scenario) => (
+            <Scenario key={scenario.title} scenario={scenario} />
+          ))}
+          <div className="analysis-timing">
+            <Timer size={30} aria-hidden="true" />
+            <div className="analysis-explanation">
+              <p>Limite 802.1D : convergence lente (30–50 s)</p>
+              <p>Résolue par RSTP (802.1w) en moins d’une seconde</p>
+            </div>
+            <div className="analysis-times">
+              <span>
+                STP <strong>30–50 s</strong>
+              </span>
+              <ArrowRight size={26} aria-hidden="true" />
+              <span>
+                RSTP <strong>&lt; 1 s</strong>
+              </span>
+            </div>
           </div>
         </div>
-
-        <div className="flex items-center gap-2 self-end sm:self-center">
-          <span className="rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs font-bold text-amber-800">
-            STP : 30–50 s
-          </span>
-          <motion.span
-            animate={{ x: [0, 4, 0] }}
-            transition={{ duration: 1.2, repeat: Infinity }}
-            className="text-teal-600"
-          >
-            <ArrowRight size={16} />
-          </motion.span>
-          <span className="rounded-lg bg-teal-600 px-2.5 py-1 text-xs font-bold text-white shadow-xs">
-            RSTP : &lt; 1 s
-          </span>
-        </div>
-      </motion.div>
-
-      {/* Conclusion courte */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="mt-3 flex shrink-0 items-center gap-3 rounded-xl border border-slate-200 border-l-4 border-l-teal-600 bg-slate-50 px-4 py-2.5"
-      >
-        <Network size={18} className="shrink-0 text-teal-600" />
-        <p className="text-xs font-bold text-slate-800 sm:text-sm">
-          STP = zéro boucle + redondance active.
+        <p className="analysis-result">
+          <Network size={21} aria-hidden="true" />
+          <span>STP = zéro boucle + redondance active.</span>
         </p>
-      </motion.div>
+      </div>
     </SlideLayout>
   )
 }

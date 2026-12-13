@@ -309,6 +309,8 @@ export default function App() {
               <CurrentSlide
                 onComplete={nextSlide}
                 onPreviousSlide={previousSlide}
+                slideNumber={currentSlide + 1}
+                menuOpen={menuOpen}
               />
             ) : (
               <CurrentSlide />
