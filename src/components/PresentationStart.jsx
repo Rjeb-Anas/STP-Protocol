@@ -1,3 +1,4 @@
+import { NetworkFigure } from '../simulation/Network'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
@@ -16,25 +17,13 @@ const features = [
   { icon: GitBranch,   label: 'Tolérance aux pannes',  sub: 'Convergence & failover',    color: 'from-amber-500 to-orange-500' },
 ]
 
-// Animated node positions for the decorative SVG topology
-const nodes = [
-  { x: 50,  y: 30,  r: 22, label: 'ROOT',  fill: '#0D9488' },
-  { x: 20,  y: 70,  r: 18, label: 'SW2',   fill: '#1E40AF' },
-  { x: 80,  y: 70,  r: 18, label: 'SW3',   fill: '#1E40AF' },
-]
-const links = [
-  { x1: 50, y1: 30, x2: 20, y2: 70, active: true },
-  { x1: 50, y1: 30, x2: 80, y2: 70, active: true },
-  { x1: 20, y1: 70, x2: 80, y2: 70, dashed: true },
-]
-
 export default function PresentationStart({ onStart }) {
 
   return (
-    <main className="fixed inset-0 z-[9999] flex min-h-dvh overflow-hidden bg-slate-950">
+    <main className="fixed inset-0 z-[9999] flex min-h-dvh overflow-hidden bg-white">
 
       {/* ── LEFT PANEL (decorative) ── */}
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 p-10 lg:flex lg:w-1/2">
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-white border-r border-slate-200 p-10 lg:flex lg:w-1/2">
 
         {/* Animated mesh background */}
         <div
@@ -46,8 +35,8 @@ export default function PresentationStart({ onStart }) {
         />
 
         {/* Glow blobs */}
-        <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-teal-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-slate-100/50 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-slate-100/50 blur-3xl" />
 
         {/* Top: logo + institution */}
         <motion.div
@@ -56,7 +45,7 @@ export default function PresentationStart({ onStart }) {
           transition={{ duration: 0.5 }}
           className="relative z-10 flex items-center gap-4"
         >
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-1.5 backdrop-blur-sm">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white p-1.5 backdrop-blur-sm">
             <img
               src={`${import.meta.env.BASE_URL}fst-fes-logo.png`}
               alt="Logo FST Fès"
@@ -65,8 +54,8 @@ export default function PresentationStart({ onStart }) {
             />
           </div>
           <div>
-            <p className="text-sm font-black tracking-[0.2em] text-white">FST FÈS · USMBA</p>
-            <p className="text-[13px] font-medium tracking-widest text-teal-400/80">
+            <p className="text-sm font-black tracking-[0.2em] text-slate-900">FST FÈS · USMBA</p>
+            <p className="text-[13px] font-medium tracking-widest text-slate-600">
               Faculté des Sciences et Techniques
             </p>
           </div>
@@ -77,73 +66,11 @@ export default function PresentationStart({ onStart }) {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative z-10 mx-auto w-full max-w-xs"
+          className="relative z-10 mx-auto w-full max-w-lg"
         >
-          <svg viewBox="0 0 100 100" className="w-full drop-shadow-2xl">
-            {/* Grid */}
-            <defs>
-              <pattern id="bg-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#ffffff08" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100" height="100" fill="url(#bg-grid)" />
+          <NetworkFigure mode="tree" />
 
-            {/* Links */}
-            {links.map((l, i) => (
-              <motion.line
-                key={i}
-                x1={`${l.x1}%`} y1={`${l.y1}%`}
-                x2={`${l.x2}%`} y2={`${l.y2}%`}
-                stroke={l.dashed ? '#F59E0B' : '#14B8A6'}
-                strokeWidth={l.dashed ? 1.5 : 2.5}
-                strokeDasharray={l.dashed ? '4 3' : '0'}
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.4 + i * 0.15 }}
-              />
-            ))}
-
-            {/* Animated packet on active links */}
-            <motion.circle
-              r="2.5"
-              fill="#5EEAD4"
-              animate={{
-                cx: ['50%', '20%', '80%', '50%'],
-                cy: ['30%', '70%', '70%', '30%'],
-              }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'linear', delay: 1.2 }}
-            />
-
-            {/* Nodes */}
-            {nodes.map((n, i) => (
-              <motion.g
-                key={i}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ type: 'spring', stiffness: 200, delay: 0.6 + i * 0.1 }}
-              >
-                <circle cx={`${n.x}%`} cy={`${n.y}%`} r={`${n.r * 0.95}%`} fill={n.fill} opacity="0.15" />
-                <circle cx={`${n.x}%`} cy={`${n.y}%`} r={`${n.r * 0.65}%`} fill={n.fill} />
-                <text
-                  x={`${n.x}%`} y={`${n.y}%`}
-                  textAnchor="middle" dominantBaseline="middle"
-                  fontSize="5" fontWeight="800" fill="white"
-                >
-                  {n.label}
-                </text>
-                {/* BLK badge on SW3-SW2 link */}
-                {i === 2 && (
-                  <g>
-                    <rect x="47%" y="66%" width="11%" height="6%" rx="1.5%" fill="#FEF3C7" />
-                    <text x="52.5%" y="69.5%" textAnchor="middle" dominantBaseline="middle" fontSize="3.6" fontWeight="800" fill="#B45309">BLK</text>
-                  </g>
-                )}
-              </motion.g>
-            ))}
-          </svg>
-
-          <p className="mt-4 text-center text-xs font-semibold tracking-widest text-teal-400/60">
+          <p className="mt-4 text-center text-xs font-semibold tracking-widest text-slate-600">
             TOPOLOGIE STP · SANS BOUCLE
           </p>
         </motion.div>
@@ -161,13 +88,13 @@ export default function PresentationStart({ onStart }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 + i * 0.08 }}
-              className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/5 px-3 py-2.5 backdrop-blur-sm"
+              className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 backdrop-blur-sm"
             >
               <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${color}`}>
                 <Icon size={15} className="text-white" />
               </div>
               <div>
-                <p className="text-xs font-bold text-white">{label}</p>
+                <p className="text-xs font-bold text-slate-900">{label}</p>
                 <p className="text-[12px] text-slate-400">{sub}</p>
               </div>
             </motion.div>
@@ -269,7 +196,7 @@ export default function PresentationStart({ onStart }) {
               autoFocus
               whileHover={{ scale: 1.015 }}
               whileTap={{ scale: 0.985 }}
-              className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-teal-600 to-teal-500 px-6 py-4 text-sm font-black tracking-wide text-white shadow-lg shadow-teal-500/30 transition"
+              className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-2xl bg-slate-800 hover:bg-slate-700 px-6 py-4 text-sm font-black tracking-wide text-white shadow-lg shadow-slate-900/10 transition"
             >
               {/* shimmer */}
               <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />

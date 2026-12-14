@@ -421,3 +421,76 @@ export default function Topology({
     </>
   )
 }
+
+// Keep the same hardware and link symbols as the interactive simulations.
+export function NetworkFigure({ mode = 'tree', className = 'w-full', mini = false }) {
+  const still = useReducedMotion()
+  const loop = mode === 'loop'
+  const roles = mode === 'roles'
+  const bpdu = mode === 'bpdu'
+  const label = {
+    tree: 'SW1 racine, liens actifs vers SW2 et SW3, port de secours bloqué sur SW3',
+    loop: 'Sans STP, les trames circulent en boucle entre SW1, SW2 et SW3',
+    bpdu: 'Diffusion des BPDU de SW1 vers SW2 et SW3, puis de SW2 vers SW3',
+    roles: 'SW1 racine, ports racine sur SW2 et SW3, Gi0/2 bloqué sur SW3',
+  }[mode]
+  const nodes = [[310, 68], [96, 258], [524, 258]]
+  const edges = [
+    [[267, 82], [126, 250]],
+    [[353, 82], [494, 250]],
+    [nodes[1], nodes[2]],
+  ]
+  const ports = [
+    [192, 134, 1, 'DP'], [428, 134, 2, 'DP'],
+    [150, 182, 1, 'RP'], [470, 182, 1, 'RP'],
+    [218, 258, 2, 'DP'], [402, 258, 2, 'BLK'],
+  ]
+  return (
+    <svg className={'network-figure ' + className} viewBox={mini ? "0 0 620 310" : "0 0 620 322"}
+      role="img" aria-label={label} textAnchor="middle">
+      {!mini && <DevicePaints />}
+      {edges.map(([a, b], i) => (
+        <Wire key={i} a={a} b={b} state={loop ? 'storm' : i === 2 && !bpdu ? 'blocked' : 'active'} />
+      ))}
+      {loop && !still && (
+        <path d="M267 82L126 250L96 258H524L494 250L353 82Z" fill="none"
+          stroke="white" strokeWidth="2.5" strokeDasharray="12 42">
+          <animate attributeName="stroke-dashoffset" from="0" to="-54" dur=".8s" repeatCount="indefinite" />
+        </path>
+      )}
+      {nodes.map((at, i) => mini ? (
+        <g key={i} transform={`translate(${at})`}>
+          <g transform="scale(1.12)"><SwitchHardware led={loop ? '#ff586b' : '#42ffb7'} /></g>
+          <text y={i ? -60 : 82} fontSize="40" fontWeight="850" fill="#182841"
+            className="lab-svg-text">SW{i + 1}</text>
+        </g>
+      ) : (
+        <Switch key={i} at={at} index={i + 1} cpu={loop ? 99 : 12}
+          stp={!loop} root={!loop && i === 0} compact={i !== 0}
+          uplink={i && !loop && !roles && !bpdu ? 'RP → SW1' : undefined} />
+      ))}
+      {roles && ports.map(([x, y, number, role]) => (
+        <Port key={x} x={x} y={y} number={number} role={role} />
+      ))}
+      {bpdu && [[194, 164], [426, 164], [310, 258]].map(([x, y]) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <rect x="-42" y="-16" width="84" height="32" rx="10" fill={messages.bpdu[1]} />
+          <text y="6" fill="white" fontSize="18" fontWeight="800">BPDU</text>
+        </g>
+      ))}
+      {bpdu && !still && edges.map(([from, to], i) => (
+        <circle key={i} r="6" fill={messages.bpdu[1]} stroke="white" strokeWidth="2">
+          <animateMotion path={'M' + from + 'L' + to} dur="2s" repeatCount="indefinite" />
+        </circle>
+      ))}
+      {loop && [[193, 170, -50], [427, 170, 50], [310, 258, 180]].map(([x,y,angle]) => (
+        <path key={x} transform={`translate(${x} ${y}) rotate(${angle})`}
+          d="M-13-12L15 0 -13 12 -8 0Z" fill={cable.storm} stroke="white" strokeWidth="2" />
+      ))}
+      {!mini && <text x="310" y="201" fontSize="19" fontWeight="800"
+        fill={loop ? '#b91c36' : bpdu ? '#6440bc' : '#92520b'}>
+        {loop ? 'Boucle L2' : bpdu ? 'Toutes les 2 s' : 'Port bloqué'}
+      </text>}
+    </svg>
+  )
+}

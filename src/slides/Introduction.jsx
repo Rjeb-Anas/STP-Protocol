@@ -1,3 +1,4 @@
+import { NetworkFigure } from '../simulation/Network'
 import { motion } from 'framer-motion'
 import { Layers, ShieldCheck, Cpu, Calendar, Users, UserCheck } from 'lucide-react'
 
@@ -152,65 +153,7 @@ export default function Introduction() {
             </div>
 
             <div className="rounded-xl border border-slate-200/80 bg-white p-2.5">
-              <svg viewBox="0 0 380 220" className="h-auto w-full">
-                <defs>
-                  <pattern id="intro-light-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-                    <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#F1F5F9" strokeWidth="1" />
-                  </pattern>
-                </defs>
-                <rect width="380" height="220" fill="url(#intro-light-grid)" />
-
-                {/* Liens */}
-                <line x1="190" y1="54" x2="88" y2="168" stroke="#0D9488" strokeWidth="3.5" strokeLinecap="round" />
-                <line x1="190" y1="54" x2="292" y2="168" stroke="#0D9488" strokeWidth="3.5" strokeLinecap="round" />
-                <line x1="88" y1="168" x2="292" y2="168" stroke="#F59E0B" strokeWidth="3" strokeDasharray="7 5" strokeLinecap="round" />
-
-                {/* Flux animé clair */}
-                <motion.circle
-                  r="4.5"
-                  fill="#0D9488"
-                  animate={{ cx: [88, 190, 292], cy: [168, 54, 168] }}
-                  transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-                />
-
-                {/* Badges ports */}
-                <rect x="114" y="101" width="32" height="17" rx="5" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.2" />
-                <text x="130" y="113" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#065F46">RP</text>
-
-                <rect x="234" y="101" width="32" height="17" rx="5" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.2" />
-                <text x="250" y="113" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#065F46">RP</text>
-
-                <rect x="168" y="159" width="44" height="18" rx="5" fill="#FFFBEB" stroke="#F59E0B" strokeWidth="1.2" />
-                <text x="190" y="171" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#92400E">BLK</text>
-
-                {/* SW1 Root (clair) */}
-                <motion.rect
-                  x="130"
-                  y="23"
-                  width="120"
-                  height="48"
-                  rx="11"
-                  fill="none"
-                  stroke="#14B8A6"
-                  strokeWidth="1.5"
-                  strokeDasharray="5 4"
-                  animate={{ opacity: [0.3, 0.85, 0.3] }}
-                  transition={{ duration: 2.2, repeat: Infinity }}
-                />
-                <rect x="134" y="27" width="112" height="40" rx="9" fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.8" />
-                <text x="190" y="45" textAnchor="middle" fontSize="11.7" fontWeight="900" fill="#0F766E">SW1 · ROOT</text>
-                <text x="190" y="58" textAnchor="middle" fontSize="8.9" fontWeight="700" fill="#0D9488">Priorité 4096</text>
-
-                {/* SW2 */}
-                <rect x="32" y="148" width="112" height="40" rx="9" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.6" />
-                <text x="88" y="166" textAnchor="middle" fontSize="11.7" fontWeight="800" fill="#0F172A">SW2</text>
-                <text x="88" y="179" textAnchor="middle" fontSize="8.9" fontWeight="600" fill="#64748B">Trunk 802.1Q</text>
-
-                {/* SW3 */}
-                <rect x="236" y="148" width="112" height="40" rx="9" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.6" />
-                <text x="292" y="166" textAnchor="middle" fontSize="11.7" fontWeight="800" fill="#0F172A">SW3</text>
-                <text x="292" y="179" textAnchor="middle" fontSize="8.9" fontWeight="600" fill="#B45309">Port Alt (BLK)</text>
-              </svg>
+              <NetworkFigure mode="tree" />
             </div>
           </div>
         </motion.div>

@@ -1,7 +1,7 @@
-import { useReducedMotion } from 'framer-motion'
-import { AlertTriangle, ArrowRight, Check, Crown, Network, ShieldCheck, Timer, X } from 'lucide-react'
+import { NetworkFigure } from '../simulation/Network'
+import { AlertTriangle, ArrowRight, Check, Network, ShieldCheck, Timer, X } from 'lucide-react'
 import SlideLayout from '../components/SlideLayout'
-import { DevicePaints, SwitchHardware } from '../simulation/Devices'
+import { DevicePaints } from '../simulation/Devices'
 import './analysis.css'
 
 const scenarios = [
@@ -13,7 +13,7 @@ const scenarios = [
       'Tempête de broadcast & CPU 99 %',
       'Perte totale de connectivité',
     ],
-    metric: 'Risque & Saturation',
+    metric: 'Charge CPU',
     load: 99,
     stp: false,
   },
@@ -25,82 +25,11 @@ const scenarios = [
       'Zéro boucle, trafic fluide',
       'Reprise auto en cas de panne',
     ],
-    metric: 'Charge CPU stable',
+    metric: 'Charge CPU',
     load: 12,
     stp: true,
   },
 ]
-
-const switches = [
-  [155, 47],
-  [51, 172],
-  [259, 172],
-]
-const branches = 'M51 172 L155 47 L259 172'
-
-function ComparisonNetwork({ stp }) {
-  const reducedMotion = useReducedMotion()
-  const route = stp ? branches : branches + ' Z'
-  return (
-    <svg className="analysis-network" viewBox="0 0 310 204" aria-hidden="true">
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d={route} stroke="currentColor" strokeWidth="12" opacity=".1" />
-        <path d={route} stroke="currentColor" strokeWidth="4.5" />
-        {!stp && !reducedMotion && (
-          <path d={route} stroke="white" opacity=".65" strokeWidth="3" strokeDasharray="14 164">
-            <animate
-              attributeName="stroke-dashoffset"
-              from="0"
-              to="-178"
-              dur="1.25s"
-              repeatCount="indefinite"
-            />
-          </path>
-        )}
-      </g>
-      {stp ? (
-        <>
-          <path
-            d="M51 172H259"
-            stroke="#db8a12"
-            strokeWidth="4"
-            strokeDasharray="8 9"
-            strokeLinecap="round"
-          />
-          <circle cx="155" cy="172" r="15" fill="#df8b10" stroke="white" strokeWidth="3" />
-          <path d="M149 178L161 166" stroke="white" strokeWidth="3.5" strokeLinecap="round" />
-          <Crown x="143" y="0" size={24} strokeWidth={1.8} fill="#ffc64c" stroke="#b56d03" />
-        </>
-      ) : (
-        [
-          [103, 109, -50],
-          [207, 109, 50],
-          [155, 172, 180],
-        ].map(([x, y, angle]) => (
-          <path
-            key={x}
-            transform={`translate(${x} ${y}) rotate(${angle})`}
-            d="M-9-10L13 0 -9 10-5 0Z"
-            fill="currentColor"
-            stroke="white"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-        ))
-      )}
-      {stp && !reducedMotion && (
-        <circle r="6" fill="currentColor" stroke="white" strokeWidth="2">
-          <animateMotion path={branches + ' L155 47 L51 172'} dur="4.2s" repeatCount="indefinite" />
-        </circle>
-      )}
-      {switches.map(([x, y]) => (
-        <g key={x} transform={`translate(${x} ${y}) scale(.55)`}>
-          <SwitchHardware led={stp ? '#42ffb7' : '#ff586b'} />
-        </g>
-      ))}
-    </svg>
-  )
-}
 
 function Scenario({ scenario }) {
   const { title, status, points, metric, load, stp } = scenario
@@ -117,7 +46,7 @@ function Scenario({ scenario }) {
       </div>
       <div className="analysis-detail">
         <div className="analysis-figure">
-          <ComparisonNetwork stp={stp} />
+          <NetworkFigure mode={stp ? 'tree' : 'loop'} className="analysis-network" mini />
         </div>
         <ul>
           {points.map((point) => (
@@ -130,7 +59,7 @@ function Scenario({ scenario }) {
       </div>
       <div className="analysis-meter">
         <span>{metric}</span>
-        <div className="analysis-track" aria-hidden="true">
+        <div className="analysis-track" role="meter" aria-label={metric} aria-valuemin={0} aria-valuemax={100} aria-valuenow={load}>
           <div style={{ width: load + '%' }} />
         </div>
         <strong>

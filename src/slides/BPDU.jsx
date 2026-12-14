@@ -1,3 +1,4 @@
+import { NetworkFigure } from '../simulation/Network'
 import { motion } from 'framer-motion'
 import {
   MessageSquare,
@@ -9,7 +10,6 @@ import {
   RefreshCw,
 } from 'lucide-react'
 import SlideLayout from '../components/SlideLayout'
-import { SwitchNode } from '../components/SimulationLayout'
 
 const information = [
   {
@@ -100,53 +100,7 @@ export default function BPDU() {
           </div>
 
           <div className="flex min-h-[200px] flex-1 items-center justify-center rounded-lg border border-slate-100 bg-white p-2">
-            <svg
-              viewBox="0 0 520 290"
-              className="h-full max-h-[240px] w-full"
-              role="img"
-              aria-label="Trois commutateurs échangeant des messages BPDU"
-            >
-              <defs>
-                <pattern id="grid-bpdu" width="22" height="22" patternUnits="userSpaceOnUse">
-                  <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#F1F5F9" strokeWidth="1" />
-                </pattern>
-                <marker
-                  id="bpduArrow"
-                  markerWidth="7"
-                  markerHeight="7"
-                  refX="6"
-                  refY="3"
-                  orient="auto"
-                >
-                  <path d="M0 0 L0 6 L6 3 Z" fill="#0D9488" />
-                </marker>
-              </defs>
-              <rect width="520" height="290" fill="url(#grid-bpdu)" />
-
-              {/* Liens */}
-              <line x1="260" y1="62" x2="115" y2="225" stroke="#CBD5E1" strokeWidth="4" strokeLinecap="round" />
-              <line x1="260" y1="62" x2="405" y2="225" stroke="#CBD5E1" strokeWidth="4" strokeLinecap="round" />
-              <line x1="115" y1="225" x2="405" y2="225" stroke="#CBD5E1" strokeWidth="4" strokeLinecap="round" />
-
-              {/* Flèches BPDU */}
-              <path d="M210 105 L162 160" stroke="#0D9488" strokeWidth="3" fill="none" markerEnd="url(#bpduArrow)" />
-              <path d="M310 105 L358 160" stroke="#0D9488" strokeWidth="3" fill="none" markerEnd="url(#bpduArrow)" />
-              <path d="M195 212 L315 212" stroke="#0D9488" strokeWidth="3" fill="none" markerEnd="url(#bpduArrow)" />
-
-              {/* Pills BPDU */}
-              <rect x="136" y="114" width="60" height="22" rx="6" fill="#CCFBF1" stroke="#5EEAD4" />
-              <text x="166" y="129" fill="#0F766E" fontSize="11.1" fontWeight="800" textAnchor="middle">BPDU</text>
-
-              <rect x="324" y="114" width="60" height="22" rx="6" fill="#CCFBF1" stroke="#5EEAD4" />
-              <text x="354" y="129" fill="#0F766E" fontSize="11.1" fontWeight="800" textAnchor="middle">BPDU</text>
-
-              <rect x="218" y="182" width="84" height="22" rx="6" fill="#EFF6FF" stroke="#BFDBFE" />
-              <text x="260" y="197" fill="#1D4ED8" fontSize="10.6" fontWeight="700" textAnchor="middle">Hello · 2 sec</text>
-
-              <SwitchNode x={260} y={62} name="SW1" mac="00:1A:01" priority="4096" isRoot cpu={10} status="root" ports={['up', 'up']} />
-              <SwitchNode x={115} y={225} name="SW2" mac="00:1A:02" priority="32768" cpu={12} status="normal" ports={['up', 'up']} />
-              <SwitchNode x={405} y={225} name="SW3" mac="00:1A:03" priority="32768" cpu={12} status="normal" ports={['up', 'up']} />
-            </svg>
+            <NetworkFigure mode="bpdu" className="w-full max-h-[270px]" />
           </div>
         </section>
 

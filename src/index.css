@@ -24,3 +24,53 @@
   --text-5xl: 3.25rem;
   --text-6xl: 4.0625rem;
 }
+
+/* Neutral text on white slides. Keep network status colors independent. */
+#root {
+  --color-slate-900: #252628;
+  --color-slate-800: #303134;
+  --color-slate-700: #393b3e;
+  --color-slate-600: #47494c;
+  --color-slate-500: #55585c;
+  --color-slate-400: #65686c;
+}
+#root > main, #root > main > section,
+.presentation-slide > section.min-h-full {
+  background: white;
+}
+.presentation-slide :is(.stp-lab, .stp-analysis) {
+  --ink: #292a2d;
+  --muted: #55585c;
+}
+.presentation-slide :is(.lab-note, .analysis-intro, .analysis-detail li) {
+  color: #393b3e;
+}
+#root h1 span {
+  color: #393b3e;
+  background-image: none;
+}
+
+/* Bold body copy, with stronger headings and emphasis. */
+#root > main {
+  font-weight: 700;
+  --font-weight-thin: 700;
+  --font-weight-light: 700;
+  --font-weight-normal: 700;
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+}
+#root :is(.lab-grid, .lab-note p, .lab-legend, .lab-metrics dt,
+          .analysis-detail li, .analysis-intro, .analysis-explanation p,
+          svg text:not([font-weight^="8"], [font-weight^="9"])) {
+  font-weight: 700;
+}
+#root :is(h1, h2, h3, strong) {
+  font-weight: 800;
+}
+
+.network-figure {
+  display: block;
+  background: radial-gradient(#e1e8ef 1px, transparent 1px) center / 18px 18px;
+  border-radius: 12px;
+}
+.network-figure .lab-svg-text { stroke: white; }

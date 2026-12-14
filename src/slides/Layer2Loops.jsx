@@ -1,3 +1,4 @@
+import { NetworkFigure } from '../simulation/Network'
 import { motion } from 'framer-motion'
 import {
   Network,
@@ -8,7 +9,6 @@ import {
   ShieldAlert,
 } from 'lucide-react'
 import SlideLayout from '../components/SlideLayout'
-import { SwitchNode } from '../components/SimulationLayout'
 
 const consequences = [
   {
@@ -79,49 +79,7 @@ export default function Layer2Loops() {
           </div>
 
           <div className="flex min-h-[210px] flex-1 items-center justify-center rounded-lg border border-slate-100 bg-white p-2">
-            <svg
-              viewBox="0 0 520 300"
-              className="h-full max-h-[250px] w-full"
-              role="img"
-              aria-label="Trois commutateurs connectés en boucle"
-            >
-              <defs>
-                <pattern id="grid-loop" width="22" height="22" patternUnits="userSpaceOnUse">
-                  <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#F1F5F9" strokeWidth="1" />
-                </pattern>
-                <marker
-                  id="loopArrow"
-                  markerWidth="8"
-                  markerHeight="8"
-                  refX="6"
-                  refY="3"
-                  orient="auto"
-                >
-                  <path d="M0,0 L0,6 L6,3 z" fill="#DC2626" />
-                </marker>
-              </defs>
-              <rect width="520" height="300" fill="url(#grid-loop)" />
-
-              {/* Liens formant une boucle */}
-              <line x1="260" y1="64" x2="115" y2="232" stroke="#EF4444" strokeWidth="4.5" strokeLinecap="round" />
-              <line x1="260" y1="64" x2="405" y2="232" stroke="#EF4444" strokeWidth="4.5" strokeLinecap="round" />
-              <line x1="115" y1="232" x2="405" y2="232" stroke="#EF4444" strokeWidth="4.5" strokeLinecap="round" />
-
-              {/* Flèches de circulation infinie */}
-              <path d="M196 125 L164 162" stroke="#DC2626" strokeWidth="3" fill="none" markerEnd="url(#loopArrow)" />
-              <path d="M324 125 L356 162" stroke="#DC2626" strokeWidth="3" fill="none" markerEnd="url(#loopArrow)" />
-              <path d="M210 218 L305 218" stroke="#DC2626" strokeWidth="3" fill="none" markerEnd="url(#loopArrow)" />
-
-              {/* Badge central */}
-              <rect x="195" y="146" width="130" height="26" rx="8" fill="#FEF2F2" stroke="#FCA5A5" strokeWidth="1.5" />
-              <text x="260" y="163" textAnchor="middle" fontSize="11.7" fontWeight="800" fill="#DC2626">
-                BOUCLE INFINIE L2
-              </text>
-
-              <SwitchNode x={260} y={64} name="SW1" mac="00:1A:01" priority="32768" cpu={88} status="danger" ports={['down', 'down']} />
-              <SwitchNode x={115} y={232} name="SW2" mac="00:1A:02" priority="32768" cpu={92} status="danger" ports={['down', 'down']} />
-              <SwitchNode x={405} y={232} name="SW3" mac="00:1A:03" priority="32768" cpu={90} status="danger" ports={['down', 'down']} />
-            </svg>
+            <NetworkFigure mode="loop" className="w-full max-h-[270px]" />
           </div>
         </section>
 
