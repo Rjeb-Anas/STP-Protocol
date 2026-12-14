@@ -1,3 +1,4 @@
+import { switchMac } from '../simulation/switchMac.js'
 import { Activity, Crown, Fingerprint, Link2 } from 'lucide-react'
 import SimulationLayout from '../components/SimulationLayout'
 
@@ -51,16 +52,16 @@ const steps = [
     title: 'Réélection BID : SW2 bat SW3',
     caption: 'Max Age + STP 20 s + 30 s (~50 s) · RSTP ~1 – 2 s',
     description:
-      'SW2 et SW3 s’échangent des trames BPDU sur le lien de secours. À priorité égale (32768), STP compare les MAC : 00:1A:02 < 00:1A:03, donc SW2 devient Root.',
+      `SW2 et SW3 s’échangent des trames BPDU sur le lien de secours. À priorité égale (32768), STP compare les MAC : ${switchMac.SW2} < ${switchMac.SW3}, donc SW2 devient Root.`,
     status: 'Réélection MAC',
     tone: 'amber',
     paragraphs: [
       'Une fois le délai Max Age expiré, SW2 et SW3 se déclarent chacun candidat Root Bridge et s’échangent leurs propres Bridge ID via des trames BPDU sur le segment SW2–SW3.',
-      'Leurs priorités étant identiques (32768), STP départage les deux commutateurs par adresse MAC : 00:1A:02 étant inférieure à 00:1A:03, SW2 remporte l’élection pendant la phase Learning.',
+      `Leurs priorités étant identiques (32768), STP départage les deux commutateurs par adresse MAC : ${switchMac.SW2} étant inférieure à ${switchMac.SW3}, SW2 remporte l’élection pendant la phase Learning.`,
     ],
     values: [
       ['SW2 (32768)', 'green'],
-      ['MAC :02 < :03', 'blue'],
+      ['MAC la plus basse', 'blue'],
       ['Learning', 'amber'],
       ['Réélection...', 'amber'],
     ],
@@ -79,7 +80,7 @@ const steps = [
     ],
     values: [
       ['SW2 (32768)', 'green'],
-      ['MAC :02 < :03', 'blue'],
+      ['MAC la plus basse', 'blue'],
       ['Forwarding', 'green'],
       ['Opérationnelle', 'green'],
     ],

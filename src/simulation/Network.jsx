@@ -1,3 +1,4 @@
+import { switchMac } from './switchMac.js'
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { DesktopPC, DevicePaints, Server, SwitchHardware } from './Devices'
@@ -113,7 +114,7 @@ function Port({ x, y, number, role, compact }) {
 
 function Switch({ at, index, cpu, stp, root, fault, action, label, compact, uplink }) {
   const priority = index === 1 && stp ? '4 096' : '32 768'
-  const mac = '00:1A:0' + index
+  const mac = switchMac['SW' + index]
   const offline = cpu === 0
   const led = offline || cpu > 80 ? '#ef304a' : cpu > 45 ? '#ffac17' : '#08bd8a'
   const info =
@@ -152,7 +153,7 @@ function Switch({ at, index, cpu, stp, root, fault, action, label, compact, upli
         <SwitchHardware offline={offline} led={led === '#08bd8a' ? '#42ffb7' : led} />
       </g>
       <text
-        y="55"
+        y="55" fontFamily={info === mac ? "monospace" : undefined}
         fill={offline || cpu > 80 ? '#ce183f' : '#536680'}
         fontSize="17.5"
         fontWeight="700"

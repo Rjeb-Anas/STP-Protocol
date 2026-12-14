@@ -1,3 +1,4 @@
+import { switchMac } from '../simulation/switchMac.js'
 import { motion } from 'framer-motion'
 import { Crown, CheckCircle2 } from 'lucide-react'
 import SlideLayout from '../components/SlideLayout'
@@ -6,19 +7,19 @@ const switches = [
   {
     name: 'SW1',
     priority: 32768,
-    mac: '00:11:22:33:44:01',
+    mac: switchMac.SW1,
     winner: false,
   },
   {
     name: 'SW2',
     priority: 32768,
-    mac: '00:11:22:33:44:02',
+    mac: switchMac.SW2,
     winner: false,
   },
   {
     name: 'SW3',
     priority: 4096,
-    mac: '00:11:22:33:44:03',
+    mac: switchMac.SW3,
     winner: true,
   },
 ]
@@ -62,7 +63,7 @@ export default function RootBridge() {
                     </span>
                   )}
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                <div className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-[1fr_auto]">
                   <div>
                     <p className="text-slate-400">Priorité</p>
                     <p className="font-bold tabular-nums text-slate-800">

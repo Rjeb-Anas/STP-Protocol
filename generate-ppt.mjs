@@ -1,3 +1,4 @@
+import { switchMac } from './src/simulation/switchMac.js'
 import PptxGenJS from 'pptxgenjs'
 
 const pptx = new PptxGenJS()
@@ -153,7 +154,7 @@ function addSwitchBox(slide, cx, cy, name, sub, { root = false, danger = false }
     fontSize: 12, bold: true, color: titleColor, align: 'center',
   })
   slide.addText(sub, {
-    x: cx - w / 2, y: cy + 0.02, w, h: 0.22,
+    x: cx - w / 2, y: cy + 0.02, w, h: sub.includes("\n") ? 0.3 : 0.22,
     fontSize: 8.5, color: subColor, align: 'center',
   })
 }
@@ -600,9 +601,9 @@ function addTerminal(slide, x, y, w, h, title, code) {
   s.addShape(pptx.ShapeType.line, { x: 3.55, y: 3.7, w: 1.45, h: 1.85, line: { color: C.teal, width: 2.5 } })
   s.addShape(pptx.ShapeType.line, { x: 2.1, y: 5.55, w: 2.9, h: 0, line: { color: C.slate400, width: 2 } })
 
-  addSwitchBox(s, 3.55, 3.58, 'SW1 · ROOT', 'P:4096 · 00:1A:01', { root: true })
-  addSwitchBox(s, 2.1, 5.58, 'SW2', 'P:32768 · 00:1A:02')
-  addSwitchBox(s, 5.0, 5.58, 'SW3', 'P:32768 · 00:1A:03')
+  addSwitchBox(s, 3.55, 3.58, 'SW1 · ROOT', `P:4096\n${switchMac.SW1}`, { root: true })
+  addSwitchBox(s, 2.1, 5.58, 'SW2', `P:32768\n${switchMac.SW2}`)
+  addSwitchBox(s, 5.0, 5.58, 'SW3', `P:32768\n${switchMac.SW3}`)
   addPortPill(s, 2.65, 4.55, 'BPDU', 'fwd')
   addPortPill(s, 4.45, 4.55, 'BPDU', 'fwd')
 
@@ -634,9 +635,9 @@ function addTerminal(slide, x, y, w, h, title, code) {
   addCard(s, 0.65, 1.65, 5.85, 4.85, { fill: C.slate50, border: C.slate200 })
   s.addText('Comparaison des Bridge ID (Priorité + MAC)', { x: 0.85, y: 1.82, w: 5.4, h: 0.28, fontSize: 12, bold: true, color: C.slate800 })
   const swList = [
-    ['SW1', '32768', '00:11:22:33:44:01', false],
-    ['SW2', '32768', '00:11:22:33:44:02', false],
-    ['SW3 · ROOT BRIDGE', '4096', '00:11:22:33:44:03', true],
+    ['SW1', '32768', switchMac.SW1, false],
+    ['SW2', '32768', switchMac.SW2, false],
+    ['SW3 · ROOT BRIDGE', '4096', switchMac.SW3, true],
   ]
   swList.forEach(([name, prio, mac, win], i) => {
     const sy = 2.25 + i * 1.15
