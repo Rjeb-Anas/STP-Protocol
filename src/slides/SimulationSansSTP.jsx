@@ -12,11 +12,11 @@ const steps = [
   {
     title: 'Topologie redondante sans STP',
     description:
-      'SW1, SW2 et SW3 forment un triangle. PC-1 et PC-2 sont sur le VLAN 10. Sans STP, tous les ports transmettent les trames.',
+      'Trois switches sont reliés en triangle pour assurer la redondance. Sans STP, tous les ports passent immédiatement en état Forwarding.',
     status: 'Prêt',
     tone: 'blue',
     paragraphs: [
-      'PC-1 est raccordé à SW2 et PC-2 à SW3. Une seule requête ARP suffit pour observer la boucle.',
+      'Dans cette configuration initiale, les trois commutateurs sont reliés en triangle par des câbles redondants, mais aucun mécanisme de contrôle n’est activé sur leurs interfaces.',
       'Comme les trames Ethernet ne possèdent pas de compteur de durée de vie (TTL), la moindre diffusion sur ce réseau maillé risque de circuler indéfiniment.',
     ],
     values: [
@@ -30,12 +30,12 @@ const steps = [
   {
     title: 'Circulation infinie des broadcasts',
     description:
-      'PC-1 envoie une requête ARP. SW2 la transmet à SW1 et SW3. Les copies circulent dans les deux sens du triangle.',
+      'SW2 reçoit une requête ARP Broadcast et la diffuse sur tous ses ports. SW1 et SW3 la dupliquent à leur tour : les trames tournent en boucle.',
     status: 'Boucle L2 active',
     tone: 'amber',
     paragraphs: [
-      'Lorsque PC-1 cherche l’adresse MAC de PC-2, il émet une requête ARP en diffusion. Par défaut, un switch répercute toute trame broadcast vers l’ensemble de ses autres ports actifs.',
-      'SW2 reçoit les copies par ses deux liaisons et les renvoie vers PC-1.',
+      'Lorsque PC-1 cherche à joindre PC-2, il émet une requête ARP en diffusion. Par défaut, un switch répercute toute trame broadcast vers l’ensemble de ses autres ports actifs.',
+      'SW1 et SW3 reçoivent donc la même trame par deux chemins différents et la renvoient en boucle, ce qui perturbe l’apprentissage des adresses MAC sur chaque port.',
     ],
     values: [
       ['1 450 pps', 'amber'],
@@ -49,11 +49,11 @@ const steps = [
     title: 'Tempête de broadcast (Saturation)',
     caption: 'BROADCAST STORM · Saturation des liens · CPU 99%',
     description:
-      'Les copies tournent sans fin. De nouvelles diffusions s’accumulent, les tables MAC deviennent instables et la charge CPU simulée atteint 99 %.',
+      'Chaque tour duplique les trames de manière exponentielle. Les tables MAC deviennent instables (flapping) et le CPU atteint 99 %.',
     status: 'Broadcast Storm',
     tone: 'red',
     paragraphs: [
-      'À chaque tour, SW2 renvoie des copies vers PC-1. SW3 transmet les mêmes copies à PC-2.',
+      'À chaque tour de boucle, le nombre de trames dupliquées augmente de manière exponentielle et consomme toute la bande passante disponible entre les commutateurs.',
       'Le processeur des équipements atteint rapidement 99 % d’utilisation : les utilisateurs perdent totalement l’accès au réseau alors qu’aucun câble n’est débranché.',
     ],
     values: [
