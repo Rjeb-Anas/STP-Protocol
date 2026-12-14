@@ -11,18 +11,18 @@
 }
 
 /* Typography within the slide, independent of navigation and spacing. */
-.presentation-slide {
-  font-size: 1.125rem;
-  --text-xs: 0.875rem;
-  --text-sm: 1rem;
-  --text-base: 1.125rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.125rem;
-  --text-4xl: 2.5rem;
-  --text-5xl: 3.25rem;
-  --text-6xl: 4.0625rem;
+.presentation-slide, .presentation-start {
+  font-size: 1.1875rem;
+  --text-xs: 0.9375rem;
+  --text-sm: 1.0625rem;
+  --text-base: 1.1875rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.4375rem;
+  --text-2xl: 1.8125rem;
+  --text-3xl: 2.1875rem;
+  --text-4xl: 2.5625rem;
+  --text-5xl: 3.3125rem;
+  --text-6xl: 4.125rem;
 }
 
 /* Neutral text on white slides. Keep network status colors independent. */

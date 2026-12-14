@@ -79,7 +79,7 @@ export default function Trunk() {
               <h2 className="text-sm font-bold text-slate-900">
                 Encapsulation IEEE 802.1Q
               </h2>
-              <p className="text-[13px] text-slate-500">
+              <p className="text-[14px] text-slate-500">
                 Identification des trames Ethernet
               </p>
             </div>
@@ -92,7 +92,7 @@ export default function Trunk() {
           </p>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-            <p className="mb-2 text-[12px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="mb-2 text-[13px] font-bold uppercase tracking-wider text-slate-500">
               Structure simplifiée d'une trame
             </p>
 
@@ -110,7 +110,7 @@ export default function Trunk() {
               ].map((field) => (
                 <div
                   key={field.name}
-                  className={`flex min-h-10 items-center justify-center rounded-md px-1 text-center text-[12px] font-bold ${field.style}`}
+                  className={`flex min-h-10 items-center justify-center rounded-md px-1 text-center text-[13px] font-bold ${field.style}`}
                 >
                   {field.name}
                 </div>
@@ -143,7 +143,7 @@ export default function Trunk() {
           <div className="mb-3 rounded-xl border border-blue-200/70 bg-blue-50/70 p-3">
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-blue-900">Port Access</h3>
-              <span className="rounded-md bg-blue-600 px-2 py-0.5 text-[12px] font-bold text-white">
+              <span className="rounded-md bg-blue-600 px-2 py-0.5 text-[13px] font-bold text-white">
                 1 VLAN
               </span>
             </div>
@@ -156,7 +156,7 @@ export default function Trunk() {
           <div className="mb-3 rounded-xl border border-teal-200/70 bg-teal-50/70 p-3">
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-teal-900">Port Trunk</h3>
-              <span className="rounded-md bg-teal-600 px-2 py-0.5 text-[12px] font-bold text-white">
+              <span className="rounded-md bg-teal-600 px-2 py-0.5 text-[13px] font-bold text-white">
                 Multi-VLAN
               </span>
             </div>
@@ -187,13 +187,13 @@ export default function Trunk() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
             <div key={step.number} className="relative rounded-lg bg-white p-2.5 border border-slate-200/80">
-              <span className="text-[12px] font-extrabold tracking-wider text-teal-700">
+              <span className="text-[13px] font-extrabold tracking-wider text-teal-700">
                 ÉTAPE {step.number}
               </span>
               <h3 className="mt-0.5 text-xs font-bold text-slate-800">
                 {step.title}
               </h3>
-              <p className="mt-0.5 text-[13px] leading-4 text-slate-500">
+              <p className="mt-0.5 text-[14px] leading-4 text-slate-500">
                 {step.description}
               </p>
               {index !== 3 && (

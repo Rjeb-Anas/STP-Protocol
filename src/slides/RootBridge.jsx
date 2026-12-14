@@ -57,7 +57,7 @@ export default function RootBridge() {
                     {sw.name}
                   </span>
                   {sw.winner && (
-                    <span className="flex items-center gap-1 rounded-full bg-teal-600 px-2.5 py-0.5 text-[13px] font-bold text-white">
+                    <span className="flex items-center gap-1 rounded-full bg-teal-600 px-2.5 py-0.5 text-[14px] font-bold text-white">
                       <Crown size={12} /> Root Bridge
                     </span>
                   )}
@@ -71,7 +71,7 @@ export default function RootBridge() {
                   </div>
                   <div>
                     <p className="text-slate-400">Adresse MAC</p>
-                    <p className="font-mono text-[13px] font-semibold text-slate-700">
+                    <p className="font-mono text-[14px] font-semibold text-slate-700">
                       {sw.mac}
                     </p>
                   </div>

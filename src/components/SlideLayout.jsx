@@ -52,13 +52,13 @@ export default function SlideLayout({
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <span className={`h-1.5 w-7 rounded-full ${theme.bar}`} />
-            <span className={`text-[13px] font-bold uppercase tracking-[0.18em] ${theme.text}`}>
+            <span className={`text-[14px] font-bold uppercase tracking-[0.18em] ${theme.text}`}>
               {section}
             </span>
           </div>
 
           {badge && (
-            <span className={`rounded-full border px-2.5 py-0.5 text-[13px] font-semibold ${theme.pill}`}>
+            <span className={`rounded-full border px-2.5 py-0.5 text-[14px] font-semibold ${theme.pill}`}>
               {badge}
             </span>
           )}
@@ -81,7 +81,7 @@ export default function SlideLayout({
       </div>
 
       {/* Pied de page unifié */}
-      <footer className="mt-4 flex shrink-0 items-center justify-between border-t border-slate-100 pt-3 text-[13px] text-slate-400">
+      <footer className="mt-4 flex shrink-0 items-center justify-between border-t border-slate-100 pt-3 text-[14px] text-slate-400">
         <span className="font-semibold tracking-wider text-slate-400">
           VLAN & PROTOCOLE STP · FST FÈS
         </span>

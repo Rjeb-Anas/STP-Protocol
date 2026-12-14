@@ -154,13 +154,13 @@ export default function BPDU() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {process.map((item, index) => (
             <div key={item.number} className="relative rounded-lg border border-slate-200/80 bg-white p-2.5">
-              <span className="text-[12px] font-extrabold tracking-wider text-teal-700">
+              <span className="text-[13px] font-extrabold tracking-wider text-teal-700">
                 ÉTAPE {item.number}
               </span>
               <h3 className="mt-0.5 text-xs font-bold text-slate-800">
                 {item.title}
               </h3>
-              <p className="mt-0.5 text-[13px] leading-4 text-slate-500">
+              <p className="mt-0.5 text-[14px] leading-4 text-slate-500">
                 {item.description}
               </p>
               {index !== 3 && (

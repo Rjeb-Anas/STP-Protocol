@@ -26,7 +26,7 @@ export default function Topology() {
             <h2 className="text-sm font-bold text-slate-800">
               Schéma de la topologie
             </h2>
-            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[13px] font-semibold text-slate-500">
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[14px] font-semibold text-slate-500">
               3 switchs · 3 liens inter-switchs
             </span>
           </div>
@@ -82,7 +82,7 @@ export default function Topology() {
                       <p className="text-xs font-bold text-slate-800">
                         {item.title}
                       </p>
-                      <p className="text-[13px] text-slate-500">{item.sub}</p>
+                      <p className="text-[14px] text-slate-500">{item.sub}</p>
                     </div>
                   </div>
                 )

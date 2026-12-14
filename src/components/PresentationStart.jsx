@@ -20,7 +20,7 @@ const features = [
 export default function PresentationStart({ onStart }) {
 
   return (
-    <main className="fixed inset-0 z-[9999] flex min-h-dvh overflow-hidden bg-white">
+    <main className="presentation-start fixed inset-0 z-[9999] flex min-h-dvh overflow-hidden bg-white">
 
       {/* ── LEFT PANEL (decorative) ── */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-white border-r border-slate-200 p-10 lg:flex lg:w-1/2">
@@ -55,7 +55,7 @@ export default function PresentationStart({ onStart }) {
           </div>
           <div>
             <p className="text-sm font-black tracking-[0.2em] text-slate-900">FST FÈS · USMBA</p>
-            <p className="text-[13px] font-medium tracking-widest text-slate-600">
+            <p className="text-[14px] font-medium tracking-widest text-slate-600">
               Faculté des Sciences et Techniques
             </p>
           </div>
@@ -95,7 +95,7 @@ export default function PresentationStart({ onStart }) {
               </div>
               <div>
                 <p className="text-xs font-bold text-slate-900">{label}</p>
-                <p className="text-[12px] text-slate-400">{sub}</p>
+                <p className="text-[13px] text-slate-400">{sub}</p>
               </div>
             </motion.div>
           ))}
@@ -127,7 +127,7 @@ export default function PresentationStart({ onStart }) {
             </div>
             <div>
               <p className="text-sm font-black tracking-widest text-slate-900">FST FÈS</p>
-              <p className="text-[12px] text-slate-500">Faculté des Sciences et Techniques</p>
+              <p className="text-[13px] text-slate-500">Faculté des Sciences et Techniques</p>
             </div>
           </motion.div>
 
@@ -139,7 +139,7 @@ export default function PresentationStart({ onStart }) {
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1.5"
           >
             <Wifi size={13} className="text-teal-600" />
-            <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-teal-700">
+            <span className="text-[14px] font-bold uppercase tracking-[0.2em] text-teal-700">
               Réseaux & Commutation · 2026–2027
             </span>
           </motion.div>
@@ -185,7 +185,7 @@ export default function PresentationStart({ onStart }) {
                 <Play size={14} className="text-teal-600" />
                 23 diapositives · Plein écran interactif
               </span>
-              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[12px] font-bold text-teal-700">
+              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[13px] font-bold text-teal-700">
                 Accès libre
               </span>
             </div>
@@ -210,7 +210,7 @@ export default function PresentationStart({ onStart }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-5 text-[13px] text-slate-400"
+            className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-5 text-[14px] text-slate-400"
           >
             <span>Département Informatique · Réseaux</span>
             <span className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 font-medium">

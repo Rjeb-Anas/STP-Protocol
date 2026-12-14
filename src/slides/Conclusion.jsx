@@ -44,7 +44,7 @@ export default function Conclusion() {
       <header className="relative z-10 flex shrink-0 items-center justify-between border-b border-slate-200/70 pb-4">
         <div className="flex items-center gap-2.5">
           <span className="h-1.5 w-6 rounded-full bg-teal-600" />
-          <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">
+          <span className="text-[14px] font-bold uppercase tracking-[0.2em] text-slate-500">
             Conclusion
           </span>
         </div>
@@ -61,17 +61,17 @@ export default function Conclusion() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-teal-700">
+          <p className="text-[14px] font-bold uppercase tracking-[0.22em] text-teal-700">
             Synthèse &amp; Clôture
           </p>
 
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[46px] lg:leading-[1.12]">
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[47px] lg:leading-[1.12]">
             Merci pour votre attention
           </h1>
 
           <div className="mt-4 h-0.5 w-14 rounded-full bg-teal-600" />
 
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[17px]">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[18px]">
             L’association des VLAN et du protocole Spanning Tree garantit une architecture
             commutée segmentée, exempte de boucles et disponible en continu.
           </p>
@@ -87,7 +87,7 @@ export default function Conclusion() {
                   <h2 className="text-sm font-bold text-slate-900">
                     {item.title}
                   </h2>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-500 sm:text-[15px]">
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-500 sm:text-[16px]">
                     {item.detail}
                   </p>
                 </div>
@@ -124,7 +124,7 @@ export default function Conclusion() {
               <p className="mt-0.5 text-xs text-slate-500">
                 Département Informatique
               </p>
-              <p className="text-[13px] font-medium text-slate-400">
+              <p className="text-[14px] font-medium text-slate-400">
                 Année universitaire 2026–2027
               </p>
             </div>
@@ -132,7 +132,7 @@ export default function Conclusion() {
 
           {/* Présenté par */}
           <div className="border-t border-slate-200/80 pt-5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-slate-400">
+            <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-slate-400">
               Présenté par
             </p>
             <ul className="mt-2.5 space-y-1.5 text-sm font-semibold text-slate-800">
@@ -144,7 +144,7 @@ export default function Conclusion() {
 
           {/* Encadré par */}
           <div className="border-t border-slate-200/80 pt-5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-slate-400">
+            <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-slate-400">
               Encadré par
             </p>
             <p className="mt-1.5 text-sm font-bold text-slate-900">
@@ -155,7 +155,7 @@ export default function Conclusion() {
       </div>
 
       {/* Pied de page sobre */}
-      <footer className="relative z-10 flex shrink-0 items-center justify-between border-t border-slate-200/70 pt-3.5 text-[13px] text-slate-400">
+      <footer className="relative z-10 flex shrink-0 items-center justify-between border-t border-slate-200/70 pt-3.5 text-[14px] text-slate-400">
         <span className="font-medium tracking-wider">VLAN &amp; PROTOCOLE STP</span>
         <span>Faculté des Sciences et Techniques · Fès</span>
       </footer>

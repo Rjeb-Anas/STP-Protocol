@@ -118,7 +118,7 @@ export default function Context() {
                 </p>
               </div>
 
-              <div className={`mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-bold ${c.badge}`}>
+              <div className={`mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[14px] font-bold ${c.badge}`}>
                 <Zap size={12} />
                 {item.impact}
               </div>

@@ -92,7 +92,7 @@ function Port({ x, y, number, role, compact }) {
       <text
         x={role ? -22 : 0}
         y="5"
-        fontSize="15.8"
+        fontSize="16.4"
         fontFamily="Consolas, monospace"
         fontWeight="bold"
         fill="#40506c"
@@ -102,7 +102,7 @@ function Port({ x, y, number, role, compact }) {
       {role && (
         <>
           <rect x="5" y="-10.5" width="43" height="21" rx="5" fill={bg} />
-          <text x="26.5" y="4.5" fontSize="13.7" fontWeight="850" fill={color}>
+          <text x="26.5" y="4.5" fontSize="14.2" fontWeight="850" fill={color}>
             {role}
           </text>
         </>
@@ -137,14 +137,14 @@ function Switch({ at, index, cpu, stp, root, fault, action, label, compact, upli
               strokeLinejoin="round"
               fill="#ffbf36"
             />
-            <text x="96" y="5" fontSize="14.7" fontWeight="850" fill="#9c6500">
+            <text x="101" y="5" fontSize="15.3" fontWeight="850" fill="#9c6500">
               ROOT
             </text>
           </g>
         ) : (
           <circle cx="-29" r="5" fill={led} stroke="white" strokeWidth="1.4" />
         )}
-        <text x={root ? -14 : 6} y="7" fill={offline ? '#c7213e' : '#132547'} fontWeight="850" fontSize="23.1">
+        <text x={root ? -14 : 6} y="7" fill={offline ? '#c7213e' : '#132547'} fontWeight="850" fontSize="24">
           SW{index}
         </text>
       </g>
@@ -154,7 +154,7 @@ function Switch({ at, index, cpu, stp, root, fault, action, label, compact, upli
       <text
         y="55"
         fill={offline || cpu > 80 ? '#ce183f' : '#536680'}
-        fontSize="16.8"
+        fontSize="17.5"
         fontWeight="700"
         className="lab-svg-text"
       >
@@ -169,10 +169,10 @@ function Endpoint({ at, server, number, compact }) {
     <g transform={`translate(${at}) scale(${compact ? 0.84 : 1})`}>
       {server ? <Server /> : <DesktopPC flip={number % 2 === 0} />}
       <rect x="-45" y="-72" width="90" height="26" rx="8" fill="white" />
-      <text y="-52" fontSize="21" fontWeight="800" fill="#1a2c48" className="lab-svg-text">
+      <text y="-52" fontSize="21.8" fontWeight="800" fill="#1a2c48" className="lab-svg-text">
         {server ? 'Serveur' : 'PC-' + number}
       </text>
-      <text y="60" fill="#536680" fontSize="16.8" fontWeight="700" className="lab-svg-text">
+      <text y="60" fill="#536680" fontSize="17.5" fontWeight="700" className="lab-svg-text">
         VLAN {server ? 30 : 10}
       </text>
     </g>
@@ -234,7 +234,7 @@ function Traffic({ name, nodes, wires, speed, still }) {
           />
         )}
         <rect x="-25" y="-12" width="50" height="24" rx="7" fill={color} stroke="white" strokeWidth="2.5" />
-        <text y="4" fontWeight="850" fontSize="13.7" fill="#fff">
+        <text y="4" fontWeight="850" fontSize="14.2" fill="#fff">
           {text}
         </text>
       </g>
@@ -394,7 +394,7 @@ export default function Topology({
             />
           ))}
           {!overview && costs && (
-            <text x={a[0]} y={bottom - 30} fill="#1e54da" fontSize="17" fontWeight="700">
+            <text x={a[0]} y={bottom - 30} fill="#1e54da" fontSize="17.7" fontWeight="700">
               Coût par lien : 4
             </text>
           )}
@@ -461,7 +461,7 @@ export function NetworkFigure({ mode = 'tree', className = 'w-full', mini = fals
       {nodes.map((at, i) => mini ? (
         <g key={i} transform={`translate(${at})`}>
           <g transform="scale(1.12)"><SwitchHardware led={loop ? '#ff586b' : '#42ffb7'} /></g>
-          <text y={i ? -60 : 82} fontSize="40" fontWeight="850" fill="#182841"
+          <text y={i ? -60 : 82} fontSize="41.6" fontWeight="850" fill="#182841"
             className="lab-svg-text">SW{i + 1}</text>
         </g>
       ) : (
@@ -475,7 +475,7 @@ export function NetworkFigure({ mode = 'tree', className = 'w-full', mini = fals
       {bpdu && [[194, 164], [426, 164], [310, 258]].map(([x, y]) => (
         <g key={x} transform={`translate(${x} ${y})`}>
           <rect x="-42" y="-16" width="84" height="32" rx="10" fill={messages.bpdu[1]} />
-          <text y="6" fill="white" fontSize="18" fontWeight="800">BPDU</text>
+          <text y="6" fill="white" fontSize="18.7" fontWeight="800">BPDU</text>
         </g>
       ))}
       {bpdu && !still && edges.map(([from, to], i) => (
@@ -487,7 +487,7 @@ export function NetworkFigure({ mode = 'tree', className = 'w-full', mini = fals
         <path key={x} transform={`translate(${x} ${y}) rotate(${angle})`}
           d="M-13-12L15 0 -13 12 -8 0Z" fill={cable.storm} stroke="white" strokeWidth="2" />
       ))}
-      {!mini && <text x="310" y="201" fontSize="19" fontWeight="800"
+      {!mini && <text x="310" y="201" fontSize="19.8" fontWeight="800"
         fill={loop ? '#b91c36' : bpdu ? '#6440bc' : '#92520b'}>
         {loop ? 'Boucle L2' : bpdu ? 'Toutes les 2 s' : 'Port bloqué'}
       </text>}

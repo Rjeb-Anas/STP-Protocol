@@ -75,11 +75,11 @@ export default function Introduction() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[13px] font-bold uppercase tracking-wider text-blue-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[14px] font-bold uppercase tracking-wider text-blue-700">
             <Calendar size={12} />
             Année 2026–2027
           </span>
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[13px] font-bold tabular-nums text-slate-500">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[14px] font-bold tabular-nums text-slate-500">
             01 / 23
           </span>
         </div>
@@ -95,7 +95,7 @@ export default function Introduction() {
         >
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
-            <span className="text-[13px] font-bold uppercase tracking-[0.15em] text-teal-700">
+            <span className="text-[14px] font-bold uppercase tracking-[0.15em] text-teal-700">
               Réseaux &amp; Commutation Niveau 2
             </span>
           </div>
@@ -123,12 +123,12 @@ export default function Introduction() {
                   <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${iconBox}`}>
                     <Icon size={15} />
                   </span>
-                  <span className={`text-[12px] font-extrabold tracking-widest ${numColor}`}>
+                  <span className={`text-[13px] font-extrabold tracking-widest ${numColor}`}>
                     {num}
                   </span>
                 </div>
                 <p className="text-xs font-bold text-slate-900">{title}</p>
-                <p className="mt-0.5 text-[13px] leading-snug text-slate-600">{desc}</p>
+                <p className="mt-0.5 text-[14px] leading-snug text-slate-600">{desc}</p>
               </div>
             ))}
           </div>
@@ -143,10 +143,10 @@ export default function Introduction() {
         >
           <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-[13px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-[14px] font-bold uppercase tracking-wider text-slate-500">
                 Architecture étudiée · 802.1D / 802.1Q
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[12px] font-bold text-teal-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[13px] font-bold text-teal-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
                 Sans boucle
               </span>
@@ -171,7 +171,7 @@ export default function Introduction() {
             <Users size={16} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-extrabold uppercase tracking-wider text-teal-700">
+            <p className="text-[13px] font-extrabold uppercase tracking-wider text-teal-700">
               Présenté par
             </p>
             <ul className="mt-1 space-y-0.5 text-xs font-semibold text-slate-800">
@@ -190,7 +190,7 @@ export default function Introduction() {
             <UserCheck size={16} />
           </div>
           <div>
-            <p className="text-[12px] font-extrabold uppercase tracking-wider text-blue-700">
+            <p className="text-[13px] font-extrabold uppercase tracking-wider text-blue-700">
               Encadré par
             </p>
             <p className="mt-0.5 text-sm font-bold text-slate-900">

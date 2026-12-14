@@ -110,14 +110,14 @@ export default function VLANExample() {
                       <h2 className="text-xs font-bold text-slate-800 sm:text-sm">
                         {group.name}
                       </h2>
-                      <p className="text-[13px] text-slate-500">
+                      <p className="text-[14px] text-slate-500">
                         {group.description}
                       </p>
                     </div>
                   </div>
 
                   <span
-                    className="rounded-md px-2 py-0.5 text-[13px] font-bold text-white"
+                    className="rounded-md px-2 py-0.5 text-[14px] font-bold text-white"
                     style={{ background: group.color }}
                   >
                     VLAN {group.id}
@@ -146,13 +146,13 @@ export default function VLANExample() {
               <Network size={24} />
             </div>
 
-            <p className="text-[12px] font-bold uppercase tracking-widest text-slate-400">
+            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-400">
               Commutateur
             </p>
             <h3 className="mt-0.5 text-base font-extrabold text-slate-900">
               SWITCH
             </h3>
-            <p className="text-[13px] text-slate-500">Manageable · Couche 2</p>
+            <p className="text-[14px] text-slate-500">Manageable · Couche 2</p>
 
             <div className="my-3 border-t border-slate-200" />
 
@@ -166,7 +166,7 @@ export default function VLANExample() {
                   <span className="text-xs font-semibold text-slate-700">
                     VLAN {group.id}
                   </span>
-                  <span className="ml-auto text-[13px] font-medium text-teal-700">
+                  <span className="ml-auto text-[14px] font-medium text-teal-700">
                     Actif
                   </span>
                 </div>

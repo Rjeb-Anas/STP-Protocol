@@ -144,7 +144,7 @@ export default function Layer2Loops() {
                 <h3 className="text-xs font-bold text-slate-800">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 text-[13px] leading-4 text-slate-500">
+                <p className="mt-0.5 text-[14px] leading-4 text-slate-500">
                   {item.description}
                 </p>
               </div>

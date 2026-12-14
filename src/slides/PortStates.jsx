@@ -91,7 +91,7 @@ export default function PortStates() {
           <h2 className="text-sm font-bold text-slate-800">
             Diagramme de transition d'un port
           </h2>
-          <span className="text-[13px] font-semibold text-slate-400">
+          <span className="text-[14px] font-semibold text-slate-400">
             STP CLASSIQUE · 802.1D
           </span>
         </div>
@@ -114,14 +114,14 @@ export default function PortStates() {
                     <Icon size={16} />
                   </div>
                   <p className="text-xs font-extrabold text-slate-900">{state.name}</p>
-                  <p className={`mt-0.5 text-[12px] font-bold ${color.number}`}>{state.subtitle}</p>
+                  <p className={`mt-0.5 text-[13px] font-bold ${color.number}`}>{state.subtitle}</p>
                   <div className={`mt-2 h-1 w-full rounded-full ${color.line}`} />
                 </motion.div>
                 {index < states.length - 1 && (
                   <div className="flex flex-col items-center px-1">
                     <ArrowRight size={18} className="text-slate-400" />
                     {state.timer && (
-                      <span className="mt-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-700">
+                      <span className="mt-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[12px] font-bold text-amber-700">
                         {state.timer}
                       </span>
                     )}
@@ -184,7 +184,7 @@ export default function PortStates() {
                 <div className="h-1.5 w-[6%] rounded-full bg-teal-400" />
               </div>
             </div>
-            <p className="mt-2.5 text-[12px] leading-relaxed text-slate-400">
+            <p className="mt-2.5 text-[13px] leading-relaxed text-slate-400">
               Listening (15s) + Learning (15s) pour STP classique.
             </p>
           </div>

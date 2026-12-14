@@ -4,7 +4,7 @@
   --muted: #566987;
   --border: #dee5f0;
   --space: 16px;
-  --body-size: 17px;
+  --body-size: 18px;
   --block-pad: 14px;
   --gap: 20px;
   position: relative;
@@ -97,7 +97,7 @@
   color: #283b59;
   justify-content: center;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   min-height: 34px;
   white-space: nowrap;
 }
@@ -192,7 +192,7 @@
 }
 .stp-lab h2 {
   color: var(--ink);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.025em;
   gap: 10px;
@@ -205,7 +205,7 @@
 }
 .lab-status {
   color: var(--tone);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   font-weight: 700;
   background: var(--tint);
@@ -232,7 +232,7 @@
 .lab-fault {
   gap: 7px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--tone);
   background: var(--tint);
   border: 1px solid var(--line);
@@ -288,7 +288,7 @@
   align-content: center;
   gap: 6px;
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
   min-height: 58px;
   padding: 4px 10px 12px;
@@ -335,7 +335,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   color: var(--muted);
 }
@@ -345,7 +345,7 @@
 .lab-metrics dd {
   font-weight: 800;
   white-space: nowrap;
-  font-size: 16px;
+  font-size: 17px;
   letter-spacing: -0.025em;
   line-height: 1.35;
   color: var(--tone);
@@ -423,7 +423,7 @@
   .stp-lab {
     --block-pad: 10px;
     --space: 14px;
-    --body-size: 16px;
+    --body-size: 17px;
     --gap: 16px;
   }
   .lab-note {
@@ -438,7 +438,7 @@
 @media (min-width: 951px) and (max-width: 1150px) {
   .stp-lab {
     --space: 11px;
-    --body-size: 15px;
+    --body-size: 16px;
   }
   .lab-board-head {
     gap: 7px;
@@ -448,19 +448,19 @@
   }
   .lab-status,
   .lab-fault {
-    font-size: 12px;
+    font-size: 13px;
     padding-inline: 6px;
   }
   .lab-legend {
     gap: 5px 9px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .lab-metrics dd {
-    font-size: 14px;
+    font-size: 15px;
   }
   .lab-metrics dt {
     gap: 4px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .lab-metrics dt svg {
     width: 13px;
@@ -524,7 +524,7 @@
     padding: 18px;
   }
   .stp-lab {
-    --body-size: 15px;
+    --body-size: 16px;
   }
   .lab-grid {
     grid-template-columns: minmax(215px, 30%) minmax(0, 1fr);
@@ -544,7 +544,7 @@
     grid-template-rows: auto 1fr;
   }
   .stp-lab {
-    --body-size: 16px;
+    --body-size: 17px;
   }
   .lab-note {
     padding: 0;
@@ -593,7 +593,7 @@
     gap: 6px;
   }
   .lab-board-head h2 {
-    font-size: 15px;
+    font-size: 16px;
     gap: 5px;
   }
   .lab-board-tools {
@@ -610,7 +610,7 @@
   .lab-status {
     grid-area: 2 / 1;
     justify-self: start;
-    font-size: 12px;
+    font-size: 13px;
     gap: 4px;
     padding: 3px 6px;
   }
@@ -619,7 +619,7 @@
   }
   .lab-legend {
     gap: 6px 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .lab-legend span {
     gap: 4px;
@@ -632,7 +632,7 @@
     border: 0;
   }
   .lab-metrics dd {
-    font-size: 15px;
+    font-size: 16px;
     margin-top: 3px;
   }
 }
@@ -683,13 +683,13 @@
     display: none;
   }
   .lab-metrics dd {
-    font-size: 14px;
+    font-size: 15px;
   }
   .lab-metrics > div {
     padding-left: 8px;
   }
   .lab-metrics dt {
-    font-size: 12px;
+    font-size: 13px;
     gap: 4px;
   }
 }

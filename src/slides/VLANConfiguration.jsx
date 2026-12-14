@@ -92,7 +92,7 @@ export default function VLANConfiguration() {
             </div>
             <div>
               <p className="text-xs font-extrabold text-blue-900">VLAN 10</p>
-              <p className="text-[13px] text-blue-700">ADMIN</p>
+              <p className="text-[14px] text-blue-700">ADMIN</p>
             </div>
           </div>
 
@@ -102,7 +102,7 @@ export default function VLANConfiguration() {
             </div>
             <div>
               <p className="text-xs font-extrabold text-teal-900">VLAN 20</p>
-              <p className="text-[13px] text-teal-700">ÉTUDIANTS</p>
+              <p className="text-[14px] text-teal-700">ÉTUDIANTS</p>
             </div>
           </div>
 
@@ -112,7 +112,7 @@ export default function VLANConfiguration() {
             </div>
             <div>
               <p className="text-xs font-extrabold text-violet-900">VLAN 30</p>
-              <p className="text-[13px] text-violet-700">SERVEURS</p>
+              <p className="text-[14px] text-violet-700">SERVEURS</p>
             </div>
           </div>
         </div>
@@ -134,20 +134,20 @@ export default function VLANConfiguration() {
               </span>
               <div className="min-w-0">
                 <h3 className="text-xs font-extrabold">{step.title}</h3>
-                <p className="text-[12px] opacity-75">{step.subtitle}</p>
+                <p className="text-[13px] opacity-75">{step.subtitle}</p>
               </div>
             </div>
 
             <div className="flex min-h-0 flex-1 flex-col bg-slate-900 p-3">
               <div className="mb-2 flex items-center gap-2 border-b border-white/10 pb-1.5">
                 <Terminal size={13} className="text-emerald-400" />
-                <span className="text-[12px] font-semibold text-slate-400">
+                <span className="text-[13px] font-semibold text-slate-400">
                   SWITCH#
                 </span>
                 <span className="ml-auto h-2 w-2 rounded-full bg-emerald-400" />
               </div>
 
-              <pre className="whitespace-pre-wrap break-words font-mono text-[13px] leading-relaxed text-emerald-300">
+              <pre className="whitespace-pre-wrap break-words font-mono text-[14px] leading-relaxed text-emerald-300">
                 {step.code}
               </pre>
             </div>
@@ -170,14 +170,14 @@ export default function VLANConfiguration() {
               <div key={name} className="flex flex-1 items-center gap-1">
                 <div className="flex-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-center">
                   <Network size={14} className="mx-auto text-slate-700" />
-                  <p className="mt-0.5 text-[12px] font-bold text-slate-800">
+                  <p className="mt-0.5 text-[13px] font-bold text-slate-800">
                     {name}
                   </p>
                 </div>
                 {index < 2 && (
                   <div className="flex flex-col items-center">
                     <Cable size={13} className="text-violet-600" />
-                    <span className="text-[10px] font-bold text-violet-600">
+                    <span className="text-[11px] font-bold text-violet-600">
                       Trunk
                     </span>
                   </div>
@@ -194,7 +194,7 @@ export default function VLANConfiguration() {
               Vérifier la configuration
             </h2>
           </div>
-          <div className="mt-1.5 space-y-1 font-mono text-[13px] text-teal-800">
+          <div className="mt-1.5 space-y-1 font-mono text-[14px] text-teal-800">
             <p>show vlan brief</p>
             <p>show interfaces trunk</p>
           </div>
@@ -203,7 +203,7 @@ export default function VLANConfiguration() {
 
       <div className="mt-2.5 flex shrink-0 items-center gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2">
         <ArrowRight size={14} className="shrink-0 text-amber-700" />
-        <p className="text-[13px] font-medium text-amber-900">
+        <p className="text-[14px] font-medium text-amber-900">
           Répéter la création des VLAN sur chaque switch et adapter les
           interfaces à la topologie.
         </p>
