@@ -18,7 +18,7 @@ const steps = [
     tone: 'green',
     paragraphs: [
       'En régime normal, SW1 centralise la topologie grâce à sa priorité configurée à 4096 : il diffuse ses trames BPDU Hello toutes les 2 secondes et transporte les flux entre PC-1 et PC-2.',
-      'Pour éviter toute boucle L2 sur le triangle de switches, l’interface Gi0/2 de SW3 reste maintenue à l’état Blocking en écoute passive des BPDU.',
+      'La liaison SW2–SW3 reste en réserve. PC-1 atteint PC-2 via SW2, SW1 puis SW3.',
     ],
     values: [
       ['SW1 (4096)', 'green'],
@@ -32,12 +32,12 @@ const steps = [
     title: 'Panne du Root Bridge (SW1 DOWN)',
     caption: 'Max Age + STP 20 s + 30 s (~50 s) · RSTP ~1 – 2 s',
     description:
-      'SW1 tombe brutalement hors service et cesse d’envoyer ses BPDU. SW2 et SW3 attendent l’expiration du timer Max Age (20 s) pour invalider l’ancien Root.',
+      'SW1 tombe brutalement hors service et cesse d’envoyer ses BPDU. Les deux voisins attendent l’expiration du timer Max Age (20 s) pour invalider l’ancien Root.',
     status: 'SW1 Hors Service',
     tone: 'red',
     paragraphs: [
       'Lorsque le Root Bridge SW1 tombe en panne ou perd son alimentation, les deux liaisons reliées à SW1 passent à l’état DOWN et plus aucune trame BPDU racine n’arrive aux voisins.',
-      'SW2 et SW3 ne peuvent pas encore savoir si un chemin alternatif existe vers SW1 : en STP classique, ils attendent la fin du timer Max Age (20 secondes) avant de déclencher une nouvelle élection.',
+      'Les deux voisins ne peuvent pas encore savoir si un chemin alternatif existe vers SW1 : en STP classique, ils attendent la fin du timer Max Age (20 secondes) avant de déclencher une nouvelle élection.',
     ],
     values: [
       ['Aucun (Max Age)', 'red'],
@@ -56,7 +56,7 @@ const steps = [
     tone: 'amber',
     paragraphs: [
       'Une fois le délai Max Age expiré, SW2 et SW3 se déclarent chacun candidat Root Bridge et s’échangent leurs propres Bridge ID via des trames BPDU sur le segment SW2–SW3.',
-      'Leurs priorités étant identiques (32768), STP départage les deux commutateurs par adresse MAC : 00:1A:02 étant inférieure à 00:1A:03, SW2 remporte l’élection pendant la phase Learning.',
+      'À priorité égale, SW2 possède une adresse MAC inférieure à celle de SW3. SW2 devient la racine et SW3 le rejoint directement.',
     ],
     values: [
       ['SW2 (32768)', 'green'],
@@ -68,14 +68,14 @@ const steps = [
   },
   {
     title: 'SW2 nouveau Root & trafic rétabli',
-    caption: 'Nouveau chemin actif : PC-1 → SW2 (Nouveau Root) ↔ SW3 → PC-2',
+    caption: 'Nouveau chemin actif : PC-1 → SW2 (Nouveau Root) → SW3 → PC-2',
     description:
-      'SW2 active Gi0/2 en Designated Port (FWD) et SW3 bascule son port Gi0/2 en Root Port (FWD). PC-1 et PC-2 communiquent à nouveau via SW2 ↔ SW3 sans boucle.',
+      'SW2 active Gi0/2 en Designated Port (FWD) et SW3 bascule son port Gi0/2 en Root Port (FWD). PC-1 atteint de nouveau PC-2 via SW2 et SW3.',
     status: 'Convergé',
     tone: 'green',
     paragraphs: [
       'SW2 prend officiellement le rôle de nouveau Root Bridge et maintient son port Gi0/2 en Designated Port (FWD), tandis que SW3 désigne Gi0/2 comme son nouveau Root Port vers la racine.',
-      'La connectivité entre PC-1 et PC-2 est intégralement rétablie via la liaison directe SW2 ↔ SW3, avec une topologie sans boucle prête à rester stable jusqu’au rétablissement de SW1.',
+      'La connectivité entre PC-1 et PC-2 est intégralement rétablie via le chemin SW2 → SW3, avec une topologie sans boucle prête à rester stable jusqu’au rétablissement de SW1.',
     ],
     values: [
       ['SW2 (32768)', 'green'],

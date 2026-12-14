@@ -3,7 +3,7 @@ import SimulationLayout from '../components/SimulationLayout'
 
 const metrics = [
   [Crown, 'Root Bridge'],
-  [EthernetPort, 'Ports actifs'],
+  [EthernetPort, 'Ports inter-switchs'],
   [Timer, 'Convergence'],
   [ShieldCheck, 'État STP'],
 ]
@@ -51,11 +51,11 @@ const steps = [
     title: 'Sélection des Root & Designated Ports',
     badge: 'Convergence : 7s',
     description:
-      'SW2 et SW3 élisent leur lien direct vers SW1 (Coût = 4) comme Root Port (RP). Les ports de SW1 deviennent Designated Ports (DP).',
+      'SW2 et SW3 choisissent leur lien direct vers SW1 (Coût = 4) comme Root Port (RP). Les ports de SW1 deviennent Designated Ports (DP).',
     status: 'Coût chemin = 4',
     tone: 'green',
     paragraphs: [
-      'Sur SW2 et SW3, le port offrant le coût cumulé le plus faible vers la racine (ici un lien direct à coût 4) est désigné comme Root Port pour acheminer le trafic.',
+      'SW2 et SW3 utilisent chacun leur liaison directe vers SW1 comme Root Port. Chaque chemin coûte 4.',
       'En parallèle, tous les ports situés sur le Root Bridge (SW1) prennent le rôle de Designated Port et restent en état Forwarding pour distribuer les trames.',
     ],
     values: [
@@ -70,12 +70,12 @@ const steps = [
     title: 'Blocage du lien redondant',
     badge: 'Convergé en ~11s',
     description:
-      'Entre SW2 et SW3, SW3 possède le Bridge ID le plus élevé. Son port Gi0/2 passe en état Blocking (BLK) pour casser la boucle logique.',
+      'SW3 bloque son port Gi0/2 vers SW2. Les deux liens directs vers SW1 restent actifs.',
     status: 'Boucle éliminée',
     tone: 'green',
     paragraphs: [
-      'Sur le segment redondant reliant SW2 et SW3, STP compare les Bridge ID des deux switches : SW3 ayant l’identifiant le plus élevé, son port Gi0/2 passe en état Blocking.',
-      'La boucle logique est désormais coupée tout en conservant le câble de secours prêt : PC-1 communique avec PC-2 via SW1 avec un CPU parfaitement stable.',
+      'À coût égal, le Bridge ID départage les voisins. SW3 possède le Bridge ID le plus élevé et bloque son port vers SW2.',
+      'PC-1 atteint PC-2 par un seul chemin : SW2 → SW1 → SW3. Le port bloqué empêche les trames de tourner en boucle.',
     ],
     values: [
       ['SW1 (4096)', 'green'],

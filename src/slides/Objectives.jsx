@@ -68,7 +68,7 @@ export default function Objectives() {
                   <div className={`rounded-xl border p-2.5 ${obj.accent}`}>
                     <Icon size={20} />
                   </div>
-                  <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] font-extrabold tracking-widest text-slate-500">
+                  <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[12px] font-extrabold tracking-widest text-slate-500">
                     {obj.code}
                   </span>
                 </div>
@@ -81,7 +81,7 @@ export default function Objectives() {
                 </p>
               </div>
 
-              <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-teal-700">
+              <div className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold text-teal-700">
                 <CheckCircle2 size={14} />
                 <span>Validé par démonstration interactive</span>
               </div>

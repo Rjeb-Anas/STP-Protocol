@@ -41,11 +41,13 @@ function clickable(label, action) {
 function Wire({ a, b, state, action, label }) {
   const color = cable[state]
   const dashed = ['down', 'blocked', 'learning'].includes(state)
-  const d = 'M' + a + 'L' + b
+  const d = 'M' + [a, b].join('L')
+  const marker = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
   return (
     <g {...clickable(label, action)} strokeLinecap="round">
-      {action && <path d={d} stroke="transparent" strokeWidth="32" />}
+      {action && <path d={d} fill="none" stroke="transparent" strokeWidth="32" />}
       <path
+        fill="none"
         className="lab-wire-glow"
         d={d}
         stroke={color}
@@ -53,13 +55,14 @@ function Wire({ a, b, state, action, label }) {
         strokeWidth={state === 'access' ? 5 : 11}
       />
       <path
+        fill="none"
         d={d}
         stroke={color}
         strokeWidth={state === 'access' ? 2.5 : 4}
         strokeDasharray={dashed ? '9 10' : undefined}
       />
       {dashed && (
-        <g transform={`translate(${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2})`}>
+        <g transform={`translate(${marker})`}>
           <circle r="16" fill={color} stroke="white" strokeWidth="3" />
           <path
             d={state === 'down' ? 'M-5-5 5 5M5-5-5 5' : state === 'learning' ? 'M0-7V0L5 3' : 'M-5 5 5-5'}
@@ -89,7 +92,7 @@ function Port({ x, y, number, role, compact }) {
       <text
         x={role ? -22 : 0}
         y="5"
-        fontSize="14"
+        fontSize="15.8"
         fontFamily="Consolas, monospace"
         fontWeight="bold"
         fill="#40506c"
@@ -99,7 +102,7 @@ function Port({ x, y, number, role, compact }) {
       {role && (
         <>
           <rect x="5" y="-10.5" width="43" height="21" rx="5" fill={bg} />
-          <text x="26.5" y="4.5" fontSize="12" fontWeight="850" fill={color}>
+          <text x="26.5" y="4.5" fontSize="13.7" fontWeight="850" fill={color}>
             {role}
           </text>
         </>
@@ -108,7 +111,7 @@ function Port({ x, y, number, role, compact }) {
   )
 }
 
-function Switch({ at, index, cpu, stp, root, fault, action, label, compact }) {
+function Switch({ at, index, cpu, stp, root, fault, action, label, compact, uplink }) {
   const priority = index === 1 && stp ? '4 096' : '32 768'
   const mac = '00:1A:0' + index
   const offline = cpu === 0
@@ -124,8 +127,9 @@ function Switch({ at, index, cpu, stp, root, fault, action, label, compact }) {
       <title>{`SW${index} · MAC ${mac} · Priorité ${priority} · CPU ${cpu} %`}</title>
       <rect x="-76" y="-70" width="152" height="110" fill="transparent" />
       <g transform="translate(0 -51)">
+        <rect x={root ? -72 : -43} y="-17" width={root ? 144 : 86} height="34" rx="12" fill={root ? "#fff4ce" : "#f8fafc"} />
         {root ? (
-          <g transform="translate(-55 0)">
+          <g transform="translate(-58 0)">
             <path
               d="M-10-6-5-2 0-9 5-2 10-6 7 5H-7Z M-6 8H6"
               stroke="#cb8100"
@@ -133,14 +137,14 @@ function Switch({ at, index, cpu, stp, root, fault, action, label, compact }) {
               strokeLinejoin="round"
               fill="#ffbf36"
             />
-            <text x="89" y="5" fontSize="13" fontWeight="850" fill="#9c6500">
+            <text x="96" y="5" fontSize="14.7" fontWeight="850" fill="#9c6500">
               ROOT
             </text>
           </g>
         ) : (
           <circle cx="-29" r="5" fill={led} stroke="white" strokeWidth="1.4" />
         )}
-        <text x={root ? -16 : 6} y="7" fill={offline ? '#c7213e' : '#132547'} fontWeight="850" fontSize="21">
+        <text x={root ? -14 : 6} y="7" fill={offline ? '#c7213e' : '#132547'} fontWeight="850" fontSize="23.1">
           SW{index}
         </text>
       </g>
@@ -150,24 +154,25 @@ function Switch({ at, index, cpu, stp, root, fault, action, label, compact }) {
       <text
         y="55"
         fill={offline || cpu > 80 ? '#ce183f' : '#536680'}
-        fontSize="15"
+        fontSize="16.8"
         fontWeight="700"
         className="lab-svg-text"
       >
-        {offline ? 'Hors service' : info}
+        {offline ? 'Hors service' : uplink || info}
       </text>
     </g>
   )
 }
 
-function Endpoint({ at, server, second, compact }) {
+function Endpoint({ at, server, number, compact }) {
   return (
     <g transform={`translate(${at}) scale(${compact ? 0.84 : 1})`}>
-      {server ? <Server /> : <DesktopPC flip={second} />}
-      <text y="-52" fontSize="19" fontWeight="800" fill="#1a2c48" className="lab-svg-text">
-        {server ? 'Serveur' : second ? 'PC-2' : 'PC-1'}
+      {server ? <Server /> : <DesktopPC flip={number % 2 === 0} />}
+      <rect x="-45" y="-72" width="90" height="26" rx="8" fill="white" />
+      <text y="-52" fontSize="21" fontWeight="800" fill="#1a2c48" className="lab-svg-text">
+        {server ? 'Serveur' : 'PC-' + number}
       </text>
-      <text y="60" fill="#536680" fontSize="15" fontWeight="700" className="lab-svg-text">
+      <text y="60" fill="#536680" fontSize="16.8" fontWeight="700" className="lab-svg-text">
         VLAN {server ? 30 : 10}
       </text>
     </g>
@@ -179,10 +184,13 @@ function Traffic({ name, nodes, wires, speed, still }) {
   const [[left, sw2], [right, sw3]] = wires
   const paths = {
     arp: [
+      [b, pc], [c, end],
       [pc, b, sw2, left, right, sw3, c, b],
       [left, sw2, b, c, sw3, right, left],
     ],
     storm: [
+      [b, pc], [c, end],
+      [b, pc], [c, end],
       [left, sw2, b, c, sw3, right, left],
       [c, b, sw2, left, right, sw3, c],
       [b, sw2, left, right, sw3, c, b],
@@ -206,7 +214,7 @@ function Traffic({ name, nodes, wires, speed, still }) {
   const [text, color] = messages[name] || ['DATA', '#00896e']
   return paths[name].map((points, i) => {
     const duration = (name === 'storm' ? 1.65 : points.length === 2 ? 2.1 : 3.6) / speed
-    const segment = points[0] !== pc ? 0 : name === 'viaRoot' || name === 'server' || name === 'arp' ? 2 : 1
+    const segment = points.length === 3 ? 1 : points.length > 5 ? 2 : 0
     const start = points[segment]
     const finish = points[segment + 1]
     return (
@@ -226,7 +234,7 @@ function Traffic({ name, nodes, wires, speed, still }) {
           />
         )}
         <rect x="-25" y="-12" width="50" height="24" rx="7" fill={color} stroke="white" strokeWidth="2.5" />
-        <text y="4" fontWeight="850" fontSize="12" fill="#fff">
+        <text y="4" fontWeight="850" fontSize="13.7" fill="#fff">
           {text}
         </text>
       </g>
@@ -287,11 +295,12 @@ export default function Topology({
   speed,
   suspended,
   caption,
+  overview = false,
 }) {
   const { cpu = [11, 12, 10], root, links = ['active', 'active', 'active'], traffic, costs } = network
   const roles = network.roles || portRoles(stp, links)
   const svg = useRef(null)
-  const [size, setSize] = useState({ compact: false, height: 410 })
+  const [size, setSize] = useState({ compact: false, height: 440 })
   const still = useReducedMotion()
   const { compact, height } = size
 
@@ -306,7 +315,7 @@ export default function Topology({
         const small = width < 445 || (width < 580 && h > width * 0.92)
         setSize({
           compact: small,
-          height: small ? 480 : Math.min(540, Math.max(360, Math.round((h * 920) / width))),
+          height: small ? 540 : Math.min(540, Math.max(440, Math.round((h * 920) / width))),
         })
       },
     )
@@ -319,39 +328,26 @@ export default function Topology({
     else svg.current.unpauseAnimations()
   }, [suspended])
 
-  const w = compact ? 456 : 920
-  const top = compact ? 65 : 79
-  const bottom = compact ? 251 : height - 77
-  const side = compact ? 73 : 270
+  const w = compact ? 660 : 920
+  const top = 72
+  const bottom = Math.round(height * 0.53)
   const server = fault === 'link'
-  const a = [w / 2, top],
-    b = [side, bottom],
-    c = [w - side, bottom]
-  const pc = compact ? [side, 421] : [66, bottom]
-  const end = server ? [w - 64, top] : [w - pc[0], pc[1]]
-  // Décaler les jonctions pour garder les noms et les priorités hors des câbles.
-  const offset = compact ? 41 : 52
+  const a = [w / 2, top]
+  const b = [w / 4, bottom]
+  const c = [3 * w / 4, bottom]
+  const pc = [w / 8, height - 61]
+  const end = server ? [w - 63, top] : [w - pc[0], pc[1]]
+  const accessState = stp ? 'active' : links[0]
   const wires = [
-    [
-      [w / 2 - offset, top + 19],
-      [side + offset, bottom - 10],
-    ],
-    [
-      [w / 2 + offset, top + 19],
-      [w - side - offset, bottom - 10],
-    ],
+    [[a[0] - 37, top + 14], [b[0] + 38, bottom - 8]],
+    [[a[0] + 37, top + 14], [c[0] - 38, bottom - 8]],
     [b, c],
   ]
-  const gap = compact ? 46 : 66
-  const upperPort = compact ? 90 : 304
-  const lowerPort = compact ? 58 : side
   const ports = [
-    [upperPort, top + (compact ? 50 : 62), 1],
-    [lowerPort, bottom - (compact ? 85 : 94), 1],
-    [w - upperPort, top + (compact && server ? 79 : compact ? 50 : 62), 2],
-    [w - lowerPort, bottom - (compact && server ? 77 : compact ? 85 : 94), 1],
-    [w / 2 - gap, bottom + 34, 2],
-    [w / 2 + gap, bottom + 34, 2],
+    [b[0] + (compact ? 50 : 69), bottom - 82, 1, roles[0][1]],
+    [c[0] - (compact ? 50 : 69), bottom - 82, 1, roles[1][1]],
+    [a[0] - 50, bottom + 36, 2, roles[2][0]],
+    [a[0] + 50, bottom + 36, 2, roles[2][1]],
   ]
   return (
     <>
@@ -360,11 +356,11 @@ export default function Topology({
           ref={svg}
           viewBox={`0 0 ${w} ${height}`}
           textAnchor="middle"
-          aria-label="Topologie des commutateurs SW1, SW2 et SW3"
+          aria-label={server ? 'PC-1 sur SW2 et serveur sur SW1' : 'SW1, SW2 et SW3 en triangle · PC-1 sur SW2 et PC-2 sur SW3'}
         >
           <DevicePaints />
-          <Wire a={pc} b={b} state="access" />
-          <Wire a={server ? a : c} b={end} state="access" />
+          <Wire a={b} b={pc} state={stp || !traffic ? 'access' : accessState} />
+          <Wire a={server ? a : c} b={end} state={stp || !traffic ? 'access' : accessState} />
           {wires.map(([from, to], i) => (
             <Wire
               key={i}
@@ -387,30 +383,21 @@ export default function Topology({
               still={still}
             />
           )}
-          {ports.map(([x, y, number], i) => (
+          {!overview && ports.map(([x, y, number, role], i) => (
             <Port
               key={i}
               x={x}
               y={y}
               number={number}
-              compact={compact}
-              role={roles[Math.floor(i / 2)][i % 2]}
+              compact
+              role={role}
             />
           ))}
-          {costs &&
-            [-1, 1].map((sign) => (
-              <text
-                key={sign}
-                className="lab-svg-text"
-                x={w / 2 + sign * (compact ? 28 : 38)}
-                y={(top + bottom) / 2 + (compact ? 28 : 17)}
-                fill="#1e54da"
-                fontWeight="750"
-                fontSize="14"
-              >
-                Cost: 4
-              </text>
-            ))}
+          {!overview && costs && (
+            <text x={a[0]} y={bottom - 30} fill="#1e54da" fontSize="17" fontWeight="700">
+              Coût par lien : 4
+            </text>
+          )}
           {[a, b, c].map((at, i) => (
             <Switch
               key={i}
@@ -420,16 +407,17 @@ export default function Topology({
               root={root === i + 1}
               stp={stp}
               fault={fault}
-              compact={compact}
+              compact={i !== 0}
+              uplink={overview && i > 0 ? 'RP → SW1' : undefined}
               action={i === 0 && fault === 'root' ? onToggleFault : undefined}
               label={faultLabel}
             />
           ))}
-          <Endpoint at={pc} compact={compact} />
-          <Endpoint at={end} server={server} second compact={compact} />
+          <Endpoint at={pc} number={1} compact />
+          <Endpoint at={end} server={server} number={2} compact />
         </svg>
       </div>
-      <Legend stp={stp} fault={fault} caption={caption} />
+      {!overview && <Legend stp={stp} fault={fault} caption={caption} />}
     </>
   )
 }

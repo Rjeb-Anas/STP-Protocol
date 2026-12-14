@@ -149,7 +149,7 @@ export default function STPCost() {
               >
                 <div className="flex items-center justify-between">
                   <h3 className="text-base font-extrabold">{variant.name}</h3>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold shadow-xs">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-bold shadow-xs">
                     {variant.standard}
                   </span>
                 </div>

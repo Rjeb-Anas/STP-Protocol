@@ -124,7 +124,7 @@ export default function STPExplanation() {
         <div className="grid grid-cols-1 items-center gap-2 text-center sm:grid-cols-5">
           <div className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2.5">
             <p className="text-xs font-bold text-blue-900">Analyse du réseau</p>
-            <p className="mt-0.5 text-[11px] text-blue-700">Échange de BPDUs</p>
+            <p className="mt-0.5 text-[13px] text-blue-700">Échange de BPDUs</p>
           </div>
 
           <div className="flex justify-center text-slate-400">
@@ -135,7 +135,7 @@ export default function STPExplanation() {
             <p className="text-xs font-bold text-teal-900">
               Élection du Root Bridge
             </p>
-            <p className="mt-0.5 text-[11px] text-teal-700">
+            <p className="mt-0.5 text-[13px] text-teal-700">
               Référence du réseau
             </p>
           </div>
@@ -148,7 +148,7 @@ export default function STPExplanation() {
             <p className="text-xs font-bold text-amber-900">
               Blocage des redondances
             </p>
-            <p className="mt-0.5 text-[11px] text-amber-700">
+            <p className="mt-0.5 text-[13px] text-amber-700">
               Topologie sans boucle
             </p>
           </div>

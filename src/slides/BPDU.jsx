@@ -135,13 +135,13 @@ export default function BPDU() {
 
               {/* Pills BPDU */}
               <rect x="136" y="114" width="60" height="22" rx="6" fill="#CCFBF1" stroke="#5EEAD4" />
-              <text x="166" y="129" fill="#0F766E" fontSize="10" fontWeight="800" textAnchor="middle">BPDU</text>
+              <text x="166" y="129" fill="#0F766E" fontSize="11.1" fontWeight="800" textAnchor="middle">BPDU</text>
 
               <rect x="324" y="114" width="60" height="22" rx="6" fill="#CCFBF1" stroke="#5EEAD4" />
-              <text x="354" y="129" fill="#0F766E" fontSize="10" fontWeight="800" textAnchor="middle">BPDU</text>
+              <text x="354" y="129" fill="#0F766E" fontSize="11.1" fontWeight="800" textAnchor="middle">BPDU</text>
 
               <rect x="218" y="182" width="84" height="22" rx="6" fill="#EFF6FF" stroke="#BFDBFE" />
-              <text x="260" y="197" fill="#1D4ED8" fontSize="9.5" fontWeight="700" textAnchor="middle">Hello · 2 sec</text>
+              <text x="260" y="197" fill="#1D4ED8" fontSize="10.6" fontWeight="700" textAnchor="middle">Hello · 2 sec</text>
 
               <SwitchNode x={260} y={62} name="SW1" mac="00:1A:01" priority="4096" isRoot cpu={10} status="root" ports={['up', 'up']} />
               <SwitchNode x={115} y={225} name="SW2" mac="00:1A:02" priority="32768" cpu={12} status="normal" ports={['up', 'up']} />
@@ -200,13 +200,13 @@ export default function BPDU() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {process.map((item, index) => (
             <div key={item.number} className="relative rounded-lg border border-slate-200/80 bg-white p-2.5">
-              <span className="text-[10px] font-extrabold tracking-wider text-teal-700">
+              <span className="text-[12px] font-extrabold tracking-wider text-teal-700">
                 ÉTAPE {item.number}
               </span>
               <h3 className="mt-0.5 text-xs font-bold text-slate-800">
                 {item.title}
               </h3>
-              <p className="mt-0.5 text-[11px] leading-4 text-slate-500">
+              <p className="mt-0.5 text-[13px] leading-4 text-slate-500">
                 {item.description}
               </p>
               {index !== 3 && (

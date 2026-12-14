@@ -66,7 +66,7 @@ export default function PresentationStart({ onStart }) {
           </div>
           <div>
             <p className="text-sm font-black tracking-[0.2em] text-white">FST FÈS · USMBA</p>
-            <p className="text-[11px] font-medium tracking-widest text-teal-400/80">
+            <p className="text-[13px] font-medium tracking-widest text-teal-400/80">
               Faculté des Sciences et Techniques
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function PresentationStart({ onStart }) {
                 <text
                   x={`${n.x}%`} y={`${n.y}%`}
                   textAnchor="middle" dominantBaseline="middle"
-                  fontSize="4.5" fontWeight="800" fill="white"
+                  fontSize="5" fontWeight="800" fill="white"
                 >
                   {n.label}
                 </text>
@@ -136,7 +136,7 @@ export default function PresentationStart({ onStart }) {
                 {i === 2 && (
                   <g>
                     <rect x="47%" y="66%" width="11%" height="6%" rx="1.5%" fill="#FEF3C7" />
-                    <text x="52.5%" y="69.5%" textAnchor="middle" dominantBaseline="middle" fontSize="3.2" fontWeight="800" fill="#B45309">BLK</text>
+                    <text x="52.5%" y="69.5%" textAnchor="middle" dominantBaseline="middle" fontSize="3.6" fontWeight="800" fill="#B45309">BLK</text>
                   </g>
                 )}
               </motion.g>
@@ -168,7 +168,7 @@ export default function PresentationStart({ onStart }) {
               </div>
               <div>
                 <p className="text-xs font-bold text-white">{label}</p>
-                <p className="text-[10px] text-slate-400">{sub}</p>
+                <p className="text-[12px] text-slate-400">{sub}</p>
               </div>
             </motion.div>
           ))}
@@ -200,7 +200,7 @@ export default function PresentationStart({ onStart }) {
             </div>
             <div>
               <p className="text-sm font-black tracking-widest text-slate-900">FST FÈS</p>
-              <p className="text-[10px] text-slate-500">Faculté des Sciences et Techniques</p>
+              <p className="text-[12px] text-slate-500">Faculté des Sciences et Techniques</p>
             </div>
           </motion.div>
 
@@ -212,7 +212,7 @@ export default function PresentationStart({ onStart }) {
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1.5"
           >
             <Wifi size={13} className="text-teal-600" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-700">
+            <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-teal-700">
               Réseaux & Commutation · 2026–2027
             </span>
           </motion.div>
@@ -258,7 +258,7 @@ export default function PresentationStart({ onStart }) {
                 <Play size={14} className="text-teal-600" />
                 23 diapositives · Plein écran interactif
               </span>
-              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold text-teal-700">
+              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[12px] font-bold text-teal-700">
                 Accès libre
               </span>
             </div>
@@ -283,7 +283,7 @@ export default function PresentationStart({ onStart }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-5 text-[11px] text-slate-400"
+            className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-5 text-[13px] text-slate-400"
           >
             <span>Département Informatique · Réseaux</span>
             <span className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 font-medium">

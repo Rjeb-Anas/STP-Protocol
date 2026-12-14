@@ -112,7 +112,7 @@ export function SwitchNode({
       <text
         x="43"
         y="24"
-        fontSize="13.5"
+        fontSize="15"
         fontWeight="900"
         fill={s.text}
       >
@@ -132,7 +132,7 @@ export function SwitchNode({
         x="104.5"
         y="22"
         textAnchor="middle"
-        fontSize="8.5"
+        fontSize="9.5"
         fontWeight="800"
         fill={s.badgeText}
       >
@@ -143,7 +143,7 @@ export function SwitchNode({
       <text
         x="10"
         y="46"
-        fontSize="8.5"
+        fontSize="9.5"
         fontWeight="600"
         fontFamily="monospace"
         fill={s.subText}
@@ -154,7 +154,7 @@ export function SwitchNode({
         x="126"
         y="46"
         textAnchor="end"
-        fontSize="8.5"
+        fontSize="9.5"
         fontWeight="700"
         fontFamily="monospace"
         fill={cpu > 80 ? '#DC2626' : s.subText}
@@ -244,7 +244,7 @@ export function PortBadge({ x, y, port, role, state = 'fwd' }) {
         x={role ? -24 : 5}
         y="3"
         textAnchor={role ? 'start' : 'middle'}
-        fontSize="8.5"
+        fontSize="9.5"
         fontWeight="700"
         fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
         fill="#334155"
@@ -269,7 +269,7 @@ export function PortBadge({ x, y, port, role, state = 'fwd' }) {
             x="21"
             y="2.7"
             textAnchor="middle"
-            fontSize="7.4"
+            fontSize="8.2"
             fontWeight="800"
             letterSpacing="0.03em"
             fill={c.roleText}

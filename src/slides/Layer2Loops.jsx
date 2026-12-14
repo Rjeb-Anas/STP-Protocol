@@ -114,7 +114,7 @@ export default function Layer2Loops() {
 
               {/* Badge central */}
               <rect x="195" y="146" width="130" height="26" rx="8" fill="#FEF2F2" stroke="#FCA5A5" strokeWidth="1.5" />
-              <text x="260" y="163" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#DC2626">
+              <text x="260" y="163" textAnchor="middle" fontSize="11.7" fontWeight="800" fill="#DC2626">
                 BOUCLE INFINIE L2
               </text>
 
@@ -186,7 +186,7 @@ export default function Layer2Loops() {
                 <h3 className="text-xs font-bold text-slate-800">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 text-[11px] leading-4 text-slate-500">
+                <p className="mt-0.5 text-[13px] leading-4 text-slate-500">
                   {item.description}
                 </p>
               </div>

@@ -74,11 +74,11 @@ export default function Introduction() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[13px] font-bold uppercase tracking-wider text-blue-700">
             <Calendar size={12} />
             Année 2026–2027
           </span>
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold tabular-nums text-slate-500">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[13px] font-bold tabular-nums text-slate-500">
             01 / 23
           </span>
         </div>
@@ -94,7 +94,7 @@ export default function Introduction() {
         >
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-teal-700">
+            <span className="text-[13px] font-bold uppercase tracking-[0.15em] text-teal-700">
               Réseaux &amp; Commutation Niveau 2
             </span>
           </div>
@@ -122,12 +122,12 @@ export default function Introduction() {
                   <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${iconBox}`}>
                     <Icon size={15} />
                   </span>
-                  <span className={`text-[10px] font-extrabold tracking-widest ${numColor}`}>
+                  <span className={`text-[12px] font-extrabold tracking-widest ${numColor}`}>
                     {num}
                   </span>
                 </div>
                 <p className="text-xs font-bold text-slate-900">{title}</p>
-                <p className="mt-0.5 text-[11px] leading-snug text-slate-600">{desc}</p>
+                <p className="mt-0.5 text-[13px] leading-snug text-slate-600">{desc}</p>
               </div>
             ))}
           </div>
@@ -142,10 +142,10 @@ export default function Introduction() {
         >
           <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-slate-500">
                 Architecture étudiée · 802.1D / 802.1Q
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold text-teal-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[12px] font-bold text-teal-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
                 Sans boucle
               </span>
@@ -175,13 +175,13 @@ export default function Introduction() {
 
                 {/* Badges ports */}
                 <rect x="114" y="101" width="32" height="17" rx="5" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.2" />
-                <text x="130" y="113" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#065F46">RP</text>
+                <text x="130" y="113" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#065F46">RP</text>
 
                 <rect x="234" y="101" width="32" height="17" rx="5" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.2" />
-                <text x="250" y="113" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#065F46">RP</text>
+                <text x="250" y="113" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#065F46">RP</text>
 
                 <rect x="168" y="159" width="44" height="18" rx="5" fill="#FFFBEB" stroke="#F59E0B" strokeWidth="1.2" />
-                <text x="190" y="171" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#92400E">BLK</text>
+                <text x="190" y="171" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#92400E">BLK</text>
 
                 {/* SW1 Root (clair) */}
                 <motion.rect
@@ -198,18 +198,18 @@ export default function Introduction() {
                   transition={{ duration: 2.2, repeat: Infinity }}
                 />
                 <rect x="134" y="27" width="112" height="40" rx="9" fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.8" />
-                <text x="190" y="45" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#0F766E">SW1 · ROOT</text>
-                <text x="190" y="58" textAnchor="middle" fontSize="8" fontWeight="700" fill="#0D9488">Priorité 4096</text>
+                <text x="190" y="45" textAnchor="middle" fontSize="11.7" fontWeight="900" fill="#0F766E">SW1 · ROOT</text>
+                <text x="190" y="58" textAnchor="middle" fontSize="8.9" fontWeight="700" fill="#0D9488">Priorité 4096</text>
 
                 {/* SW2 */}
                 <rect x="32" y="148" width="112" height="40" rx="9" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.6" />
-                <text x="88" y="166" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#0F172A">SW2</text>
-                <text x="88" y="179" textAnchor="middle" fontSize="8" fontWeight="600" fill="#64748B">Trunk 802.1Q</text>
+                <text x="88" y="166" textAnchor="middle" fontSize="11.7" fontWeight="800" fill="#0F172A">SW2</text>
+                <text x="88" y="179" textAnchor="middle" fontSize="8.9" fontWeight="600" fill="#64748B">Trunk 802.1Q</text>
 
                 {/* SW3 */}
                 <rect x="236" y="148" width="112" height="40" rx="9" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.6" />
-                <text x="292" y="166" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#0F172A">SW3</text>
-                <text x="292" y="179" textAnchor="middle" fontSize="8" fontWeight="600" fill="#B45309">Port Alt (BLK)</text>
+                <text x="292" y="166" textAnchor="middle" fontSize="11.7" fontWeight="800" fill="#0F172A">SW3</text>
+                <text x="292" y="179" textAnchor="middle" fontSize="8.9" fontWeight="600" fill="#B45309">Port Alt (BLK)</text>
               </svg>
             </div>
           </div>
@@ -228,7 +228,7 @@ export default function Introduction() {
             <Users size={16} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
+            <p className="text-[12px] font-extrabold uppercase tracking-wider text-teal-700">
               Présenté par
             </p>
             <ul className="mt-1 space-y-0.5 text-xs font-semibold text-slate-800">
@@ -247,7 +247,7 @@ export default function Introduction() {
             <UserCheck size={16} />
           </div>
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">
+            <p className="text-[12px] font-extrabold uppercase tracking-wider text-blue-700">
               Encadré par
             </p>
             <p className="mt-0.5 text-sm font-bold text-slate-900">

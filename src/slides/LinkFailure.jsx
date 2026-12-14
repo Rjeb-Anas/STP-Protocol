@@ -17,7 +17,7 @@ const steps = [
     status: 'Nominal',
     tone: 'green',
     paragraphs: [
-      'En fonctionnement normal, PC-1 joint le serveur en passant directement par SW2 puis SW1 grâce au Root Port actif, avec un coût total minimal.',
+      'PC-1 atteint le serveur via SW2 puis SW1. Le coût du chemin de SW2 à la racine est de 4.',
       'Pendant ce temps, la liaison entre SW2 et SW3 reste en veille (Blocking sur SW3 Gi0/2) : elle ne transporte pas de données utilisateur mais continue d’écouter les BPDU.',
     ],
     values: [
@@ -30,7 +30,7 @@ const steps = [
   },
   {
     title: 'Panne physique SW1 – SW2',
-    caption: 'Chemin de secours : PC-1 → SW2 → SW3 → SW1 → Serveur (Coût : 8)',
+    caption: 'Chemin de secours : PC-1 → SW2 → SW3 → SW1 → Serveur (coût depuis SW2 : 8)',
     description:
       'La liaison directe SW1–SW2 est coupée. SW2 ne reçoit plus de BPDU sur Gi0/1 et détecte immédiatement la perte de son Root Port.',
     status: 'Lien DOWN',
@@ -68,14 +68,14 @@ const steps = [
   },
   {
     title: 'Connectivité rétablie',
-    caption: 'Chemin de secours : PC-1 → SW2 → SW3 → SW1 → Serveur (Coût : 8)',
+    caption: 'Chemin de secours : PC-1 → SW2 → SW3 → SW1 → Serveur (coût depuis SW2 : 8)',
     description:
       'Le lien SW2–SW3 passe en Forwarding. Le trafic de SW2 emprunte désormais le chemin de secours SW2 → SW3 → SW1 sans aucune boucle.',
     status: 'Rétabli',
     tone: 'green',
     paragraphs: [
       'Une fois la transition terminée, le lien SW2–SW3 passe en état Forwarding et prend le relais automatiquement sans aucune action de l’administrateur.',
-      'Les échanges entre PC-1 et le serveur reprennent via le chemin alternatif SW2 → SW3 → SW1 tout en maintenant une topologie sans boucle.',
+      'PC-1 rejoint le serveur via SW2, SW3 puis SW1. Le coût du chemin de SW2 à la racine passe à 8.',
     ],
     values: [
       ['DOWN (Panne)', 'red'],

@@ -303,7 +303,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22 }}
-            className="h-full w-full overflow-y-auto overflow-x-hidden"
+            className="presentation-slide h-full w-full overflow-y-auto overflow-x-hidden"
           >
     {simulationSlides.includes(currentSlide) ? (
               <CurrentSlide

@@ -57,7 +57,7 @@ export default function STPConfiguration() {
           >
             <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-900">{item.name}</h2>
-              <span className="whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+              <span className="whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[12px] font-bold text-slate-600">
                 {item.badge}
               </span>
             </div>
@@ -67,7 +67,7 @@ export default function STPConfiguration() {
                 <Terminal size={13} className="text-emerald-400" />
                 Cisco IOS
               </div>
-              <pre className="whitespace-pre-wrap font-mono text-[11px] leading-6 text-emerald-300">
+              <pre className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-emerald-300">
                 {item.code}
               </pre>
             </div>

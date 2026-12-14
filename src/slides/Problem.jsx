@@ -136,7 +136,7 @@ export default function Problem() {
                     <span className={`text-2xl font-black tracking-tight ${a.num}`}>
                       {phase.number}
                     </span>
-                    <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${a.badge}`}>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-[12px] font-bold ${a.badge}`}>
                       {phase.slidesRange}
                     </span>
                   </div>
@@ -150,7 +150,7 @@ export default function Problem() {
                 <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
                   {phase.title}
                 </h2>
-                <p className="text-[11px] font-semibold text-slate-500">
+                <p className="text-[13px] font-semibold text-slate-500">
                   {phase.subtitle}
                 </p>
 
@@ -178,7 +178,7 @@ export default function Problem() {
 
                 {/* Indicateur de progression */}
                 {index < phases.length - 1 && (
-                  <div className="mt-3 hidden items-center justify-end gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 md:flex">
+                  <div className="mt-3 hidden items-center justify-end gap-1 text-[12px] font-bold uppercase tracking-wider text-slate-400 md:flex">
                     <span>Étape suivante</span>
                     <ArrowRight size={12} />
                   </div>

@@ -9,7 +9,7 @@
   flex-direction: column;
   gap: var(--spacing);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16px;
 }
 .analysis-intro {
   line-height: 1.55;
@@ -220,7 +220,7 @@
 }
 @media (max-width: 1366px), (max-height: 790px) {
   .stp-analysis {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 @media (max-height: 790px) {
@@ -234,7 +234,7 @@
 @media (max-width: 1150px) {
   .stp-analysis {
     --inset: 16px;
-    font-size: 12.5px;
+    font-size: 14.5px;
   }
   .analysis-detail {
     grid-template-columns: 38% 1fr;
@@ -285,7 +285,7 @@
 @media (max-height: 680px) and (min-width: 721px) {
   .stp-analysis {
     --spacing: 6px;
-    font-size: 12px;
+    font-size: 14px;
   }
   .analysis-figure {
     min-height: 98px;
@@ -345,7 +345,7 @@
 }
 @media (max-width: 480px) {
   .analysis-heading span {
-    font-size: 11px;
+    font-size: 13px;
     gap: 4px;
   }
   .analysis-detail {
