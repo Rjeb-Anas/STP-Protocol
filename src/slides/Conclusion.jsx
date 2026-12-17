@@ -19,13 +19,6 @@ const keyPoints = [
   },
 ]
 
-const team = [
-  'Rjeb Anass',
-  'Kazzaz Youssef',
-  'Ibourk Meryem',
-  'Ismaili Alaoui Wijdane',
-]
-
 export default function Conclusion() {
   return (
     <section className="relative flex min-h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50/90 via-white to-teal-50/55 p-6 text-slate-800 shadow-sm sm:p-10 lg:h-full lg:p-12">
@@ -106,7 +99,7 @@ export default function Conclusion() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white/85 p-6 shadow-2xs backdrop-blur-sm sm:p-7"
+          className="rounded-2xl border border-slate-200/90 bg-white/85 p-6 shadow-2xs backdrop-blur-sm sm:p-7"
         >
           {/* Institution */}
           <div className="flex items-center gap-4">
@@ -128,28 +121,6 @@ export default function Conclusion() {
                 Année universitaire 2026–2027
               </p>
             </div>
-          </div>
-
-          {/* Présenté par */}
-          <div className="border-t border-slate-200/80 pt-5">
-            <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-slate-400">
-              Présenté par
-            </p>
-            <ul className="mt-2.5 space-y-1.5 text-sm font-semibold text-slate-800">
-              {team.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Encadré par */}
-          <div className="border-t border-slate-200/80 pt-5">
-            <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-slate-400">
-              Encadré par
-            </p>
-            <p className="mt-1.5 text-sm font-bold text-slate-900">
-              Pr. Mrabti Fatiha
-            </p>
           </div>
         </motion.aside>
       </div>

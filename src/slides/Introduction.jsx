@@ -1,6 +1,6 @@
 import { NetworkFigure } from '../simulation/Network'
 import { motion } from 'framer-motion'
-import { Layers, ShieldCheck, Cpu, Calendar, Users, UserCheck } from 'lucide-react'
+import { Layers, ShieldCheck, Cpu, Calendar } from 'lucide-react'
 
 const highlights = [
   {
@@ -30,13 +30,6 @@ const highlights = [
     iconBox: 'bg-slate-200/80 text-slate-700',
     numColor: 'text-slate-500',
   },
-]
-
-const team = [
-  'Rjeb Anass',
-  'Kazzaz Youssef',
-  'Ibourk Meryem',
-  'Ismaili Alaoui Wijdane',
 ]
 
 export default function Introduction() {
@@ -158,47 +151,6 @@ export default function Introduction() {
           </div>
         </motion.div>
       </div>
-
-      {/* Pied de page : Intervenants & Encadrant */}
-      <motion.footer
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, delay: 0.16 }}
-        className="relative z-10 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-[1.6fr_1fr]"
-      >
-        <div className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-2.5">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-100/80 text-teal-700">
-            <Users size={16} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-extrabold uppercase tracking-wider text-teal-700">
-              Présenté par
-            </p>
-            <ul className="mt-1 space-y-0.5 text-xs font-semibold text-slate-800">
-              {team.map((member) => (
-                <li key={member} className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
-                  <span>{member}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100/80 text-blue-700">
-            <UserCheck size={16} />
-          </div>
-          <div>
-            <p className="text-[13px] font-extrabold uppercase tracking-wider text-blue-700">
-              Encadré par
-            </p>
-            <p className="mt-0.5 text-sm font-bold text-slate-900">
-              Pr. Mrabti Fatiha
-            </p>
-          </div>
-        </div>
-      </motion.footer>
     </section>
   )
 }

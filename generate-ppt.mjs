@@ -269,8 +269,6 @@ function addTerminal(slide, x, y, w, h, title, code) {
 
   // Footer
   s.addShape(pptx.ShapeType.line, { x: 0.7, y: 6.15, w: 11.9, h: 0, line: { color: C.slate100, width: 1.2 } })
-  s.addText('PRÉSENTÉ PAR : Nom et prénom', { x: 0.7, y: 6.35, w: 4.5, h: 0.3, fontSize: 10, bold: true, color: C.slate700 })
-  s.addText('ENCADRÉ PAR : M. / Mme [Nom]', { x: 5.4, y: 6.35, w: 4.5, h: 0.3, fontSize: 10, bold: true, color: C.slate700 })
   s.addText('01 / 20', { x: 11.4, y: 6.35, w: 1.2, h: 0.3, fontSize: 10, bold: true, color: C.slate500, align: 'right' })
 }
 
