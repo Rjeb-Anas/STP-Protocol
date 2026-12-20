@@ -3,7 +3,7 @@ import PptxGenJS from 'pptxgenjs'
 
 const pptx = new PptxGenJS()
 pptx.layout = 'LAYOUT_WIDE' // 13.333 x 7.5 inches
-pptx.author = 'FST Fès · Département Informatique'
+pptx.author = 'AR'
 pptx.title = 'Architecture VLAN & Protocole STP'
 pptx.subject = 'Fonctionnement, Simulation Interactive et Analyse'
 
@@ -108,7 +108,7 @@ function createBaseSlide({ section, badge, title, subtitle, slideNumber, accent 
     x: 0.65, y: 6.72, w: 12.0, h: 0,
     line: { color: C.slate100, width: 1.2 },
   })
-  slide.addText('VLAN & PROTOCOLE STP · FST FÈS', {
+  slide.addText('VLAN & PROTOCOLE STP · AR', {
     x: 0.65, y: 6.8, w: 6.0, h: 0.25,
     fontSize: 9, bold: true, color: C.slate400,
   })
@@ -209,7 +209,7 @@ function addTerminal(slide, x, y, w, h, title, code) {
   addCard(s, 0.35, 0.28, 12.63, 6.94, { fill: C.white, border: C.slate200 })
 
   // Header
-  s.addText('FST FÈS · FACULTÉ DES SCIENCES ET TECHNIQUES', {
+  s.addText('AR', {
     x: 0.7, y: 0.52, w: 7.5, h: 0.28,
     fontSize: 10.5, bold: true, color: C.tealDark,
   })
@@ -1094,7 +1094,7 @@ function addTerminal(slide, x, y, w, h, title, code) {
   s.addText('Merci pour votre attention — Questions et discussion', {
     x: 0.9, y: 5.88, w: 8.5, h: 0.5, fontSize: 13, bold: true, color: C.tealDark, valign: 'middle',
   })
-  s.addText('FST FÈS · 2026–2027', {
+  s.addText('AR', {
     x: 9.8, y: 5.88, w: 2.6, h: 0.5, fontSize: 10.5, bold: true, color: C.tealDark, align: 'right', valign: 'middle',
   })
 }

@@ -99,36 +99,16 @@ export default function Conclusion() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-slate-200/90 bg-white/85 p-6 shadow-2xs backdrop-blur-sm sm:p-7"
+          className="flex items-center justify-center p-6"
         >
-          {/* Institution */}
-          <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5">
-              <img
-                src={`${import.meta.env.BASE_URL}fst-fes-logo.png`}
-                alt="Logo USMBA FST Fès"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div>
-              <p className="text-xs font-extrabold tracking-[0.16em] text-slate-900">
-                FST FÈS · USMBA
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Département Informatique
-              </p>
-              <p className="text-[14px] font-medium text-slate-400">
-                Année universitaire 2026–2027
-              </p>
-            </div>
-          </div>
+          <img src={import.meta.env.BASE_URL + "ar.svg"} alt="AR" className="h-20 w-20 sm:h-24 sm:w-24" />
         </motion.aside>
       </div>
 
       {/* Pied de page sobre */}
       <footer className="relative z-10 flex shrink-0 items-center justify-between border-t border-slate-200/70 pt-3.5 text-[14px] text-slate-400">
         <span className="font-medium tracking-wider">VLAN &amp; PROTOCOLE STP</span>
-        <span>Faculté des Sciences et Techniques · Fès</span>
+        <span>AR</span>
       </footer>
     </section>
   )

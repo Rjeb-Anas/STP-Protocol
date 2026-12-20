@@ -83,7 +83,7 @@ export default function SlideLayout({
       {/* Pied de page unifié */}
       <footer className="mt-4 flex shrink-0 items-center justify-between border-t border-slate-100 pt-3 text-[14px] text-slate-400">
         <span className="font-semibold tracking-wider text-slate-400">
-          VLAN & PROTOCOLE STP · FST FÈS
+          VLAN & PROTOCOLE STP · AR
         </span>
         <span className="font-bold tabular-nums text-slate-500">
           {pad(slideNumber)} / {pad(totalSlides)}

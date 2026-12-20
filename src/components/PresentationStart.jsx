@@ -45,20 +45,7 @@ export default function PresentationStart({ onStart }) {
           transition={{ duration: 0.5 }}
           className="relative z-10 flex items-center gap-4"
         >
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white p-1.5 backdrop-blur-sm">
-            <img
-              src={`${import.meta.env.BASE_URL}fst-fes-logo.png`}
-              alt="Logo FST Fès"
-              className="h-full w-full object-contain"
-              onError={(e) => { e.currentTarget.style.display = 'none' }}
-            />
-          </div>
-          <div>
-            <p className="text-sm font-black tracking-[0.2em] text-slate-900">FST FÈS · USMBA</p>
-            <p className="text-[14px] font-medium tracking-widest text-slate-600">
-              Faculté des Sciences et Techniques
-            </p>
-          </div>
+          <img src={import.meta.env.BASE_URL + "ar.svg"} alt="AR" className="h-12 w-12 sm:h-14 sm:w-14" />
         </motion.div>
 
         {/* Center: animated SVG topology */}
@@ -117,18 +104,7 @@ export default function PresentationStart({ onStart }) {
             animate={{ opacity: 1, y: 0 }}
             className="mb-8 flex items-center gap-3 lg:hidden"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-1">
-              <img
-                src={`${import.meta.env.BASE_URL}fst-fes-logo.png`}
-                alt="Logo FST Fès"
-                className="h-full w-full object-contain"
-                onError={(e) => { e.currentTarget.style.display = 'none' }}
-              />
-            </div>
-            <div>
-              <p className="text-sm font-black tracking-widest text-slate-900">FST FÈS</p>
-              <p className="text-[13px] text-slate-500">Faculté des Sciences et Techniques</p>
-            </div>
+            <img src={import.meta.env.BASE_URL + "ar.svg"} alt="AR" className="h-12 w-12 sm:h-14 sm:w-14" />
           </motion.div>
 
           {/* Badge */}
@@ -212,7 +188,7 @@ export default function PresentationStart({ onStart }) {
             transition={{ delay: 0.6 }}
             className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-5 text-[14px] text-slate-400"
           >
-            <span>Département Informatique · Réseaux</span>
+            <span>Réseaux · AR</span>
             <span className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 font-medium">
               ↑ ↓ Navigation clavier
             </span>
